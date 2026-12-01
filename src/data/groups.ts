@@ -1,4 +1,4 @@
-import { bold, korean, list, paragraph, text } from '../lib/richText';
+import { bold, korean, list, paragraph, simpleTable, text } from '../lib/richText';
 import type { RelatedGroup } from './types';
 
 export default [
@@ -95,6 +95,53 @@ export default [
       },
       { incorrect: `매일 운동해졌어요.`, reason: `az 운동하다 ige: új szokásra -게 되다` },
       { correct: `매일 운동하게 됐어요.`, translation: `Úgy alakult, hogy mindennap edzek.` },
+    ],
+  },
+  {
+    id: `reported-speech`,
+    title: `függő beszéd – „azt mondta, hogy …”`,
+    unordered: true,
+    scale: [
+      [`3A-02-1`, `kijelentés`],
+      [`3A-07-2`, `javaslat`],
+      [`3A-12-2`, `felszólítás`],
+      [`4A-03-2`, `kérdés + rövid alakok`],
+    ],
+    explanation: [
+      paragraph`Négyféle mondatot idézhetünk, mindegyiknek saját alakja van. Utána ${korean('하다')} vagy pontosabb ige áll (${korean('말하다, 물어보다, 부탁하다')}); beszédben a ${korean('-고 해요')} rövid alakká vonódik össze.`,
+      simpleTable(
+        ['Mondatfajta', 'Eredeti', 'Függő beszéd', 'Rövid alak'],
+        [
+          ['kijelentés', korean('가요 / 먹어요'), korean('간다고 / 먹는다고 해요'), korean('간대요 / 먹는대요')],
+          ['főnévvel', korean('학생이에요'), korean('학생이라고 해요'), korean('학생이래요')],
+          ['kérdés', korean('가요? / 먹어요?'), korean('가냐고 / 먹냐고 해요'), korean('가냬요 / 먹냬요')],
+          ['felszólítás', korean('가세요 / 먹으세요'), korean('가라고 / 먹으라고 해요'), korean('가래요 / 먹으래요')],
+          ['javaslat', korean('같이 가요 / 먹어요'), korean('가자고 / 먹자고 해요'), korean('가재요 / 먹재요')],
+        ]
+      ),
+    ],
+    examples: [
+      [`친구가 내일 영화를 본다고 했어요.`, `A barátom azt mondta, holnap megnéz egy filmet.`],
+      [`친구가 내일 영화를 보냐고 물어봤어요.`, `A barátom megkérdezte, megnézek-e holnap egy filmet.`],
+      [`친구가 내일 그 영화를 보라고 했어요.`, `A barátom azt mondta, nézzem meg holnap azt a filmet.`],
+      [`친구가 내일 같이 영화를 보자고 했어요.`, `A barátom azt javasolta, nézzünk meg holnap együtt egy filmet.`],
+    ],
+    correctIncorrect: [
+      { incorrect: `엄마가 저한테 일찍 잔다고 했어요.`, reason: `felszólítást idéz („feküdj le korán!”): -(으)라고` },
+      { correct: `엄마가 일찍 자라고 했어요.`, translation: `Anya azt mondta, feküdjek le korán.` },
+      {
+        incorrect: `친구가 같이 점심을 먹으라고 했어요.`,
+        reason: `közös programra hív („együnk együtt”): javaslat, -자고`,
+      },
+      { correct: `친구가 같이 점심을 먹자고 했어요.`, translation: `A barátom azt javasolta, ebédeljünk együtt.` },
+      { incorrect: `친구가 주말에 뭐 하라고 물어봤어요.`, reason: `kérdést idéz: -냐고` },
+      { correct: `친구가 주말에 뭐 하냐고 물어봤어요.`, translation: `A barátom megkérdezte, mit csinálok hétvégén.` },
+      { incorrect: `친구가 숙제를 도와 주라고 했어요.`, reason: `a barát magának kért segítséget: -아/어 달라고` },
+      { correct: `친구가 숙제를 도와 달라고 했어요.`, translation: `A barátom megkért, hogy segítsek neki a házival.` },
+    ],
+    side: [
+      [`4A-03-1`, text`a kijelentés rövid alakja: ${korean('-는다고 해요 → -는대요')}`],
+      [`4A-05-1`, text`az idézett kérdés + ${korean('-면')}: „hogy …? hát …”`],
     ],
   },
 
@@ -647,6 +694,88 @@ export default [
           text`한국 친구를 사귀${bold('면서')} 한국어 실력이 늘었어요.`,
           `Azzal, hogy koreai barátokat szereztem, sokat fejlődött a koreaim.`,
         ],
+      ],
+    ],
+  },
+  {
+    id: `plain-style`,
+    kind: `form`,
+    title: `-는다/ㄴ다/다 (한다체)`,
+    explanation: [
+      paragraph`A ${korean('-는다/ㄴ다/다')} a kijelentés semleges, írott alakja (${korean('한다체')}), és ez az idézett kijelentés alapja is (${korean('-는다 + -고 하다')}). Sok szerkezet épül rá: más ige követi (${korean('생각하다')}), más végződést kap (${korean('-면, -거나, -니')}), vagy a ${korean('-고 하다')} összevonódik (${korean('-대요, -다면서요?, -다는')}). Főnévnél: ${korean('-(이)다 → -(이)라고, -(이)라면, -(이)라니')}.`,
+    ],
+    members: [
+      [
+        `2A-01-1`,
+        text`N + ${bold('(이)라고 하다')}`,
+        `…-nak hívják`,
+        [text`이 음식은 떡볶이${bold('라고 해요')}.`, `Ezt az ételt tokpokkinak hívják.`],
+      ],
+      [
+        `3A-02-1`,
+        text`-는다 + ${bold('-고 하다')}`,
+        `azt mondja, hogy …`,
+        [text`마크 씨가 주말에 이사한${bold('다고 해요')}.`, `Mark azt mondja, hétvégén költözik.`],
+      ],
+      [
+        `3A-12-1`,
+        `-는다/ㄴ다/다 (magában)`,
+        `írott, semleges stílus`,
+        [text`나는 매일 아침 음악을 ${bold('듣는다')}.`, `Minden reggel zenét hallgatok.`],
+      ],
+      [
+        `3B-07-2`,
+        text`-는다 + ${bold('-거나')}`,
+        `például … vagy …`,
+        [
+          text`주말에는 영화를 본${bold('다거나')} 산책을 한${bold('다거나')} 해요.`,
+          `Hétvégén például filmet nézek vagy sétálok.`,
+        ],
+      ],
+      [
+        `4A-01-1`,
+        text`-는다 + ${bold('-면')}`,
+        `ha (netán) …`,
+        [text`내가 너${bold('라면')} 그렇게 안 할 거야.`, `A helyedben nem csinálnám így.`],
+      ],
+      [
+        `4A-03-1`,
+        text`-는다고 해요 → ${bold('-는대요')}`,
+        `azt mondják, hogy … (rövid alak)`,
+        [text`내일은 많이 춥${bold('대요')}.`, `Azt mondják, holnap nagyon hideg lesz.`],
+      ],
+      [
+        `4A-09-2`,
+        text`얼마나 + -는다고 + ${bold('요')}`,
+        `de mennyire …!`,
+        [text`그 드라마가 얼마나 재미있${bold('다고요')}.`, `Nem is tudod, mennyire jó az a sorozat!`],
+      ],
+      [
+        `4B-06-2`,
+        text`-는다고 하 + ${bold('-면서요?')}`,
+        `úgy hallottam, …, igaz?`,
+        [text`다음 달에 결혼한${bold('다면서요')}?`, `Úgy hallottam, jövő hónapban megházasodsz – igaz?`],
+      ],
+      [
+        `4B-08-1`,
+        text`-는다고 하 + ${bold('-는')} + 점에서`,
+        `abban a tekintetben, hogy …`,
+        [
+          text`이 제품은 가볍${bold('다는 점에서')} 인기가 많아요.`,
+          `Ez a termék abból a szempontból népszerű, hogy könnyű.`,
+        ],
+      ],
+      [
+        `4B-10-1`,
+        text`-는다고 + ${bold('생각하다')}`,
+        `úgy gondolom, hogy …`,
+        [text`저는 그 의견이 맞${bold('다고 생각해요')}.`, `Úgy gondolom, az a vélemény helyes.`],
+      ],
+      [
+        `4B-12-1`,
+        text`-는다 + ${bold('-니')}`,
+        `hogy …! (el sem hiszem)`,
+        [text`10월인데 이렇게 덥${bold('다니')}!`, `Október van, és ilyen meleg!`],
       ],
     ],
   },
