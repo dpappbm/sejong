@@ -1372,9 +1372,6 @@ const points: PointSource[] = [
         ],
       ],
     },
-    ownNote: [
-      paragraph`A négy függő beszéd-típus: kijelentés ${korean('-는다고/ㄴ다고/다고')}, felszólítás ${korean('-(으)라고')}, javaslat ${korean('-자고')}, kérdés ${korean('-냐고')} (ez utóbbi a ${reference('4A-03-2', '4A 3. leckében')} jön, a rövidített ${korean('-냬요, -(으)래요, -재요')} alakokkal együtt).`,
-    ],
   },
 ];
 export default {
