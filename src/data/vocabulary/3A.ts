@@ -620,5 +620,11 @@ export default {
       ['조마조마하다', 'izgul, drukkol; pattanásig feszült'],
       ['뻔하다', 'kiszámítható, előre látható'],
     ],
+    own: [
+      ['따분하다', 'unalmas', 'classNotes'],
+      ['분명하다', 'világos, egyértelmű, biztos', 'classNotes'],
+      ['초조하다', 'szorongó, ideges, nyugtalan', 'classNotes'],
+      ['사건', 'esemény, ügy, incidens', 'classNotes'],
+    ],
   },
 } satisfies Record<number, LessonVocabulary>;
