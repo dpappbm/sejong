@@ -1,4 +1,14 @@
 import {
+  createWord,
+  isItdaOrEopda,
+  plainStyleStatement,
+  presentModifier,
+  withAOrEo,
+  withEu,
+  withPast,
+  withPlainStem,
+} from '../../lib/conjugation';
+import {
   bold,
   comparisonTable,
   exampleList,
@@ -9,16 +19,6 @@ import {
   simpleTable,
   text,
 } from '../../lib/richText';
-import {
-  isItdaOrEopda,
-  presentModifier,
-  createWord,
-  plainStyleStatement,
-  withAOrEo,
-  withEu,
-  withPast,
-  withPlainStem,
-} from '../../lib/conjugation';
 import type { BookData, PointSource } from '../types';
 const vocabularyGrammarPageOf = (lesson: number, point: number) => 24 + 2 * (lesson - 1) + (point - 1),
   studentBookPageOf = (lesson: number, point: number) => 16 + 8 * (lesson - 1) + (point - 1);
@@ -1267,7 +1267,7 @@ const points: PointSource[] = [
       list(
         text`${bold('Ige')}: 받침 után ${korean('-는다')}, magánhangzó után ${korean('-ㄴ다')}, ㄹ-tőnél az ㄹ kiesik: ${korean('만든다')}`,
         text`${bold('Melléknév')} (${korean('있다/없다')} is): ${korean('-다')}`,
-        text`${bold('Főnév')}: 받침 után ${korean('-이다')}, magánhangzó után ${korean('-다')}`,
+        text`${bold('Főnév')}: 받침 után ${korean('-이다')}, magánhangzó után ${korean('-다')} (${korean('내일은 휴일이다')}, ${korean('제주도다')}); múltban ${korean('-이었다/였다')} (${korean('가수였다')})`,
         text`${bold('Múlt')}: ${korean('-았다/었다')}; ${bold('jövő')}: ${korean('-(으)ㄹ 것이다')}`
       ),
     ],
@@ -1292,8 +1292,12 @@ const points: PointSource[] = [
         '-는다 előtt nincs ㄷ-változás: 듣는다',
       ],
       [text`그 영화는 정말 감동적이${bold('었다')}.`, 'Az a film igazán megható volt.'],
+      [text`이 사람은 10년 전에 가수${bold('였다')}.`, 'Ez az ember tíz éve énekes volt.'],
+      [text`올해는 비가 많이 오지 ${bold('않을 것이다')}.`, 'Idén valószínűleg nem fog sokat esni.'],
     ],
     ownNote: [
+      paragraph`Nincs benne udvariassági szint, ezért ${korean('저')} helyett ${korean('나')} áll (${korean('제가 → 내가')}, ${korean('저희 → 우리')}): ${korean('나는 한국 드라마를 자주 보는 편이다')}.`,
+      paragraph`Tagadás: igénél ${korean('-지 않는다')} (${korean('오지 않는다')}), melléknévnél ${korean('-지 않다')} (${korean('춥지 않다')}).`,
       paragraph`A függő beszéd (${korean('-는다고 하다')}, ${reference('3A-02-1')}) is erre a formára épül. Kérdés írott stílusban: ${korean('-는가? / -(으)ㄴ가?')}, ${korean('-나?')}.`,
     ],
   },
@@ -1307,7 +1311,8 @@ const points: PointSource[] = [
       list(
         text`${bold('받침')} után ${korean('-으라고 하다')}, magánhangzó és ${bold('ㄹ')} után ${korean('-라고 하다')}`,
         text`Tiltás (${korean('-지 마세요')}) → ${korean('-지 말라고 하다')}`,
-        text`Ha a beszélő ${bold('magának')} kért valamit (${korean('-아/어 주세요')}) → ${korean('-아/어 달라고 하다')}; ha harmadik személynek → ${korean('-아/어 주라고 하다')}`
+        text`Ha a beszélő ${bold('magának')} kért valamit (${korean('-아/어 주세요')}) → ${korean('-아/어 달라고 하다')}; ha harmadik személynek → ${korean('-아/어 주라고 하다')}`,
+        text`Idéző igeként a ${korean('하다')} helyett ${korean('말하다')}, kérésnél ${korean('부탁하다')} is állhat: ${korean('책을 반납해 달라고 부탁했어요')}`
       ),
     ],
     table: {
@@ -1334,6 +1339,15 @@ const points: PointSource[] = [
         'A barátom azt mondta, mindenképp nézzem meg ezt a filmet.',
       ],
       [text`의사 선생님이 푹 쉬${bold('라고 하셨어요')}.`, 'Az orvos azt mondta, pihenjek sokat.'],
+      [
+        text`선생님께서 내일까지 이 책을 다 읽${bold('으라고 하셨어요')}.`,
+        'A tanár azt mondta, holnapig olvassuk el az egész könyvet.',
+      ],
+      [
+        text`엄마가 저녁에 먹을 음식을 만들${bold('라고 했어요')}.`,
+        'Anya azt mondta, készítsem el a vacsorát.',
+        'ㄹ-tő: 만들다 → 만들라고',
+      ],
       [
         text`선생님께서 수업 시간에 휴대폰을 쓰지 ${bold('말라고 하셨어요')}.`,
         'A tanár azt mondta, ne használjuk a mobilt óra alatt.',
