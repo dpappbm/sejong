@@ -258,6 +258,32 @@
   padding: 0 10px;
 }
 
+// the lesson dialog: the language choice under the row tree
+.row-tree + .practice-group {
+  margin-top: 8px;
+}
+
+.flashcard-language-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+
+  label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 0;
+    cursor: pointer;
+  }
+
+  input {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: var(--accent);
+  }
+}
+
 .practice-batch-size {
   display: flex;
   align-items: center;

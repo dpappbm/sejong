@@ -13,11 +13,13 @@ import {
   OPTION_COUNT,
   otherLanguage,
   putMistakesFirst,
+  QUESTION_LANGUAGES,
   retryPool,
   shuffle,
   totalRounds,
   type Card,
   type Language,
+  type QuestionLanguage,
   type Round,
 } from '../lib/flashcards';
 import { applyTreeChange, isTreeCheckbox, resetTree, selectedGroups } from './rowTree';
@@ -47,6 +49,8 @@ interface GameSetup {
   roundNumber: number;
   /** A "Csak a hibásak" round. */
   mistakeRetry?: boolean;
+  /** The language of the questions, chosen on the selection screen. */
+  questionLanguage: QuestionLanguage;
 }
 
 interface Game extends GameSetup {
@@ -59,6 +63,8 @@ interface Game extends GameSetup {
 
 const ANSWER_LETTERS = ['A', 'B', 'C', 'D'];
 const MINIMUM_ROWS = OPTION_COUNT;
+/** The localStorage key of the chosen question language, shared by the lesson and book dialogs. */
+const LANGUAGE_KEY = 'kg-flashcard-language';
 
 let game: Game | null = null;
 /** The rows of the open book dialog, once fetched. */
@@ -99,6 +105,35 @@ function selectedBatchSize(dialog: HTMLDialogElement): number {
   return value === 'all' ? Infinity : Number(value);
 }
 
+const languageRadios = (dialog: HTMLDialogElement) =>
+  Array.from(dialog.querySelectorAll<HTMLInputElement>('input[data-flashcard-question-language]'));
+
+/** The question language chosen in the dialog ("Vegyes" if none). */
+function selectedQuestionLanguage(dialog: HTMLDialogElement): QuestionLanguage {
+  const value = languageRadios(dialog).find(radio => radio.checked)?.value;
+  return QUESTION_LANGUAGES.find(language => language === value) ?? 'mixed';
+}
+
+/** Checks the question language saved by an earlier choice. */
+function restoreQuestionLanguage(dialog: HTMLDialogElement): void {
+  let saved: string | null = null;
+  try {
+    saved = localStorage.getItem(LANGUAGE_KEY);
+  } catch {
+    // Storage blocked: the choice in the dialog stays.
+  }
+  const radio = languageRadios(dialog).find(radio => radio.value === saved);
+  if (radio) radio.checked = true;
+}
+
+function saveQuestionLanguage(dialog: HTMLDialogElement): void {
+  try {
+    localStorage.setItem(LANGUAGE_KEY, selectedQuestionLanguage(dialog));
+  } catch {
+    // Storage blocked: the choice lasts until the page is left.
+  }
+}
+
 function showScreen(dialog: HTMLDialogElement, screen: Screen): void {
   dialog.dataset.flashcardScreen = screen;
   for (const section of dialog.querySelectorAll<HTMLElement>('[data-flashcard-section]'))
@@ -114,7 +149,10 @@ function setText(element: HTMLElement, text: string, language: Language): void {
 
 function selectionStatus(dialog: HTMLDialogElement, count: number, playable: boolean): string {
   if (count < MINIMUM_ROWS) return `${count} sor – legalább ${MINIMUM_ROWS} sor kell`;
-  if (!playable) return `${count} sor – túl sok az azonos jelentésű sor, jelölj ki többet`;
+  if (!playable)
+    return selectedQuestionLanguage(dialog) === 'mixed'
+      ? `${count} sor – túl sok az azonos jelentésű sor, jelölj ki többet`
+      : `${count} sor – túl sok az azonos jelentésű sor, jelölj ki többet, vagy válassz másik nyelvet`;
   if (scopeOf(dialog) === 'lesson') return `${count} sor, ${count} kör`;
   const batchSize = selectedBatchSize(dialog);
   if (batchSize >= count) return `${count} sor, egy körben`;
@@ -136,7 +174,7 @@ function updateBookChoices(dialog: HTMLDialogElement): void {
 function updateSelection(dialog: HTMLDialogElement): void {
   if (scopeOf(dialog) === 'book') updateBookChoices(dialog);
   const cards = selectedCards(dialog);
-  const playable = cards.length >= MINIMUM_ROWS && canPlay(cards, cards);
+  const playable = cards.length >= MINIMUM_ROWS && canPlay(cards, cards, selectedQuestionLanguage(dialog));
   const status = part(dialog, 'selection-status');
   if (status) {
     status.textContent =
@@ -156,6 +194,7 @@ function startGame(dialog: HTMLDialogElement, setup: GameSetup): void {
 /** The first round of a selection: a lesson game asks all of it, a book game its first batch. */
 function startSelection(dialog: HTMLDialogElement): void {
   const cards = selectedCards(dialog);
+  const questionLanguage = selectedQuestionLanguage(dialog);
   if (scopeOf(dialog) === 'lesson') {
     startGame(dialog, {
       questions: shuffle(cards),
@@ -165,6 +204,7 @@ function startSelection(dialog: HTMLDialogElement): void {
       batchSize: Infinity,
       asked: new Set(),
       roundNumber: 1,
+      questionLanguage,
     });
     return;
   }
@@ -178,6 +218,7 @@ function startSelection(dialog: HTMLDialogElement): void {
     batchSize,
     asked: new Set(),
     roundNumber: 1,
+    questionLanguage,
   });
 }
 
@@ -189,7 +230,7 @@ const includeMistakes = (dialog: HTMLDialogElement) => !!part<HTMLInputElement>(
  */
 function restart(dialog: HTMLDialogElement): void {
   if (!game) return;
-  const { selection, batchSize } = game;
+  const { selection, batchSize, questionLanguage } = game;
   if (!game.remaining) {
     startGame(dialog, { ...game, questions: shuffle(game.questions) });
     return;
@@ -213,6 +254,7 @@ function restart(dialog: HTMLDialogElement): void {
     batchSize,
     asked,
     roundNumber,
+    questionLanguage,
   });
 }
 
@@ -233,7 +275,7 @@ function updateProgress(dialog: HTMLDialogElement): void {
 function showRound(dialog: HTMLDialogElement): void {
   if (!game) return;
   const card = game.questions[game.index];
-  const round = buildRound(card, game.pool);
+  const round = buildRound(card, game.pool, game.questionLanguage);
   if (!round) {
     // canPlay was checked before the game, so every card has a round; skip one defensively instead of getting stuck.
     nextRound(dialog);
@@ -408,6 +450,7 @@ function showSummary(dialog: HTMLDialogElement): void {
 function openLessonDialog(dialog: HTMLDialogElement): void {
   game = null;
   resetTree(dialog);
+  restoreQuestionLanguage(dialog);
   showScreen(dialog, 'selection');
   updateSelection(dialog);
   dialog.showModal();
@@ -472,6 +515,7 @@ async function openBookDialog(dialog: HTMLDialogElement, book: string, lessonKey
     loading.textContent = 'Betöltés…';
   }
   if (choices) choices.hidden = true;
+  restoreQuestionLanguage(dialog);
   showScreen(dialog, 'selection');
   updateSelection(dialog);
   dialog.showModal();
@@ -539,7 +583,7 @@ document.addEventListener('click', event => {
     startGame(dialog, {
       ...game,
       questions: shuffle(mistakes),
-      pool: retryPool(mistakes, game.selection),
+      pool: retryPool(mistakes, game.selection, game.questionLanguage),
       mistakeRetry: true,
     });
   } else if (target.closest('[data-flashcard-back]')) {
@@ -566,7 +610,10 @@ document.addEventListener('change', event => {
   if (!(target instanceof HTMLElement)) return;
   const dialog = target.closest<HTMLDialogElement>('dialog.flashcard-dialog');
   if (!dialog) return;
-  if (scopeOf(dialog) === 'lesson') {
+  if (target.matches('[data-flashcard-question-language]')) {
+    saveQuestionLanguage(dialog);
+    updateSelection(dialog);
+  } else if (scopeOf(dialog) === 'lesson') {
     if (!isTreeCheckbox(dialog, target)) return;
     applyTreeChange(dialog, target);
     updateSelection(dialog);

@@ -10,6 +10,7 @@ import {
   hideKoreanHints,
   otherLanguage,
   putMistakesFirst,
+  QUESTION_LANGUAGES,
   retryPool,
   shuffle,
   totalRounds,
@@ -75,7 +76,7 @@ describe('flash cards', () => {
     for (const key of ['1A-1', '2B-5', '3A-9', '4B-12']) {
       const cards = lessonCards(key);
       for (const asked of cards) {
-        const round = buildRound(asked, cards, random)!;
+        const round = buildRound(asked, cards, 'mixed', random)!;
         expect(round, `${key}: ${asked.korean}`).not.toBeNull();
         expect(round.options).toHaveLength(4);
         expect(new Set(round.options.map(option => option.text.toLowerCase())).size).toBe(4);
@@ -89,7 +90,7 @@ describe('flash cards', () => {
   it('asks in both languages', () => {
     const random = seededRandom(3);
     const cards = lessonCards('1A-1');
-    const languages = new Set(cards.map(asked => buildRound(asked, cards, random)!.questionLanguage));
+    const languages = new Set(cards.map(asked => buildRound(asked, cards, 'mixed', random)!.questionLanguage));
     expect(languages).toEqual(new Set(['korean', 'hungarian']));
   });
 
@@ -108,7 +109,7 @@ describe('flash cards', () => {
     expect(distractorCandidates(hall, 'hungarian', pool)).not.toContain(weddingHall);
     expect(distractorCandidates(hall, 'korean', pool)).not.toContain(weddingHall);
     for (let seed = 0; seed < 20; seed++) {
-      const round = buildRound(hall, pool, seededRandom(seed))!;
+      const round = buildRound(hall, pool, 'mixed', seededRandom(seed))!;
       expect(round.options.map(option => option.card)).not.toContain(weddingHall);
     }
   });
@@ -125,7 +126,7 @@ describe('flash cards', () => {
       card('학교에 가요.', 'Iskolába megyek.', 'example'),
     ];
     for (let seed = 0; seed < 20; seed++) {
-      const round = buildRound(asked, pool, seededRandom(seed))!;
+      const round = buildRound(asked, pool, 'mixed', seededRandom(seed))!;
       expect(round.options.every(option => option.card.kind === 'vocabulary')).toBe(true);
     }
     const fewWords = [
@@ -134,7 +135,7 @@ describe('flash cards', () => {
       card('-아요/어요', 'jelen idő', 'rule'),
       card('학교에 가요.', 'Iskolába megyek.', 'example'),
     ];
-    const round = buildRound(asked, fewWords, seededRandom(4))!;
+    const round = buildRound(asked, fewWords, 'mixed', seededRandom(4))!;
     expect(round.options.map(option => option.card.kind).sort()).toEqual([
       'example',
       'rule',
@@ -162,7 +163,43 @@ describe('flash cards', () => {
     const asked = card('가다', 'megy');
     const pool = [asked, card('걷다', 'sétál'), card('산책하다', 'sétál'), card('오다', 'jön')];
     for (let seed = 0; seed < 10; seed++)
-      expect(buildRound(asked, pool, seededRandom(seed))?.questionLanguage).toBe('hungarian');
+      expect(buildRound(asked, pool, 'mixed', seededRandom(seed))?.questionLanguage).toBe('hungarian');
+  });
+
+  it('asks only in the chosen language, the answers in the other one', () => {
+    const cards = lessonCards('1A-1');
+    for (const language of ['korean', 'hungarian'] as const) {
+      const random = seededRandom(7);
+      for (const asked of cards) {
+        const round = buildRound(asked, cards, language, random)!;
+        expect(round, `${language}: ${asked.korean}`).not.toBeNull();
+        expect(round.questionLanguage).toBe(language);
+        expect(round.question).toBe(cardText(asked, language));
+        expect(round.options.map(option => option.text)).toEqual(
+          round.options.map(option => cardText(option.card, otherLanguage(language)))
+        );
+      }
+    }
+  });
+
+  /** Two pairs of rows share a Hungarian text: asked in Korean, a row has only two distinct wrong answers. */
+  const sharedMeanings = [
+    card('걷다', 'sétál'),
+    card('산책하다', 'sétál'),
+    card('가다', 'megy'),
+    card('다니다', 'megy'),
+    card('오다', 'jön'),
+  ];
+
+  it('does not switch to the other language when the chosen one has too few distinct answers', () => {
+    const [asked] = sharedMeanings;
+    for (let seed = 0; seed < 10; seed++) {
+      expect(buildRound(asked, sharedMeanings, 'korean', seededRandom(seed))).toBeNull();
+      expect(buildRound(asked, sharedMeanings, 'hungarian', seededRandom(seed))?.questionLanguage).toBe('hungarian');
+    }
+    expect(canPlay(sharedMeanings, sharedMeanings, 'korean')).toBe(false);
+    expect(canPlay(sharedMeanings, sharedMeanings, 'hungarian')).toBe(true);
+    expect(canPlay(sharedMeanings, sharedMeanings, 'mixed')).toBe(true);
   });
 
   it('retries the mistakes with their own answers if they are enough, otherwise with the earlier selection', () => {
@@ -172,13 +209,18 @@ describe('flash cards', () => {
     const manyMistakes = selection.slice(0, 6);
     expect(canPlay(manyMistakes, manyMistakes)).toBe(true);
     expect(retryPool(manyMistakes, selection)).toEqual(manyMistakes);
+    // Enough in the chosen language only.
+    const wider = [...sharedMeanings, ...selection];
+    expect(retryPool(sharedMeanings, wider, 'hungarian')).toEqual(sharedMeanings);
+    expect(retryPool(sharedMeanings, wider, 'korean')).toEqual(wider);
   });
 
   it('can play every lesson with everything selected', () => {
     for (const lesson of LESSONS) {
       const cards = lessonCards(lesson.key);
       expect(cards.length, lesson.key).toBeGreaterThanOrEqual(4);
-      expect(canPlay(cards, cards), lesson.key).toBe(true);
+      for (const language of QUESTION_LANGUAGES)
+        expect(canPlay(cards, cards, language), `${lesson.key}, ${language}`).toBe(true);
     }
   });
 

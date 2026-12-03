@@ -1,0 +1,36 @@
+---
+// The "Kérdések nyelve" choice of the flash-card selection screens (lesson and book dialogs): mixed, Korean or Hungarian
+// questions, the answers in the other language. src/scripts/flashcards.ts reads it and keeps the choice in localStorage.
+import { QUESTION_LANGUAGES, type QuestionLanguage } from '../lib/flashcards';
+
+interface Props {
+  /** The dialog's scope ("lesson", "book"), for the name of the radio group. */
+  scope: string;
+}
+
+const LANGUAGE_LABELS: Record<QuestionLanguage, string> = {
+  mixed: 'Vegyes',
+  korean: 'Koreai',
+  hungarian: 'Magyar',
+};
+
+const { scope } = Astro.props;
+---
+
+<fieldset class="practice-group">
+  <legend>Kérdések nyelve</legend>
+  <div class="flashcard-language-options">
+    {QUESTION_LANGUAGES.map(language => (
+      <label>
+        <input
+          type="radio"
+          name={`${scope}-flashcard-question-language`}
+          value={language}
+          data-flashcard-question-language
+          checked={language === 'mixed'}
+        />
+        {LANGUAGE_LABELS[language]}
+      </label>
+    ))}
+  </div>
+</fieldset>

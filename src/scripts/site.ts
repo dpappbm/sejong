@@ -1,6 +1,6 @@
 // Browser behaviour of every page: theme, per-visitor progress ("Hol tartasz?"), the loading bar of page changes,
 // the sticky lesson bar, the "← Vissza" button, the floating buttons and the flash on arriving at a grammar point.
-// Progress and theme live in the visitor's localStorage (kg-progress, kg-theme; kg-voice in sound.ts); keys kept from the old site.
+// Progress and theme live in the visitor's localStorage (kg-progress, kg-theme; kg-voice in sound.ts, kg-flashcard-language in flashcards.ts); keys kept from the old site.
 //
 // Pages change through Astro's ClientRouter: the sidebar, the floating buttons and the loading bar persist, the rest of
 // the body is swapped. Listeners on document and window are set once; per-page work runs on "astro:page-load".
