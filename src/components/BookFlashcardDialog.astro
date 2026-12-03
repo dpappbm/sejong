@@ -5,6 +5,7 @@
 // lesson list and drives the game. Each "Újra" asks the next batch of rows not asked yet.
 import { PRACTICE_ROW_KINDS, type PracticeRowKind } from '../lib/bookPractice';
 import FlashcardGameScreens from './FlashcardGameScreens.astro';
+import FlashcardLanguageChoice from './FlashcardLanguageChoice.astro';
 
 const KIND_LABELS: Record<PracticeRowKind, string> = {
   rules: 'Szabályok',
@@ -73,6 +74,7 @@ const DEFAULT_BATCH_SIZE = '50';
             ))}
           </ul>
         </fieldset>
+        <FlashcardLanguageChoice scope="book" />
         <label class="practice-batch-size">
           Kérdések körönként
           <select data-practice-batch-size>

@@ -4,6 +4,7 @@
 // A click beside the dialog does not close it, and neither does Esc during a round: only ✕ does.
 import type { LessonInfo } from '../lib/content';
 import FlashcardGameScreens from './FlashcardGameScreens.astro';
+import FlashcardLanguageChoice from './FlashcardLanguageChoice.astro';
 import LessonRowTree from './LessonRowTree.astro';
 
 interface Props {
@@ -38,6 +39,7 @@ const { lesson } = Astro.props;
         Mi kerüljön a kártyák közé? Minden kijelölt sor egyszer lesz kérdés, véletlen sorrendben.
       </p>
       <LessonRowTree lesson={lesson} />
+      <FlashcardLanguageChoice scope="lesson" />
     </div>
     <footer class="export-dialog-footer">
       <span class="flashcard-selection-status" data-flashcard-selection-status role="status" aria-live="polite"></span>

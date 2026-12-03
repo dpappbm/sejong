@@ -1,11 +1,13 @@
 // Logic of the flash-card game (src/components/LessonFlashcardDialog.astro, BookFlashcardDialog.astro), shared by the
-// browser script and the tests. Every row of a round is asked once, in a random language; the answer has to be picked
-// from four buttons: the row's other side and three other rows' texts in the same language.
+// browser script and the tests. Every row of a round is asked once, in the chosen language ("Vegyes": a random one); the
+// answer has to be picked from four buttons: the row's other side and three other rows' texts in the same language.
 // A lesson game asks every selected row; a book game asks the selection in batches, each "Újra" drawing rows not asked yet.
 import type { BookPractice, PracticeRowKind } from './bookPractice';
 
 export type CardKind = 'rule' | 'example' | 'vocabulary';
 export type Language = 'korean' | 'hungarian';
+/** The language of the questions chosen on the selection screen; "mixed" asks each row in a random one. */
+export type QuestionLanguage = Language | 'mixed';
 /** A source of random numbers in [0, 1), like Math.random; the tests pass a seeded one. */
 export type Random = () => number;
 
@@ -31,6 +33,7 @@ export interface Round {
 }
 
 export const OPTION_COUNT = 4;
+export const QUESTION_LANGUAGES: readonly QuestionLanguage[] = ['mixed', 'korean', 'hungarian'];
 
 const HANGUL = /[ᄀ-ᇿ㄰-㆏가-힣]/;
 
@@ -95,23 +98,34 @@ export function distractorCandidates(
   return candidates;
 }
 
-/** The languages a card can be asked in: those with enough distinct wrong answers in the pool. */
-const playableLanguages = (card: Card, pool: readonly Card[]) =>
-  (['korean', 'hungarian'] as const).filter(
+/** The languages the questions may be asked in. */
+const allowedLanguages = (choice: QuestionLanguage): Language[] =>
+  choice === 'mixed' ? ['korean', 'hungarian'] : [choice];
+
+/** The allowed languages a card can be asked in: those with enough distinct wrong answers in the pool. */
+const playableLanguages = (card: Card, pool: readonly Card[], choice: QuestionLanguage) =>
+  allowedLanguages(choice).filter(
     language => distractorCandidates(card, language, pool, OPTION_COUNT - 1).length >= OPTION_COUNT - 1
   );
 
-/** Every card has four distinct answers in at least one language. */
-export const canPlay = (cards: readonly Card[], pool: readonly Card[]) =>
-  cards.length > 0 && cards.every(card => playableLanguages(card, pool).length > 0);
+/** Every card has four distinct answers in at least one of the allowed languages. */
+export const canPlay = (cards: readonly Card[], pool: readonly Card[], choice: QuestionLanguage = 'mixed') =>
+  cards.length > 0 && cards.every(card => playableLanguages(card, pool, choice).length > 0);
 
 /**
- * A round for a card: a random question language (the other one if this has too few wrong answers), and three
- * wrong answers drawn from the same kind of rows first, then from the others. null if the card cannot be asked.
+ * A round for a card: the chosen question language, or with "mixed" a random one (the other one if this has too few
+ * wrong answers), and three wrong answers drawn from the same kind of rows first, then from the others. null if the
+ * card cannot be asked.
  */
-export function buildRound(card: Card, pool: readonly Card[], random: Random = Math.random): Round | null {
-  const first: Language = random() < 0.5 ? 'korean' : 'hungarian';
-  for (const questionLanguage of [first, otherLanguage(first)]) {
+export function buildRound(
+  card: Card,
+  pool: readonly Card[],
+  choice: QuestionLanguage = 'mixed',
+  random: Random = Math.random
+): Round | null {
+  const first: Language = choice !== 'mixed' ? choice : random() < 0.5 ? 'korean' : 'hungarian';
+  const languages = choice === 'mixed' ? [first, otherLanguage(first)] : [first];
+  for (const questionLanguage of languages) {
     const candidates = distractorCandidates(card, questionLanguage, pool);
     if (candidates.length < OPTION_COUNT - 1) continue;
     const distractors = [
@@ -144,8 +158,11 @@ export function buildRound(card: Card, pool: readonly Card[], random: Random = M
  * The wrong answers of a "Csak a hibásak" game: the mistaken cards alone if they are enough, otherwise the whole
  * earlier selection (buildRound draws the same kind of rows first).
  */
-export const retryPool = (mistakes: readonly Card[], selection: readonly Card[]): Card[] =>
-  canPlay(mistakes, mistakes) ? [...mistakes] : [...selection];
+export const retryPool = (
+  mistakes: readonly Card[],
+  selection: readonly Card[],
+  choice: QuestionLanguage = 'mixed'
+): Card[] => (canPlay(mistakes, mistakes, choice) ? [...mistakes] : [...selection]);
 
 /** The next batch of a book game and the rows still left after it. */
 export function drawBatch<T>(remaining: readonly T[], size: number): { batch: T[]; remaining: T[] } {
