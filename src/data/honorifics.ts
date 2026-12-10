@@ -223,6 +223,19 @@ export default {
             'a tisztelt személy teszi nekünk: 주시다',
           ],
         ]),
+        paragraph`${bold('Idézett kérésben')} (${reference('3A-12-2')}) azt kell nézni, ki kapja a szívességet. Ha a beszélő magának kért, ${korean('-아/어 달라고')} áll, ha egy tisztelt harmadik személy kapja, ${korean('-아/어 드리라고')}. A ${korean('달라고')} se nem tiszteleti, se nem szerény alak, ezért akkor is marad, ha tisztelt személyt kértünk meg. Ilyenkor az idéző ige lesz szerény: ${korean('말씀드렸어요')}.`,
+        exampleList([
+          [
+            '선생님께 도와 달라고 말씀드렸어요.',
+            'Megkértem a tanár urat, hogy segítsen.',
+            'magunknak kértünk: 달라고 + szerény idéző ige',
+          ],
+          [
+            '어머니가 할머니를 도와 드리라고 했어요.',
+            'Anya azt mondta, segítsek a nagymamának.',
+            'a tisztelt személy kapja: 드리라고',
+          ],
+        ]),
       ],
       correctIncorrect: [
         {
@@ -234,6 +247,14 @@ export default {
           incorrect: '제가 할머니 가방을 들어 주셨어요.',
           reason: 'magunkra nem használunk -(으)시-t',
           correction: { correct: '제가 할머니 가방을 들어 드렸어요.', translation: 'Én vittem a nagymama táskáját.' },
+        },
+        {
+          incorrect: '선생님께 도와 드리라고 말씀드렸어요.',
+          reason: 'magunknak kértünk segítséget: 달라고; a tiszteletet a 말씀드리다 fejezi ki',
+          correction: {
+            correct: '선생님께 도와 달라고 말씀드렸어요.',
+            translation: 'Megkértem a tanár urat, hogy segítsen.',
+          },
         },
       ],
     },
