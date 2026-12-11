@@ -8,6 +8,39 @@
   border-radius: 10px;
 }
 
+// the collapsed "Képzés" bar of a grammar point
+details.conjugation {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 6px 12px;
+  margin: 14px 0 6px;
+
+  > summary {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: -4px -8px;
+    padding: 4px 8px;
+    border-radius: 8px;
+
+    b {
+      color: var(--level-color);
+    }
+
+    &:hover {
+      background: var(--soft);
+    }
+  }
+
+  &[open] {
+    padding-bottom: 12px;
+
+    > summary {
+      margin-bottom: 8px;
+    }
+  }
+}
+
 table.conjugation-table,
 table.plain {
   width: 100%;

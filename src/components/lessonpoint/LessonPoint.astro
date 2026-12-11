@@ -42,18 +42,12 @@ const key = `${point.book}-${point.lesson}-${point.point}`;
       <Blocks content={point.explanation} />
     </div>
     {point.customContent && <Blocks content={point.customContent} />}
-    {point.table ? (
-      <>
-        <h5>Képzés</h5>
-        {point.table.kind === 'noun' ? (
-          <NounTable table={point.table} key={key} />
-        ) : (
-          <WordTable table={point.table} key={key} />
-        )}
-      </>
-    ) : (
-      ''
-    )}
+    {point.table &&
+      (point.table.kind === 'noun' ? (
+        <NounTable table={point.table} key={key} />
+      ) : (
+        <WordTable table={point.table} key={key} />
+      ))}
     {point.examples && (
       <>
         <h5>Példák</h5>
