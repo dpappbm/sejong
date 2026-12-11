@@ -320,7 +320,7 @@ const placeRows: Text[][] = [
       [sinoNumber('2등', '이등'), 'második hely'],
       [sinoNumber('3등', '삼등'), 'harmadik hely'],
     ],
-    text`verseny, osztály, sorsolás: ${koreanGlossedInRow('1등을 하다')} „első lesz” (${reference('lesson-3A-8', '3A 8. lecke')})`
+    text`verseny, osztály, sorsolás: ${koreanGlossedInRow(text`${sinoNumber('1등', '일등')}을 하다`)} „első lesz” (${reference('lesson-3A-8', '3A 8. lecke')})`
   ),
   wordRow(
     '위',

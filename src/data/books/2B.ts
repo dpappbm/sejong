@@ -8,6 +8,7 @@ import {
   paragraph,
   reference,
   simpleTable,
+  sinoNumber,
   text,
 } from '../../lib/richText';
 import { presentModifier, withAOrEo, withPast, withEu, withPlainStem, type Word } from '../../lib/conjugation';
@@ -98,7 +99,10 @@ const points: PointSource[] = [
       paragraph`Főnév után azt a ${bold('helyet')} jelöli, ${bold('ahonnan')} egy cselekvés vagy állapot kiindul, és ezt ${bold('hangsúlyozza')}. Az ${korean('에서')} és a ${korean('부터')} összetétele, gyakran ${korean('까지')}-val párban. Minden főnév után ugyanaz.`,
     ],
     examples: [
-      [text`세종학당${bold('에서부터')} 걸어서 10분쯤 걸려요.`, 'A Szedzsong Intézettől gyalog kb. 10 perc.'],
+      [
+        text`세종학당${bold('에서부터')} 걸어서 ${sinoNumber('10분')}쯤 걸려요.`,
+        'A Szedzsong Intézettől gyalog kb. 10 perc.',
+      ],
       [text`집${bold('에서부터')} 학교까지 뛰어왔어요.`, 'Otthonról egészen az iskoláig futottam.'],
       [text`여기${bold('에서부터')} 저기까지 청소해 주세요.`, 'Innen addig takarítsd ki, kérlek.'],
       [text`공항${bold('에서부터')} 비가 오기 시작했어요.`, 'Már a reptéren elkezdett esni.'],

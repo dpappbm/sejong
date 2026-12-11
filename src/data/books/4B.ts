@@ -1,4 +1,4 @@
-import { bold, korean, list, paragraph, reference, text } from '../../lib/richText';
+import { bold, korean, list, paragraph, reference, sinoNumber, text } from '../../lib/richText';
 import {
   presentModifier,
   withAOrEo,
@@ -284,7 +284,7 @@ const points: PointSource[] = [
     ],
     examples: [
       [
-        text`40대는 청소년들${bold('에 비해서')} 결혼을 해야 한다는 응답이 많았습니다.`,
+        text`${sinoNumber('40대')}는 청소년들${bold('에 비해서')} 결혼을 해야 한다는 응답이 많았습니다.`,
         'A negyvenesek körében a fiatalokhoz képest többen válaszolták, hogy házasodni kell.',
       ],
       [text`올해는 작년${bold('에 비해')} 비가 많이 왔어요.`, 'Idén a tavalyihoz képest sok eső esett.'],
@@ -356,7 +356,7 @@ const points: PointSource[] = [
       ],
     ],
     ownNote: [
-      paragraph`Ne keverjük a ${reference('3A-07-1')} ${korean('-(으)ㄴ 지')} szerkezetével („… óta”): az utóbbit szóközzel írjuk (${korean('만난 지 1년')}), a ${korean('-는지')} egybeírandó.`,
+      paragraph`Ne keverjük a ${reference('3A-07-1')} ${korean('-(으)ㄴ 지')} szerkezetével („… óta”): az utóbbit szóközzel írjuk (${korean(text`만난 지 ${sinoNumber('1년')}`)}), a ${korean('-는지')} egybeírandó.`,
       paragraph`Gyakori kész kifejezés a ${bold(korean('그래서 그런지'))} (${korean('그렇다 + -(으)ㄴ지')}) „talán ezért, lehet, hogy emiatt”, és általánosan ${korean('-아서/어서 그런지')} „talán azért, mert …”: feltételezett okot mond, utána nem jön ${korean('알다/모르다')}. ${korean('피곤해서 그런지 머리가 아파요')} „Talán a fáradtságtól fáj a fejem.”`,
     ],
   },
@@ -664,7 +664,7 @@ const points: PointSource[] = [
     },
     examples: [
       [
-        text`10년 후엔 행복한 가정을 이루고 있${bold('지 않을까 싶어요')}.`,
+        text`${sinoNumber('10년')} 후엔 행복한 가정을 이루고 있${bold('지 않을까 싶어요')}.`,
         'Azt hiszem, tíz év múlva boldog családom lesz.',
       ],
       [text`내일은 비가 오${bold('지 않을까 싶어요')}.`, 'Azt hiszem, holnap esni fog.'],
@@ -735,7 +735,7 @@ const points: PointSource[] = [
       [text`벌써 졸업을 한${bold('다니')}! 믿기지가 않습니다.`, 'Hogy már diplomázunk! El sem hiszem.'],
       [text`그 사람이 가수${bold('라니')} 정말 몰랐어요.`, 'Hogy ő énekes! Ezt tényleg nem tudtam.'],
       [
-        text`10월인데 이렇게 ${bold('덥다니')}!`,
+        text`${sinoNumber('10월')}인데 이렇게 ${bold('덥다니')}!`,
         'Október van, és ilyen meleg!',
         '-다니 előtt nincs ㅂ-változás: 덥다니',
       ],

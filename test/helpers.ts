@@ -1,6 +1,6 @@
 // Checks shared by the content tests. Each returns the list of problems; the tests expect an empty list.
 import type { CorrectIncorrect, Example } from '../src/data/types';
-import { exampleParts, plainText, type Content, type Text, type TextElement } from '../src/lib/richText';
+import { exampleParts, flatText, plainText, type Content, type Text, type TextElement } from '../src/lib/richText';
 
 const isEmpty = (text: Text | undefined) => !text || !plainText(text).trim();
 
@@ -44,6 +44,13 @@ export const untranslatedKorean = (where: string, content: Content): string[] =>
         return isTranslated || korean.startsWith('-') ? [] : [`${where}: without translation: ${korean}`];
       });
     });
+
+/** A number written with digits before a Korean word: 3년, 10 분. */
+const DIGIT_NUMBER = /\d\s?[가-힣]/;
+
+/** Korean numbers written with digits outside nativeNumber() and sinoNumber(), which would show no reading. */
+export const unmarkedNumbers = (where: string, texts: Text[]): string[] =>
+  texts.filter(text => DIGIT_NUMBER.test(flatText(text, () => ''))).map(text => `${where}: ${plainText(text)}`);
 
 const LESSON_MENTION = /[1-4][AB] \d{1,2}\.((,? és \d{1,2}\.)*) leck|Alapszabályok \d\./;
 

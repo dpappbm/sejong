@@ -1,7 +1,11 @@
 import { describe, expect, it } from 'vitest';
+import groups from '../../src/data/groups';
 import { numbersCards, numbersIntro } from '../../src/data/numbers';
-import { elementsOf, examplesOf, numberReading, plainText, textsOf } from '../../src/lib/richText';
-import { incompleteExamples, unlinkedMentions, untranslatedKorean } from '../helpers';
+import pronunciation from '../../src/data/pronunciation';
+import type { RelatedGroup } from '../../src/data/types';
+import { referenceSources, sampleTexts } from '../../src/lib/references';
+import { elementsOf, examplesOf, numberReading, plainText, textsOf, type Text } from '../../src/lib/richText';
+import { incompleteExamples, unlinkedMentions, unmarkedNumbers, untranslatedKorean } from '../helpers';
 
 describe('numbers chapter', () => {
   it('has different ids', () => {
@@ -47,5 +51,36 @@ describe('numbers chapter', () => {
       block.kind === 'list' ? block.items : 'content' in block ? block.content : []
     );
     expect(unlinkedMentions('introduction', texts)).toEqual([]);
+  });
+});
+
+describe('numbers of the other content', () => {
+  it('are number elements where written with digits', () => {
+    const groupTexts = (groups as RelatedGroup[]).flatMap((group): Text[] => [
+      ...textsOf(group.explanation),
+      ...(group.kind === 'form'
+        ? group.members.flatMap(([, breakdown, , example]) => [breakdown, ...example])
+        : [
+            ...(group.examples ?? []).flat(),
+            ...sampleTexts(group.correctIncorrect),
+            ...(group.side ?? []).map(([, side]) => side),
+          ]),
+    ]);
+    const pronunciationTexts = [
+      ...pronunciation.categories.flatMap(category =>
+        (category.extra?.rows ?? []).flatMap(([, , examples]) => examples.map(([korean]) => korean))
+      ),
+      ...Object.values(pronunciation.lessons).flatMap(entry => [
+        entry.sampleWord,
+        entry.rule,
+        entry.note ?? '',
+        ...entry.examples.map(([korean]) => korean),
+      ]),
+    ];
+    expect([
+      ...referenceSources().flatMap(({ id, texts }) => unmarkedNumbers(id, texts)),
+      ...unmarkedNumbers('groups', groupTexts),
+      ...unmarkedNumbers('pronunciation', pronunciationTexts),
+    ]).toEqual([]);
   });
 });

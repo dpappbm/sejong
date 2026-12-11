@@ -1,4 +1,14 @@
-import { bold, korean, koreanWithTranslation, list, paragraph, reference, simpleTable, text } from '../../lib/richText';
+import {
+  bold,
+  korean,
+  koreanWithTranslation,
+  list,
+  paragraph,
+  reference,
+  simpleTable,
+  sinoNumber,
+  text,
+} from '../../lib/richText';
 import {
   presentModifier,
   createWord,
@@ -164,7 +174,7 @@ const points: PointSource[] = [
         'Mindenkinek más étel ízlik.',
         '르-rendhagyó: 다르다 → 달라요',
       ],
-      [text`이 버스는 10분${bold('마다')} 와요.`, 'Ez a busz tízpercenként jön.'],
+      [text`이 버스는 ${sinoNumber('10분')}${bold('마다')} 와요.`, 'Ez a busz tízpercenként jön.'],
     ],
     ownNote: [
       paragraph`Néhány szónál inkább a ${korean('매-')} előtag használatos: ${korean('매일')} „minden nap” (= ${korean('날마다')}), ${korean('매주')} „minden héten”, ${korean('매년')} „minden évben”. ${korean('매일마다')} kerülendő (kétszer mondja ugyanazt).`,
@@ -734,7 +744,7 @@ const points: PointSource[] = [
     ],
     examples: [
       [text`방학 ${bold('동안')} 한국을 여행했어요.`, 'A szünetben beutaztam Koreát.'],
-      [text`3년 ${bold('동안')} 한국어를 공부했어요.`, 'Három évig tanultam koreaiul.'],
+      [text`${sinoNumber('3년')} ${bold('동안')} 한국어를 공부했어요.`, 'Három évig tanultam koreaiul.'],
       [text`얼마 ${bold('동안')} 한국에 있을 거예요?`, 'Mennyi ideig leszel Koreában?'],
       [text`두 시간 ${bold('동안')} 기다렸어요.`, 'Két órát vártam.'],
     ],

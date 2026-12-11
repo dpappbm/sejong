@@ -41,7 +41,7 @@ Other numbers, Latin letters, parentheses and alternatives inside a phrase are n
 
 ```json
 "spokenForms": {
-  "서울에 산 지 5년이 됐어요.": "서울에 산 지 오 년이 됐어요.",
+  "1주년": "일 주년",
   "한글날 (10. 9.)": "한글날",
   "상을 타다/받다": "상을 타다, 상을 받다"
 }

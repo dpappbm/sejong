@@ -72,6 +72,13 @@ describe('readNumbers', () => {
     expect(readNumbers('21살', 'native')).toBe('스물한 살');
   });
 
+  it('reads a month as one word, with the two irregular month names', () => {
+    expect(readNumbers('3월', 'sino')).toBe('삼월');
+    expect(readNumbers('6월', 'sino')).toBe('유월');
+    expect(readNumbers('10월', 'sino')).toBe('시월');
+    expect(readNumbers('3월 15일', 'sino')).toBe('삼월 십오 일');
+  });
+
   it('reads decimals digit by digit', () => {
     expect(readNumbers('2.5', 'sino')).toBe('이 점 오');
     expect(readNumbers('0.75', 'sino')).toBe('영 점 칠오');

@@ -1,4 +1,4 @@
-import { bold, korean, list, paragraph, simpleTable, text } from '../lib/richText';
+import { bold, korean, list, paragraph, simpleTable, sinoNumber, text } from '../lib/richText';
 import type { RelatedGroup } from './types';
 
 export default [
@@ -378,7 +378,10 @@ export default [
         `3A-05-2`,
         text`${bold('-(으)려')} + -면`,
         `ha … akarsz`,
-        [text`시청에 가${bold('려면')} 2호선을 타세요.`, `Ha a városházára akarsz menni, szállj fel a 2-es metróra.`],
+        [
+          text`시청에 가${bold('려면')} ${sinoNumber('2호선')}을 타세요.`,
+          `Ha a városházára akarsz menni, szállj fel a 2-es metróra.`,
+        ],
       ],
       [
         `4A-01-1`,
@@ -775,7 +778,7 @@ export default [
         `4B-12-1`,
         text`-는다 + ${bold('-니')}`,
         `hogy …! (el sem hiszem)`,
-        [text`10월인데 이렇게 덥${bold('다니')}!`, `Október van, és ilyen meleg!`],
+        [text`${sinoNumber('10월')}인데 이렇게 덥${bold('다니')}!`, `Október van, és ilyen meleg!`],
       ],
     ],
   },

@@ -148,7 +148,7 @@ export const comparisonTable = (patterns: [string, string], rows: [Example, Exam
 
 // ---------- reading ----------
 /** The text without formatting; a number form gives what numberText() makes of it. */
-function flatText(value: Text, numberText: (element: NumberElement) => string): string {
+export function flatText(value: Text, numberText: (element: NumberElement) => string): string {
   const flat = (part: Text): string => {
     if (typeof part === 'string') return part;
     if (!('kind' in part)) return part.map(flat).join('');
