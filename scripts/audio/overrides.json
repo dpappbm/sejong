@@ -104,6 +104,14 @@
       "F5": { "method": "plain", "speed": 0.7, "seed": 2 },
       "M4": { "method": "plain", "speed": 0.7, "seed": 5 },
       "M2": { "method": "plain", "speed": 0.7, "seed": 3 }
-    }
+    },
+    "몇 시에 만날까요? 세 시에 만나요.": { "F5": { "method": "plain", "speed": 0.8, "seed": 1 } },
+    "밥을 먹어요? 네. 밥을 먹어요.": { "M2": { "method": "plain", "speed": 0.8, "seed": 4 } },
+    "읽다": { "F5": { "method": "plain", "speed": 0.8, "seed": 5 } },
+    "십삼": { "F5": { "method": "plain", "speed": 0.9, "seed": 1 } },
+    "저는 회사원이에요.": { "F1": { "method": "plain", "speed": 0.8, "seed": 3 } },
+    "제 이름은 안나예요.": { "F5": { "method": "plain", "speed": 0.7, "seed": 5 } },
+    "셋": { "M4": { "method": "carrier", "speed": 0.9, "seed": 5 } },
+    "세": { "M4": { "method": "plain", "speed": 0.9, "seed": 3 } }
   }
 }

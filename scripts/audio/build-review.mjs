@@ -1,11 +1,14 @@
 // Builds three local pages from the generated sound files in scripts/audio/work/: index.html with every text of the
 // book, review.html with the takes the measurements find suspicious, and pronunciation.html with the examples of the
-// pronunciation boxes, which have to be said exactly as the book expects. Not part of the site.
-// Usage: npm run audio:review -- --book 3A
+// pronunciation boxes, which have to be said exactly as the book expects. With --select also selection.html with the
+// chosen texts, after a fix. Not part of the site. Every page keeps its own ratings.
+// Usage: npm run audio:review -- --book 3A [--select "하나, 한" --select "읽다@F5,M2" …]
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 
-const { values: options } = parseArgs({ options: { book: { type: 'string', default: '3A' } } });
+const { values: options } = parseArgs({
+  options: { book: { type: 'string', default: '3A' }, select: { type: 'string', multiple: true, default: [] } },
+});
 const { book } = options;
 const directory = new URL('./', import.meta.url);
 const audio = new URL('../../public/audio/', directory);
@@ -35,10 +38,14 @@ const RATINGS = [
 ];
 const escape = text => text.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
 
-/** Why a take deserves a listen (empty: nothing found). A take picked by its seed has been listened to. */
+/** A take picked by its seed has been listened to; a list, when every word with a problem is picked so. */
+const isListenedTo = entry =>
+  entry.override?.seed || entry.items?.every(item => !item.problems.length || entry.override?.[item.text]?.seed);
+
+/** Why a take deserves a listen (empty: nothing found). */
 function suspicions(entry) {
   if (entry.peak < 0.05) return ['néma'];
-  if (entry.override?.seed) return [];
+  if (isListenedTo(entry)) return [];
   const found = entry.problems.map(problem => PROBLEMS[problem] ?? problem);
   if (entry.fallback) found.push('tartalék módszer');
   else if (entry.usable / entry.takes < 0.3 && !entry.problems.length)
@@ -103,10 +110,10 @@ button{font:inherit;cursor:pointer}.play{border:2px solid var(--accent);backgrou
 .note{font:inherit;font-size:.78rem;padding:2px 5px;width:130px;border:1px solid var(--line);background:var(--bg);color:inherit}button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .bar{position:fixed;inset:auto 0 0;background:var(--panel);border-top:1px solid var(--line);padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:center}.bar button{background:var(--accent);color:var(--on-accent);padding:8px 16px;border:0}`;
 
-const script = `
+const script = name => `
 const names = ${JSON.stringify(Object.fromEntries(texts.map(text => [text.id, text.spoken])))};
 const labels = ${JSON.stringify(Object.fromEntries(RATINGS.map(([value, label]) => [value, label.toLowerCase()])))};
-const storageKey = 'audio-review-${book}';
+const storageKey = 'audio-review-${book}-${name}';
 const audio = new Audio();
 let current;
 let saved = {};
@@ -161,8 +168,11 @@ document.addEventListener('click', async event => {
   }
 });`;
 
-const page = (title, intro, content) =>
-  `<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title}</title><style>${style}</style></head><body><main><header><h1>${title}</h1><p>${intro}</p></header>${content}</main><div class="bar"><button id="copy">Jegyzet másolása</button><span id="status" role="status"></span></div><script>${script}</script></body></html>`;
+const writePage = (name, title, intro, content) =>
+  writeFileSync(
+    new URL(`work/${name}.html`, directory),
+    `<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title}</title><style>${style}</style></head><body><main><header><h1>${title}</h1><p>${intro}</p></header>${content}</main><div class="bar"><button id="copy">Jegyzet másolása</button><span id="status" role="status"></span></div><script>${script(name)}</script></body></html>`
+  );
 
 const lessons = [...new Set(texts.map(text => text.uses[0].lesson))].sort((a, b) => a - b);
 const sections = lessons
@@ -171,35 +181,44 @@ const sections = lessons
       `<section><h2>${lesson}. lecke</h2>${table(texts.filter(text => text.uses[0].lesson === lesson).map(text => row(text)))}</section>`
   )
   .join('');
-writeFileSync(
-  new URL('work/index.html', directory),
-  page(
-    `${book} hangfájlok`,
-    `Gépi hang (Supertonic 3). ${texts.length} szöveg, ${Object.keys(voices).length} hang.`,
-    sections
-  )
+writePage(
+  'index',
+  `${book} hangfájlok`,
+  `Gépi hang (Supertonic 3). ${texts.length} szöveg, ${Object.keys(voices).length} hang.`,
+  sections
 );
 
 const isSuspicious = (voice, text) => (cells.get(`${voice}-${text.id}`)?.suspicions.length ?? 0) > 0;
 const suspicious = texts.filter(text => Object.keys(voices).some(voice => isSuspicious(voice, text)));
-writeFileSync(
-  new URL('work/review.html', directory),
-  page(
-    `${book} gyanús hangfájlok`,
-    'Csak azok, amelyeknél a mérés gondot talált. Az ok a lejátszó alatt pirossal olvasható.',
-    `<section>${table(suspicious.map(text => row(text, voice => isSuspicious(voice, text))))}</section>`
-  )
+writePage(
+  'review',
+  `${book} gyanús hangfájlok`,
+  'Csak azok, amelyeknél a mérés gondot talált. Az ok a lejátszó alatt pirossal olvasható.',
+  `<section>${table(suspicious.map(text => row(text, voice => isSuspicious(voice, text))))}</section>`
 );
 
 const isPronunciation = text => text.uses.some(({ source }) => source === 'pronunciation');
-writeFileSync(
-  new URL('work/pronunciation.html', directory),
-  page(
-    `${book} kiejtés-példák`,
-    'A szöveg alatt az elvárt kiejtés. Rossz az a hang, amelyik mást mond: az oldalon annál a hangnál nem lesz gomb.',
-    `<section>${table(texts.filter(isPronunciation).map(text => row(text)))}</section>`
-  )
+writePage(
+  'pronunciation',
+  `${book} kiejtés-példák`,
+  'A szöveg alatt az elvárt kiejtés. Rossz az a hang, amelyik mást mond: az oldalon annál a hangnál nem lesz gomb.',
+  `<section>${table(texts.filter(isPronunciation).map(text => row(text)))}</section>`
 );
+
+/** --select "<spoken text>" (every voice) or "<spoken text>@F5,M2" (only those voices). */
+const selection = options.select.map(choice => {
+  const [spoken, voiceList] = choice.split('@');
+  const text = texts.find(candidate => candidate.spoken === spoken);
+  if (!text) throw new Error(`--select: book ${book} has no spoken text "${spoken}"`);
+  return { text, chosen: voiceList?.split(',') };
+});
+if (selection.length)
+  writePage(
+    'selection',
+    `${book} válogatás`,
+    'A javítás után meghallgatandó fájlok.',
+    `<section>${table(selection.map(({ text, chosen }) => row(text, voice => !chosen || chosen.includes(voice))))}</section>`
+  );
 
 const counts = {};
 for (const [key, entry] of cells) {
