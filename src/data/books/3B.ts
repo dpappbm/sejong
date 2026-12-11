@@ -1,4 +1,4 @@
-import { bold, korean, list, paragraph, reference, text } from '../../lib/richText';
+import { bold, korean, list, paragraph, reference, sinoNumber, text } from '../../lib/richText';
 import {
   presentModifier,
   withAOrEo,
@@ -655,7 +655,7 @@ const points: PointSource[] = [
       [text`요리가 다 되어 ${bold('가요')}. 조금만 기다리세요.`, 'Mindjárt kész az étel, várjatok egy kicsit.'],
     ],
     ownNote: [
-      paragraph`A ${korean('-아/어 오다')} a múltból a jelen felé tartó folyamatot jelenti: ${korean('10년 동안 한국어를 공부해 왔어요')} „tíz éve tanulok koreaiul (egészen mostanáig)”.`,
+      paragraph`A ${korean('-아/어 오다')} a múltból a jelen felé tartó folyamatot jelenti: ${korean(text`${sinoNumber('10년')} 동안 한국어를 공부해 왔어요`)} „tíz éve tanulok koreaiul (egészen mostanáig)”.`,
     ],
   },
   {

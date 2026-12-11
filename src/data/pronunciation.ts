@@ -1,4 +1,4 @@
-import { bold, lineBreak, reference, text } from '../lib/richText';
+import { bold, lineBreak, nativeNumber, reference, sinoNumber, text } from '../lib/richText';
 import type { LessonPronunciation, PronunciationCategory, PronunciationData } from './types';
 
 const categories: PronunciationCategory[] = [
@@ -247,7 +247,7 @@ const lessons: Record<string, LessonPronunciation> = {
     rule: 'A [ㄱ], [ㄷ], [ㅂ] hangzású 받침 után a ㄷ [ㄸ]-nek, a ㅂ [ㅃ]-nek hangzik.',
     examples: [
       [text`${bold('깍두기')} 좀 더 주세요.`, '깍뚜기', 'Kérek még egy kis kaktugit (retekkimcsit).'],
-      [text`${bold('10분쯤')} 걸려요.`, '십뿐쯤', 'Kb. 10 percig tart.'],
+      [text`${bold(text`${sinoNumber('10분')}쯤`)} 걸려요.`, '십뿐쯤', 'Kb. 10 percig tart.'],
     ],
   },
   '1B-8': {
@@ -308,7 +308,7 @@ const lessons: Record<string, LessonPronunciation> = {
     rule: 'Figyelj a ㅈ, ㅉ, ㅊ kiejtésére! A ㅈ lágy. A ㅉ-nél a legfeszesebb a torok. A ㅊ-nél jön ki a legtöbb levegő.',
     examples: [
       [text`같이 ${bold('저녁')} 먹어요.`, '저녁', 'Vacsorázzunk együtt.'],
-      [text`${bold('아침 7시쯤에')} 일어나요.`, '아침 일곱씨쯔메', 'Reggel 7 körül kelek.'],
+      [text`${bold(text`아침 ${nativeNumber('7시')}쯤에`)} 일어나요.`, '아침 일곱씨쯔메', 'Reggel 7 körül kelek.'],
     ],
   },
   '2A-5': {
@@ -425,7 +425,7 @@ const lessons: Record<string, LessonPronunciation> = {
     hungarian: 'házasság',
     rule: 'Az ㄴ, ㄹ, ㅁ, ㅇ után álló ㅎ-t gyengén is ejthetjük (a tankönyv a mintaszóban halványan jelöli).',
     examples: [
-      [text`언니가 9월에 ${bold('결혼해요')}.`, '', 'A nővérem szeptemberben férjhez megy.'],
+      [text`언니가 ${sinoNumber('9월')}에 ${bold('결혼해요')}.`, '', 'A nővérem szeptemberben férjhez megy.'],
       [text`저는 오늘 ${bold('은행에')} 갈 거예요.`, '', 'Ma bankba megyek.'],
     ],
   },
@@ -453,7 +453,7 @@ const lessons: Record<string, LessonPronunciation> = {
     hungarian: 'beiratkozás (iskolába)',
     rule: 'Ha a ㅂ 받침 után ㅎ jön, a kettő összeolvad: [ㅍ].',
     examples: [
-      [text`3월에 ${bold('입학을')} 해요.`, '이파글', 'Márciusban kezdem az iskolát.'],
+      [text`${sinoNumber('3월')}에 ${bold('입학을')} 해요.`, '이파글', 'Márciusban kezdem az iskolát.'],
       [text`${bold('급하게')} 나오다가 미끄러졌어.`, '그파게', 'Sietve jöttem ki, és elcsúsztam.'],
       [text`무늬가 너무 ${bold('복잡한')} 것 같아요.`, '복짜판', 'Szerintem túl bonyolult a minta.'],
     ],
@@ -804,7 +804,7 @@ const lessons: Record<string, LessonPronunciation> = {
   '4B-12': {
     category: 'phrasing',
     studentBookPage: 104,
-    sampleWord: '저는 ∨ 이번에 4단계를 끝으로 ∨ 세종학당을 마치는 ∨ 안나입니다.',
+    sampleWord: text`저는 ∨ 이번에 ${sinoNumber('4단계')}를 끝으로 ∨ 세종학당을 마치는 ∨ 안나입니다.`,
     samplePronunciation: '',
     hungarian: 'Anna vagyok, és ezzel a 4. szinttel befejezem a Szedzsong Intézetet.',
     rule: 'A hosszú mondatot értelmi egységekre tagolva természetesebb mondani.',

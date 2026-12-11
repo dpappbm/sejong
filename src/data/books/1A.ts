@@ -16,6 +16,7 @@ import {
   paragraph,
   reference,
   simpleTable,
+  sinoNumber,
   text,
 } from '../../lib/richText';
 import type { BookData } from '../types';
@@ -224,7 +225,10 @@ export default {
           text`가: 의사예요? 나: 아니요, 의사${bold('가 아니에요')}. 간호사예요.`,
           '– Orvos vagy? – Nem, nem vagyok orvos. Ápoló vagyok.',
         ],
-        [text`제 전화번호는 010-1234가 ${bold('아니에요')}.`, 'Az én telefonszámom nem 010-1234.'],
+        [
+          text`제 전화번호는 ${sinoNumber('010-1234', '공일공 일이삼사')}가 ${bold('아니에요')}.`,
+          'Az én telefonszámom nem 010-1234.',
+        ],
       ],
     },
     {
@@ -563,7 +567,7 @@ export default {
       examples: [
         [text`일곱 시${bold('에')} 시작해요.`, 'Hétkor kezdődik.'],
         [text`토요일${bold('에')} 친구를 만나요.`, 'Szombaton találkozom a barátommal.'],
-        [text`3월 15일${bold('에')} 한국에 가요.`, 'Március 15-én Koreába megyek.'],
+        [text`${sinoNumber('3월 15일')}${bold('에')} 한국에 가요.`, 'Március 15-én Koreába megyek.'],
         ['내일 뭐 해요?', 'Mit csinálsz holnap? (a 내일 nem kap 에-t)'],
       ],
       correctIncorrect: [

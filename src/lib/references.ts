@@ -64,7 +64,8 @@ export interface ReferenceSource {
 
 const isDefined = <T>(value: T | undefined): value is T => value !== undefined;
 
-const sampleTexts = (items: CorrectIncorrect[] = []): Text[] =>
+/** The texts of correct and incorrect samples. */
+export const sampleTexts = (items: CorrectIncorrect[] = []): Text[] =>
   items
     .flatMap(item =>
       'correct' in item

@@ -7,6 +7,7 @@ import {
   paragraph,
   reference,
   simpleTable,
+  sinoNumber,
   text,
 } from '../../lib/richText';
 import {
@@ -356,7 +357,10 @@ const points: PointSource[] = [
       [text`쭉 가서 왼쪽${bold('으로')} 가세요.`, 'Menjen egyenesen, aztán balra.'],
       [text`이 버스는 시청${bold('으로')} 가요.`, 'Ez a busz a városháza felé megy.'],
       [text`이쪽${bold('으로')} 오세요.`, 'Jöjjön erre.'],
-      [text`2층${bold('으로')} 올라가세요.`, 'Menjen fel az első emeletre (2층).'],
+      [
+        text`${sinoNumber('2층')}${bold('으로')} 올라가세요.`,
+        text`Menjen fel az első emeletre (${sinoNumber('2층')}).`,
+      ],
       [
         text`학교에 지하철${bold('로')} 가요.`,
         'Metróval megyek iskolába.',

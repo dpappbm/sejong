@@ -14,9 +14,11 @@ import {
   exampleList,
   korean,
   list,
+  nativeNumber,
   paragraph,
   reference,
   simpleTable,
+  sinoNumber,
   text,
 } from '../../lib/richText';
 import type { BookData, PointSource } from '../types';
@@ -417,7 +419,10 @@ const points: PointSource[] = [
     },
     examples: [
       [text`환불하${bold('려면')} 영수증이 필요합니다.`, 'A visszatérítéshez szükség van a blokkra.'],
-      [text`명동에 가${bold('려면')} 4호선을 타세요.`, 'Ha Myeongdongba akarsz menni, szállj fel a 4-es metróra.'],
+      [
+        text`명동에 가${bold('려면')} ${sinoNumber('4호선')}을 타세요.`,
+        'Ha Myeongdongba akarsz menni, szállj fel a 4-es metróra.',
+      ],
       [
         text`한국어를 잘하${bold('려면')} 매일 들${bold('어야 돼요')}.`,
         'Ha jól akarsz tudni koreaiul, minden nap hallgatnod kell.',
@@ -476,7 +481,7 @@ const points: PointSource[] = [
     },
     examples: [
       [
-        text`이 노트북은 3년 전에 샀${bold('잖아요')}. 그래서 자주 고장 나요.`,
+        text`이 노트북은 ${sinoNumber('3년')} 전에 샀${bold('잖아요')}. 그래서 자주 고장 나요.`,
         'Hiszen ezt a laptopot három éve vettem, ezért romlik el gyakran.',
       ],
       [text`어제 제가 말${bold('했잖아요')}.`, 'Hiszen tegnap megmondtam!'],
@@ -545,10 +550,13 @@ const points: PointSource[] = [
       ],
     },
     examples: [
-      [text`여자 친구하고 만${bold('난 지')} 곧 3년이 돼.`, 'Nemsokára három éve járunk a barátnőmmel.'],
+      [
+        text`여자 친구하고 만${bold('난 지')} 곧 ${sinoNumber('3년')}이 돼.`,
+        'Nemsokára három éve járunk a barátnőmmel.',
+      ],
       [text`한국어를 배${bold('운 지')} 얼마나 됐어요?`, 'Mióta tanulsz koreaiul?'],
-      [text`서울에 ${bold('산 지')} 5년이 됐어요.`, 'Öt éve élek Szöulban.', 'ㄹ-tő: 살다 → 산 지'],
-      [text`밥을 먹${bold('은 지')} 30분밖에 안 지났어요.`, 'Csak fél órája ettem.'],
+      [text`서울에 ${bold('산 지')} ${sinoNumber('5년')}이 됐어요.`, 'Öt éve élek Szöulban.', 'ㄹ-tő: 살다 → 산 지'],
+      [text`밥을 먹${bold('은 지')} ${sinoNumber('30분')}밖에 안 지났어요.`, 'Csak fél órája ettem.'],
     ],
     ownNote: [
       paragraph`A ${korean('지')} itt önálló szó („idő, óta”), ezért mindig ${bold('szóközzel')} írjuk: ${korean('만난 지')}. Napokra, hónapokra: ${korean('온 지 일주일 됐어요')} „egy hete jöttem”.`,
@@ -1123,10 +1131,13 @@ const points: PointSource[] = [
         },
       },
       {
-        incorrect: '이야기해 보니까 벌써 12시가 됐어요.',
+        incorrect: text`이야기해 보니까 벌써 ${nativeNumber('12시')}가 됐어요.`,
         reason: 'nem próba: beszélgetés közben telt el az idő',
       },
-      { correct: '이야기하다 보니까 벌써 12시가 됐어요.', translation: 'Ahogy beszélgettünk, már 12 óra is lett.' },
+      {
+        correct: text`이야기하다 보니까 벌써 ${nativeNumber('12시')}가 됐어요.`,
+        translation: 'Ahogy beszélgettünk, már 12 óra is lett.',
+      },
       { incorrect: '열심히 연습하다 보니까 잘하게 될 거예요.', reason: 'jövő idő nem állhat utána' },
       {
         correct: '열심히 연습하다 보면 잘하게 될 거예요.',
@@ -1292,7 +1303,7 @@ const points: PointSource[] = [
         '-는다 előtt nincs ㄷ-változás: 듣는다',
       ],
       [text`그 영화는 정말 감동적이${bold('었다')}.`, 'Az a film igazán megható volt.'],
-      [text`이 사람은 10년 전에 가수${bold('였다')}.`, 'Ez az ember tíz éve énekes volt.'],
+      [text`이 사람은 ${sinoNumber('10년')} 전에 가수${bold('였다')}.`, 'Ez az ember tíz éve énekes volt.'],
       [text`올해는 비가 많이 오지 ${bold('않을 것이다')}.`, 'Idén valószínűleg nem fog sokat esni.'],
     ],
     ownNote: [

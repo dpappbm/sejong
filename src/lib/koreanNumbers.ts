@@ -53,14 +53,20 @@ export function nativeKorean(value: number, beforeCounter: boolean): string {
 }
 
 const HANGUL_AFTER = /^[가-힣]/;
+/** The month names that drop the last sound of the number: 유월 (June), 시월 (October). */
+const MONTH_FORMS: Record<number, string> = { 6: '유', 10: '시' };
 
 /**
  * The text with its numbers read in the given system: "20대" → "이십 대", "3시" → "세 시", "2.5" → "이 점 오".
- * A counter right after the number is separated by a space, as in written Korean (이십 대, 세 시).
+ * A counter right after the number is separated by a space, as in written Korean (이십 대, 세 시); a month name is
+ * one word (삼월, 시월).
  */
 export function readNumbers(written: string, system: NumberSystem): string {
   return written.replace(/(\d+)(?:\.(\d+))?/g, (match, whole: string, fraction: string | undefined, offset: number) => {
-    const counter = HANGUL_AFTER.test(written.slice(offset + match.length));
+    const after = written.slice(offset + match.length);
+    if (system === 'sino' && fraction === undefined && after.startsWith('월'))
+      return MONTH_FORMS[Number(whole)] ?? sinoKorean(Number(whole));
+    const counter = HANGUL_AFTER.test(after);
     let reading: string;
     if (system === 'native') {
       if (fraction !== undefined) throw new Error(`No native Korean decimal: ${match}`);

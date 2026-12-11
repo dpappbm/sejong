@@ -7,6 +7,7 @@ import {
   paragraph,
   reference,
   simpleTable,
+  sinoNumber,
   text,
 } from '../../lib/richText';
 import {
@@ -46,7 +47,7 @@ const points: PointSource[] = [
     },
     examples: [
       [
-        text`여건이 ${bold('된다면')} 외국에서 1년쯤 살아 봤으면 해요.`,
+        text`여건이 ${bold('된다면')} 외국에서 ${sinoNumber('1년')}쯤 살아 봤으면 해요.`,
         'Ha a körülmények engedik, szeretnék egy évet külföldön élni.',
       ],
       [text`복권에 당첨${bold('된다면')} 세계 여행을 하고 싶어요.`, 'Ha megnyerném a lottót, beutaznám a világot.'],
@@ -81,7 +82,10 @@ const points: PointSource[] = [
       ],
     },
     examples: [
-      [text`외국에서 1년쯤 살아 ${bold('봤으면 해요')}.`, 'Szeretnék egyszer egy évet külföldön élni.'],
+      [
+        text`외국에서 ${sinoNumber('1년')}쯤 살아 ${bold('봤으면 해요')}.`,
+        'Szeretnék egyszer egy évet külföldön élni.',
+      ],
       [text`이번 시험에 꼭 합격${bold('했으면 해요')}.`, 'Nagyon remélem, hogy átmegyek ezen a vizsgán.'],
       [text`주말에 날씨가 좀 따뜻${bold('했으면 좋겠어요')}.`, 'Bárcsak hétvégén kicsit melegebb lenne.'],
       [text`내일은 덜 ${bold('더웠으면')}….`, 'Bárcsak holnap kevésbé lenne meleg…', 'ㅂ-rendhagyó: 덥다 → 더웠으면'],
