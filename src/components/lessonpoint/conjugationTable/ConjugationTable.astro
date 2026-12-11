@@ -1,17 +1,24 @@
 ---
+// The collapsed "Képzés" bar of a grammar point: the conjugation table of the sample words.
 ---
 
-<div class="table-wrapper">
-  <table class="conjugation-table">
-    <thead>
-      <tr>
-        <th>Szó</th>
-        <th>Típus</th>
-        <slot name="head" />
-      </tr>
-    </thead>
-    <tbody>
-      <slot name="body" />
-    </tbody>
-  </table>
-</div>
+<details class="conjugation">
+  <summary>
+    <span class="disclosure-arrow" aria-hidden="true"></span>
+    <b>Képzés</b>
+  </summary>
+  <div class="table-wrapper">
+    <table class="conjugation-table">
+      <thead>
+        <tr>
+          <th>Szó</th>
+          <th>Típus</th>
+          <slot name="head" />
+        </tr>
+      </thead>
+      <tbody>
+        <slot name="body" />
+      </tbody>
+    </table>
+  </div>
+</details>
