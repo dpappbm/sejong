@@ -115,6 +115,7 @@ const nativeCounterRows = (
     ['권', 'könyv, füzet', '책 다섯 권', 'öt könyv'],
     ['장', 'lapos dolog (papír, jegy, fénykép)', '표 세 장', 'három jegy'],
     ['대', 'jármű, gép', '차 두 대', 'két autó'],
+    ['가지', 'fajta', '두 가지', 'kétféle'],
     ['살', 'életkor', '스무 살', 'húszéves'],
     ['시', 'óra (időpont)', '아홉 시', 'kilenc óra'],
     ['시간', 'óra (időtartam)', '두 시간', 'két óra hosszat'],
@@ -675,7 +676,22 @@ const onlyRows: Text[][] = [
     ['몇 명이에요?', 'Hányan vannak?'],
     ['친구 몇 명이 왔어요.', 'Eljött néhány barát.']
   ),
-  meaningRow('여러', 'több, számos', ['여러 번', 'többször, sokszor']),
+  meaningRow(
+    '여러',
+    'több, számos (darab, alkalom, ember)',
+    ['여러 번', 'többször, sokszor'],
+    ['여러 나라에 가 봤어요.', 'Több országban jártam már.']
+  ),
+  meaningRow(
+    '여러 가지',
+    text`sokféle, különféle (fajta) (${reference('lesson-2B-7', '2B 7. lecke')})`,
+    ['여러 가지 음식', 'sokféle étel'],
+    ['여러 가지 행사를 해요.', 'Különféle rendezvényeket tartanak.']
+  ),
+  meaningRow('여러분', 'mindannyian; kedves … (megszólítás)', [
+    '여러분, 안녕하세요?',
+    'Jó napot mindenkinek! (így szólítja meg a tanár az osztályt)',
+  ]),
   meaningRow(sinoNumber('수십, 수백, 수천'), 'több tíz, több száz, több ezer', [
     sinoNumber('수십 명'),
     'több tucat ember',
@@ -881,6 +897,10 @@ const cards: [id: NumbersCard['id'], title: string, content: Content][] = [
         text`${bold('모자라다 ↔ 부족하다')}: a ${korean('모자라다')} hétköznapibb, konkrét, megszámolható hiány (${korean('돈이 모자라요')} „nem elég a pénz”); a ${korean('부족하다')} általánosabb és írottabb, főnévként is él (${korean('부족')} „hiány”). Mindkettő a ${reference('lesson-3A-6', '3A 6. lecke')} jegyzeteiben is szerepel.`
       ),
       ...labelledTable('Csak, mindössze, összesen', QUANTITY_HEADERS, onlyRows),
+      list(
+        text`${bold('여러 ↔ 여러 가지')}: a ${korean('여러')} a darabot számolja (${korean('여러 사람')} „sok ember”), a ${korean('여러 가지')} a fajtát (${korean('여러 가지 사람')} „mindenféle ember”). A ${korean('가지')} számlálószó: ${nativeNumber('한 가지')} „egyféle”, ${nativeNumber('두 가지')} „kétféle”, kérdés: ${korean('몇 가지')} „hányféle?”`,
+        text`${bold('여러분 ↔ 여러 번')}: szinte egyformán hangzanak, az írás dönt. Az egybeírt ${korean('여러분')} „mindannyian”: a ${korean('분')} az ember tiszteleti számlálószava, mint a ${nativeNumber('손님 두 분')} „két vendég”. A külön írt ${korean('여러 번')} „többször”: a ${korean('번')} az alkalom, mint a ${nativeNumber('한 번')} „egyszer”.`
+      ),
     ],
   ],
 ];
