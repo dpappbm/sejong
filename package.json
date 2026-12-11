@@ -15,6 +15,7 @@
     "format:check": "prettier --check .",
     "astro": "astro",
     "audio:setup": "node scripts/audio/docker.mjs setup",
+    "audio:stop": "node scripts/audio/docker.mjs stop",
     "audio:collect": "node scripts/audio/collect-texts.mjs",
     "audio:generate": "node scripts/audio/docker.mjs generate",
     "audio:review": "node scripts/audio/build-review.mjs",

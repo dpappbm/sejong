@@ -7,22 +7,33 @@ import numpy as np
 HOP, WINDOW = 0.0025, 0.005
 # Final consonants pronounced as an unreleased stop (index of the syllable's final in its Unicode code point).
 STOP_FINALS = {1, 2, 3, 7, 9, 14, 17, 18, 19, 20, 22, 23, 24, 25, 26}
+# A word of a list that is read one by one.
+LIST_ITEM = re.compile("[가-힣]{1,3}")
 
 
 def syllable_count(text):
     return len(re.findall("[가-힣]", text))
 
 
+def list_items(text):
+    """The words of a list of short words (하나, 한), which are read one by one; None for any other text."""
+    items = text.split(", ")
+    return items if len(items) > 1 and all(LIST_ITEM.fullmatch(item) for item in items) else None
+
+
 def length_class(text):
-    """The class of a spoken text in profiles.json: short, stop, medium or long."""
+    """The class of a spoken text in profiles.json: single, short, stop, medium or long; list for a list of words."""
+    if list_items(text):
+        return "list"
     syllables = syllable_count(text)
     if syllables >= 8:
         return "long"
     if syllables >= 3:
         return "medium"
     last = re.findall("[가-힣]", text)[-1]
-    is_stop = (ord(last) - 0xAC00) % 28 in STOP_FINALS
-    return "stop" if is_stop and not re.search("[ ,]", text) else "short"
+    if (ord(last) - 0xAC00) % 28 in STOP_FINALS and not re.search("[ ,]", text):
+        return "stop"
+    return "single" if syllables == 1 else "short"
 
 
 def target_length(text, factor):

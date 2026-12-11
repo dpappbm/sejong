@@ -17,9 +17,9 @@ npm run audio:generate -- --write    # generate them
 npm run audio:review -- --book 3A    # build the two listening pages
 ```
 
-Generating takes about 4 seconds per file on a four-core laptop, uses all its cores and about 2 GB of memory (less with `--workers 2`). The run can be stopped at any time: the next one continues with the missing files.
+Generating takes about 4 seconds per file on a four-core laptop, uses all its cores and about 2 GB of memory (less with `--workers 2`). The run can be stopped at any time with `npm run audio:stop` (on Windows stopping the command alone may leave the container running): every finished file is saved in the manifest right away, and the same command continues with the missing files.
 
-To listen, open one of the pages in `scripts/audio/work/`: `index.html` (every text), `review.html` (only the files the measurements find suspicious) or `pronunciation.html` (the examples of the pronunciation boxes, with the pronunciation the book expects). They work from the disk, remember your ratings in the browser and copy them with one button.
+To listen, open one of the pages in `scripts/audio/work/`: `index.html` (every text), `review.html` (only the files the measurements find suspicious), `pronunciation.html` (the examples of the pronunciation boxes, with the pronunciation the book expects) or, after a fix, `selection.html` (only the texts given with `--select "하나, 한"` or `--select "읽다@F5,M2"`, repeated). They work from the disk, remember the ratings of each page in the browser and copy them with one button.
 
 ## What gets a sound file
 
@@ -33,7 +33,7 @@ To listen, open one of the pages in `scripts/audio/work/`: `index.html` (every t
 | `src/data/vocabulary/<book>.ts` | `textbook` (the `own` words get no sound)                                                                             |
 | `src/data/pronunciation.ts`     | `examples` of the lessons of the book                                                                                 |
 
-Markup is dropped, and the same text gets one file. Some texts are read differently than written (`spoken-text.mjs`): the speakers of a dialogue (`가:`, `나:`) are left out, and `하나/한` is read as `하나, 한`.
+Markup is dropped, and the same text gets one file. Some texts are read differently than written (`spoken-text.mjs`): the speakers of a dialogue (`가:`, `나:`) are left out, `하나/한` is read as `하나, 한`, and in the pronunciation boxes the intonation arrows (`↗`, `↘`) are left out and a pause mark (`∨`) becomes a short pause (`그럼, 다음에 만나요.`).
 
 A number written as a number element of the content (`nativeNumber('3시')`, `sinoNumber('20대')` in `src/lib/richText.ts`) knows its number system, so it is read out by rule: `세 시`, `이십 대` (`readAloud()`, `src/lib/koreanNumbers.ts`). The "Számok" chapter, which uses these the most, is not collected yet; it would be a new source in `collect-texts.mjs`.
 
@@ -51,7 +51,7 @@ Other numbers, Latin letters, parentheses and alternatives inside a phrase are n
 
 | File                                                     | Role                                                                     |
 | -------------------------------------------------------- | ------------------------------------------------------------------------ |
-| `docker.mjs`                                             | `audio:setup` and `audio:generate`: runs the container                   |
+| `docker.mjs`                                             | `audio:setup`, `audio:generate`, `audio:stop`: runs the container        |
 | `Dockerfile`, `requirements.txt`                         | the environment, with exact versions                                     |
 | `collect-texts.mjs`                                      | `audio:collect`: content files → `work/texts-<book>.json`                |
 | `spoken-text.mjs`                                        | the spoken form of a text                                                |
@@ -84,19 +84,25 @@ Options of `npm run audio:generate -- …`:
 
 ## Settings and why
 
-Every text is synthesized several times (5 seeds per speed, 8 steps) and the best take is kept. Four classes by the length of the text, in syllables:
+Every text is synthesized several times (5 seeds per speed, 8 steps) and the best take is kept. Five classes by the length of the text, in syllables:
 
 | Class    | Text                                   | F1        | F5        | M4        | M2        |
 | -------- | -------------------------------------- | --------- | --------- | --------- | --------- |
 | `long`   | 8 or more                              | 0.75      | 0.75      | 0.77      | 0.75      |
 | `medium` | 3–7                                    | 0.7       | 0.7       | 0.7       | 0.7       |
-| `short`  | 1–2                                    | 1.05, 1.2 | 0.9, 1.05 | 0.9, 1.05 | 0.9, 1.05 |
+| `short`  | 2                                      | 1.05, 1.2 | 0.9, 1.05 | 0.9, 1.05 | 0.9, 1.05 |
+| `single` | 1                                      | 1.05, 1.2 | 0.9       | 0.9, 1.05 | 0.9, 1.05 |
 | `stop`   | 1–2, ending in an unreleased stop (밥) | carrier   | carrier   | carrier   | period    |
+
+A list of short words (`하나, 한`, `책, 밖, 부엌`: words of at most 3 syllables, separated by commas) is class `list`: every word is synthesized alone, by its own class, and they are joined with a pause (`listPause` in `profiles.json`, after the 250 ms of silence of each word). Read in one go, the words ran together, the last ones were rushed or left out, and the pitch kept rising. The takes of a list are given in `takes` by word, and apply to the word alone too.
+
+A file whose class has changed (for example by a new class) is generated again, like one whose entry in `takes` has changed.
 
 They come from listening tests in which every take was rated good, acceptable or bad:
 
 - **Short words need a faster setting.** The model plans about 1.6 seconds even for one syllable. Slowed down, it may say the word twice or stretch it.
 - **Sentences: 0.75.** 11 of 12 sentences were rated good at 0.75, 4 of 12 at 0.8 and at 0.85. F5 and M4 sound rushed above that; F1 and M2 bear it better. The take of typical length is kept.
+- **F5 cuts one syllable short at 1.05**, or says it rushed (`씨`, `반`, `쉰`), so its one-syllable words get only 0.9.
 - **M4 says words of 3–7 syllables a little fast.** In a comparison 0.65 sounded better, but the package accepts nothing below 0.7, so the words stayed at 0.7.
 - **Final stops: a carrier sentence.** `밥. 그래요.` is synthesized and cut at the pause: 11 of 24 good, none bad. With a comma or `...` at the end 4 of 24 were good. The carrier starts with ㄱ, because a ㄴ would nasalize the final stop and a vowel would link to it. Without a clear pause the word is read alone (`fallback`).
 - **More steps do not help.** 16 steps sound nearly the same as 8 and take twice as long.

@@ -16,6 +16,8 @@ export function spokenText(rawText, spokenForms = {}) {
   const spoken =
     spokenForms[text] ??
     text
+      .replace(/\s*[↗↘]/g, '') // intonation arrows of the pronunciation boxes
+      .replace(/,?\s*∨\s*/g, ', ') // pause marks of the pronunciation boxes: a short pause
       .replace(/(^|\s)[가나다]:\s*/g, '$1') // speakers of a dialogue
       .replace(/\s*–\s*/g, ' ') // answer after a dash
       .replace(/[〈〉《》“”‘’"']/g, '')

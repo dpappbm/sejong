@@ -13,7 +13,7 @@ import time
 
 import numpy as np
 
-from score import length_class, levels, measure, problems, score, segments
+from score import length_class, levels, list_items, measure, problems, score, segments
 
 SCRIPTS = os.path.dirname(os.path.abspath(__file__))
 MODEL, AUDIO, WORK = "/model", "/audio", "/work"
@@ -110,13 +110,21 @@ def save(y, path):
     os.replace(part, path)
 
 
-def generate(job):
-    voice, audio_id, text = job
+def override_of(text, voice):
+    """The take given in overrides.json for a text; for a list, those of its words, keyed by the word."""
+    items = list_items(text)
+    if not items:
+        return TAKES.get(text, {}).get(voice)
+    found = {item: override_of(item, voice) for item in items}
+    return {item: take for item, take in found.items() if take} or None
+
+
+def best_take(text, voice):
+    """The manifest fields of the chosen take of a text that is not a list, and its samples."""
     kind = length_class(text)
     profile = PROFILES["voices"][voice][kind]
     factor = profile["length"]
-    override = TAKES.get(text, {}).get(voice)
-    started = time.time()
+    override = override_of(text, voice)
     if override:
         method, speeds = override.get("method", profile["method"]), [override["speed"]]
     else:
@@ -130,24 +138,49 @@ def generate(job):
         fallback, method = True, PROFILES["fallback"]["method"]
         takes = make_takes(text, voice, method, PROFILES["fallback"]["speeds"], seeds, factor)
     best = choose(takes, kind)
-    y = finish(best["x"])
+    return finish(best["x"]), dict(
+        method=method,
+        speed=best["speed"],
+        seed=best["seed"],
+        fallback=fallback,
+        speech=round(best["length"], 2),
+        span=round(best["span"], 1),
+        problems=best["problems"],
+        usable=sum(not take["problems"] for take in takes),
+        takes=len(takes),
+    )
+
+
+def list_take(items, voice):
+    """The words of a list one by one, with a pause between them."""
+    pause = np.zeros(int(PROFILES["listPause"] * tts.sample_rate))
+    words = [best_take(item, voice) for item in items]
+    y = np.concatenate([part for x, _ in words for part in (x, pause)][:-1])
+    fields = [dict(text=item, **details) for item, (_, details) in zip(items, words)]
+    return y, dict(
+        method="list",
+        items=fields,
+        fallback=any(word["fallback"] for word in fields),
+        problems=sorted({problem for word in fields for problem in word["problems"]}),
+        usable=sum(word["usable"] for word in fields),
+        takes=sum(word["takes"] for word in fields),
+    )
+
+
+def generate(job):
+    voice, audio_id, text = job
+    started = time.time()
+    items = list_items(text)
+    y, details = list_take(items, voice) if items else best_take(text, voice)
     path = f"{AUDIO}/{voice}/{audio_id}.mp3"
     save(y, path)
     return voice, audio_id, dict(
         text=text,
-        kind=kind,
-        method=method,
-        speed=best["speed"],
-        seed=best["seed"],
-        override=override,
-        fallback=fallback,
+        kind=length_class(text),
+        override=override_of(text, voice),
+        **details,
         seconds=round(len(y) / tts.sample_rate, 2),
-        speech=round(best["length"], 2),
-        span=round(best["span"], 1),
         peak=round(float(np.abs(y).max()), 3),
-        problems=best["problems"],
-        usable=sum(not take["problems"] for take in takes),
-        takes=len(takes),
         bytes=os.path.getsize(path),
         cost=round(time.time() - started, 1),
     )
@@ -180,10 +213,11 @@ def main():
 
     def is_done(voice, text):
         entry = manifest.get(voice, {}).get(text["id"])
-        # a new or changed entry in overrides.json makes the file outdated
+        # a new or changed entry in overrides.json, or another class, makes the file outdated
         return (
             entry is not None
-            and entry["override"] == TAKES.get(text["spoken"], {}).get(voice)
+            and entry["kind"] == length_class(text["spoken"])
+            and entry["override"] == override_of(text["spoken"], voice)
             and os.path.exists(f"{AUDIO}/{voice}/{text['id']}.mp3")
         )
 
