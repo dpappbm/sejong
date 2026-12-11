@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import overrides from '../../scripts/audio/overrides.json';
 import packList from '../../scripts/audio/packs.json';
 import { audioId, spokenText } from '../../scripts/audio/spoken-text.mjs';
-import { plainText, type Text } from './richText';
+import { readAloud, type Text } from './richText';
 
 /** The voices in the order of the menu. All of them are machine voices. */
 export const VOICES = [
@@ -39,7 +39,7 @@ export function createSoundOf({ books, voices, hasFile, spokenForms, excluded }:
     if (!book || !books.has(book)) return null;
     let spoken: string;
     try {
-      spoken = spokenText(plainText(korean), spokenForms);
+      spoken = spokenText(readAloud(korean), spokenForms);
     } catch {
       return null; // a text without a spoken form was never recorded
     }

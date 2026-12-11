@@ -28,3 +28,34 @@
     }
   }
 }
+
+// A number with its system: 20대 [이십 대] (kínai). The reading only for forms written with digits.
+.number-reading {
+  margin-left: 0.25em;
+  color: var(--muted);
+  font-size: 0.9em;
+}
+
+.number-system {
+  display: inline-block;
+  margin-left: 0.3em;
+  padding: 0 6px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.5;
+  vertical-align: 0.1em;
+  white-space: nowrap;
+
+  &.native {
+    color: var(--native-number);
+    background: var(--native-number-background);
+  }
+
+  &.sino {
+    color: var(--sino-number);
+    background: var(--sino-number-background);
+  }
+}

@@ -14,7 +14,7 @@ const { book } = options;
 const load = async path =>
   (await runnerImport(path, { root: process.cwd(), configFile: false, logLevel: 'error' })).module;
 const { BOOK_DATA } = await load('/src/lib/content.ts');
-const { examplesOf, plainText } = await load('/src/lib/richText.ts');
+const { examplesOf, plainText, readAloud } = await load('/src/lib/richText.ts');
 const { default: vocabulary } = await load('/src/data/vocabulary/index.ts');
 const { default: pronunciation } = await load('/src/data/pronunciation.ts');
 const { spokenForms } = JSON.parse(readFileSync(new URL('overrides.json', directory), 'utf8'));
@@ -26,7 +26,7 @@ const add = (source, lesson, korean, hungarian, pronunciationText) =>
   entries.push({
     source,
     lesson,
-    text: oneLine(plainText(korean)),
+    text: oneLine(readAloud(korean)), // numbers spelled out: "20대" → "이십 대"
     hungarian: oneLine(plainText(hungarian)),
     ...(pronunciationText?.length ? { pronunciation: [pronunciationText].flat().join(' → ') } : {}),
   });

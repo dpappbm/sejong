@@ -1,22 +1,40 @@
-// The "Számok" chapter: the two number systems and the counters of each.
+// The "Számok" chapter: the two number systems, the counters of each, and the words used with numbers.
+// Every number form is a nativeNumber() or sinoNumber() element: it is shown with its system, and with its reading if
+// it is written with digits (20대 [이십 대]).
 import {
   bold,
   exampleList,
   korean,
   koreanGlossedInRow,
   koreanWithTranslation,
+  lineBreak,
   list,
+  nativeNumber,
+  numberGlossedInRow,
   paragraph,
   reference,
   simpleTable,
+  sinoNumber,
   text,
+  translation,
   type Content,
+  type NumberElement,
   type Text,
 } from '../lib/richText';
 import type { NumbersCard } from './types';
 
 const UNCHANGED = 'változatlan';
 const NONE = '–';
+
+/** A number form with its Hungarian line under it. */
+const numberWithTranslation = (element: NumberElement, hungarian: Text): Text => [element, translation(hungarian)];
+
+/** Number forms with their Hungarian lines, one under the other: a series of a regular pattern. */
+const series = (...items: [NumberElement, string][]): Text =>
+  items.flatMap(([element, hungarian]) => numberWithTranslation(element, hungarian));
+
+/** Lines of a table cell. */
+const lines = (...items: Text[]): Text => items.flatMap((item, index) => (index ? [lineBreak, item] : [item]));
 
 /** A number with its native form, the native form before a counter (if it is different) and the Sino-Korean form. */
 const numberRow = (number: string, native: string | null, beforeCounter: string | null, sino: string): Text[] => [
@@ -51,11 +69,11 @@ const numberRows = [
 ];
 
 const largeNumberRows: Text[][] = [
-  ['1\u00a0000', koreanGlossedInRow('천'), 'ezer', NONE],
-  ['10\u00a0000', koreanGlossedInRow('만'), 'tízezer', 'új egység'],
-  ['100\u00a0000', koreanGlossedInRow('십만'), 'százezer', '10 × 10\u00a0000'],
-  ['1\u00a0000\u00a0000', koreanGlossedInRow('백만'), 'egymillió', '100 × 10\u00a0000'],
-  ['10\u00a0000\u00a0000', koreanGlossedInRow('천만'), 'tízmillió', '1\u00a0000 × 10\u00a0000'],
+  ['1 000', koreanGlossedInRow('천'), 'ezer', NONE],
+  ['10 000', koreanGlossedInRow('만'), 'tízezer', 'új egység'],
+  ['100 000', koreanGlossedInRow('십만'), 'százezer', '10 × 10 000'],
+  ['1 000 000', koreanGlossedInRow('백만'), 'egymillió', '100 × 10 000'],
+  ['10 000 000', koreanGlossedInRow('천만'), 'tízmillió', '1 000 × 10 000'],
 ];
 
 const counterRow = ([counter, meaning, example, translation]: [string, string, string, string]): Text[] => [
@@ -76,6 +94,7 @@ const nativeCounterRows = (
     ['잔', 'pohár, csésze', '커피 한 잔', 'egy csésze kávé'],
     ['권', 'könyv, füzet', '책 다섯 권', 'öt könyv'],
     ['장', 'lapos dolog (papír, jegy, fénykép)', '표 세 장', 'három jegy'],
+    ['대', 'jármű, gép', '차 두 대', 'két autó'],
     ['살', 'életkor', '스무 살', 'húszéves'],
     ['시', 'óra (időpont)', '아홉 시', 'kilenc óra'],
     ['시간', 'óra (időtartam)', '두 시간', 'két óra hosszat'],
@@ -108,27 +127,524 @@ const sinoCounterRows = (
 const bothRows: Text[][] = [
   [
     koreanGlossedInRow('번'),
-    koreanWithTranslation('한 번', 'egyszer'),
-    koreanWithTranslation('일 번', '1-es szám'),
+    numberWithTranslation(nativeNumber('한 번'), 'egyszer'),
+    numberWithTranslation(sinoNumber('일 번'), '1-es szám'),
     'alkalom, illetve sorszám',
   ],
   [
     koreanGlossedInRow('분'),
-    koreanWithTranslation('두 분', 'két fő (tiszteleti)'),
-    koreanWithTranslation('이 분', 'két perc'),
+    numberWithTranslation(nativeNumber('두 분'), 'két fő (tiszteleti)'),
+    numberWithTranslation(sinoNumber('이 분'), 'két perc'),
     'ember, illetve perc',
   ],
   [
-    koreanGlossedInRow('달 / 개월'),
-    koreanWithTranslation('한 달', 'egy hónap'),
-    koreanWithTranslation('일 개월', 'egy hónap'),
-    text`ugyanazt jelenti; a ${koreanGlossedInRow('달')} hétköznapi, a ${koreanGlossedInRow('개월')} hivatalosabb`,
+    koreanGlossedInRow('살 / 세'),
+    numberWithTranslation(nativeNumber('스무 살'), 'húszéves'),
+    numberWithTranslation(sinoNumber('이십 세'), 'húszéves'),
+    text`ugyanazt jelenti; a ${koreanGlossedInRow('살')} hétköznapi, a ${koreanGlossedInRow('세')} hivatalos, írott`,
+  ],
+];
+
+// ---------- 7. durations ----------
+const durationRows: Text[][] = [
+  [
+    'nap',
+    numberWithTranslation(nativeNumber('이틀'), 'két nap'),
+    numberWithTranslation(sinoNumber('이 일'), 'két nap'),
+    text`a napoknak saját koreai szavuk van (lásd lent); a ${koreanGlossedInRow('일')} írottabb, és nagyjából 3 naptól a beszédben is gyakoribb`,
   ],
   [
-    koreanGlossedInRow('살 / 세'),
-    koreanWithTranslation('스무 살', 'húszéves'),
-    koreanWithTranslation('이십 세', 'húszéves'),
-    text`ugyanazt jelenti; a ${koreanGlossedInRow('살')} hétköznapi, a ${koreanGlossedInRow('세')} hivatalos, írott`,
+    'hét',
+    numberWithTranslation(nativeNumber('두 주'), 'két hét'),
+    lines(numberWithTranslation(sinoNumber('일주일'), 'egy hét'), numberWithTranslation(sinoNumber('2주'), 'két hét')),
+    text`a leggyakoribb a ${koreanGlossedInRow('일주일')} (${reference('lesson-1B-1', '1B 1. lecke')}); két héttől ${koreanGlossedInRow('이 주')} vagy ${koreanGlossedInRow('이 주일')}`,
+  ],
+  [
+    'hónap',
+    numberWithTranslation(nativeNumber('여섯 달'), 'hat hónap'),
+    numberWithTranslation(sinoNumber('육 개월'), 'hat hónap'),
+    text`ugyanazt jelenti; a ${koreanGlossedInRow('달')} hétköznapi, a ${koreanGlossedInRow('개월')} hivatalosabb (szerződés, tanfolyam)`,
+  ],
+  [
+    'év',
+    numberWithTranslation(nativeNumber('두 해'), 'két év'),
+    numberWithTranslation(sinoNumber('이 년'), 'két év'),
+    text`a ${koreanGlossedInRow('해')} számmal választékos, ritkább; él viszont a ${koreanGlossedInRow('올해')} „idén” (${reference('lesson-2B-10', '2B 10. lecke')}) és a ${koreanGlossedInRow('해마다')} „évente” szóban`,
+  ],
+  [
+    'óra',
+    numberWithTranslation(nativeNumber('두 시간'), 'két óra'),
+    NONE,
+    text`időtartamnál az óra csak koreai eredetű, a perc kínai: ${numberGlossedInRow(nativeNumber('두 시간'))} ${numberGlossedInRow(sinoNumber('삼십 분'))} „két és fél óra”`,
+  ],
+];
+
+const dayWordRows: Text[][] = (
+  [
+    ['1', '하루', '일 일'],
+    ['2', '이틀', '이 일'],
+    ['3', '사흘', '삼 일'],
+    ['4', '나흘', '사 일'],
+    ['5', '닷새', '오 일'],
+    ['6', '엿새', '육 일'],
+    ['7', '이레', '칠 일'],
+    ['8', '여드레', '팔 일'],
+    ['9', '아흐레', '구 일'],
+    ['10', '열흘', '십 일'],
+    ['15', '보름', '십오 일'],
+  ] as [string, string, string][]
+).map(([days, native, sino]) => [
+  `${days} nap`,
+  numberGlossedInRow(nativeNumber(native)),
+  numberGlossedInRow(sinoNumber(sino)),
+]);
+
+const timeRelationRows: Text[][] = [
+  [
+    koreanGlossedInRow('전(에)'),
+    text`… ezelőtt, … előtt (${reference('1B-10-1')})`,
+    series(
+      [sinoNumber('3일 전'), 'három nappal ezelőtt'],
+      [sinoNumber('2주 전'), 'két hete'],
+      [nativeNumber('한 달 전'), 'egy hónapja'],
+      [sinoNumber('1년 전'), 'egy éve']
+    ),
+  ],
+  [
+    koreanGlossedInRow('후(에) / 뒤(에)'),
+    text`… múlva, … után (${reference('1B-08-1')})`,
+    series(
+      [sinoNumber('3일 후'), 'három nap múlva'],
+      [sinoNumber('2주 후'), 'két hét múlva'],
+      [nativeNumber('한 시간 뒤'), 'egy óra múlva']
+    ),
+  ],
+  [
+    koreanGlossedInRow('동안'),
+    text`… ideig, … alatt (${reference('2A-11-2')})`,
+    series(
+      [nativeNumber('이틀 동안'), 'két napig'],
+      [sinoNumber('일주일 동안'), 'egy hétig'],
+      [nativeNumber('석 달 동안'), 'három hónapig']
+    ),
+  ],
+  [
+    koreanGlossedInRow('만에'),
+    '… után (újra), … elteltével',
+    series(
+      [sinoNumber('3일 만에'), 'három nap után'],
+      [nativeNumber('두 달 만에'), 'két hónap után'],
+      [sinoNumber('1년 만에'), 'egy év után (újra)']
+    ),
+  ],
+  [
+    koreanGlossedInRow('째'),
+    'már a hányadik (napja, éve) tart',
+    series(
+      [nativeNumber('이틀째'), 'második napja'],
+      [nativeNumber('사흘째'), 'harmadik napja'],
+      [sinoNumber('3년째'), 'harmadik éve']
+    ),
+  ],
+];
+
+// ---------- 8. ordinals and places ----------
+const ordinalRows: Text[][] = [
+  [
+    koreanGlossedInRow('번째'),
+    series(
+      [nativeNumber('첫 번째'), 'első'],
+      [nativeNumber('두 번째'), 'második'],
+      [nativeNumber('세 번째'), 'harmadik'],
+      [nativeNumber('열 번째'), 'tizedik'],
+      [nativeNumber('스무 번째'), 'huszadik']
+    ),
+    text`a sorszám általános alakja; az első ${numberGlossedInRow(nativeNumber('첫 번째'))}, nem ${koreanGlossedInRow('한 번째')}. Kérdés: ${koreanGlossedInRow('몇 번째예요?')} „hányadik?”`,
+  ],
+  [
+    koreanGlossedInRow('째'),
+    series([nativeNumber('첫째'), 'első'], [nativeNumber('둘째'), 'második'], [nativeNumber('셋째'), 'harmadik']),
+    text`gyerekek sorrendje (${numberGlossedInRow(nativeNumber('첫째 딸'))} „a legidősebb lány”, a legkisebb: ${koreanGlossedInRow('막내')}) és felsorolás (${numberGlossedInRow(nativeNumber('첫째로'))} „először is”)`,
+  ],
+  [
+    koreanGlossedInRow('첫'),
+    series(
+      [nativeNumber('첫날'), 'az első nap'],
+      [nativeNumber('첫눈'), 'az első hó; első látás'],
+      [nativeNumber('첫사랑'), 'első szerelem'],
+      [nativeNumber('첫 월급'), 'első fizetés']
+    ),
+    text`csak az „első”-nek van ilyen előtagja; ${koreanGlossedInRow('첫날')} (${reference('lesson-3B-10', '3B 10. lecke')}), ${koreanGlossedInRow('첫눈에 반하다')} „első látásra beleszeret” (${reference('lesson-4A-10', '4A 10. lecke')})`,
+  ],
+  [
+    koreanGlossedInRow('제'),
+    series(
+      [sinoNumber('제1과'), '1. lecke'],
+      [sinoNumber('제2회'), '2. alkalom (rendezvény)'],
+      [sinoNumber('제3장'), '3. fejezet']
+    ),
+    'hivatalos, írott számozás, kínai eredetű számmal',
+  ],
+];
+
+const placeRows: Text[][] = [
+  [
+    koreanGlossedInRow('등'),
+    series(
+      [sinoNumber('1등', '일등'), 'első hely'],
+      [sinoNumber('2등', '이등'), 'második hely'],
+      [sinoNumber('3등', '삼등'), 'harmadik hely']
+    ),
+    text`verseny, osztály, sorsolás: ${koreanGlossedInRow('1등을 하다')} „első lesz” (${reference('lesson-3A-8', '3A 8. lecke')})`,
+  ],
+  [
+    koreanGlossedInRow('위'),
+    series([sinoNumber('1위'), 'első hely'], [sinoNumber('2위'), 'második hely'], [sinoNumber('10위'), 'tizedik hely']),
+    text`rangsor, toplista, felmérés (${reference('lesson-2B-10', '2B 10. lecke')})`,
+  ],
+  [
+    koreanGlossedInRow('꼴찌'),
+    koreanWithTranslation('꼴찌를 하다', 'utolsó lesz'),
+    'az utolsó helyezett, hétköznapi szó',
+  ],
+  [
+    koreanGlossedInRow('최고'),
+    koreanWithTranslation('최고예요!', 'Szuper! (a legjobb)'),
+    text`a legjobb, csúcs (${reference('lesson-2B-4', '2B 4. lecke')})`,
+  ],
+];
+
+// ---------- 9. order ----------
+const orderRows: Text[][] = [
+  [
+    'először, előbb (mint más)',
+    koreanGlossedInRow('먼저'),
+    text`egy másik dolog előtt (${reference('lesson-1B-8', '1B 8. lecke')})`,
+  ],
+  [
+    'először (első alkalommal); eleinte',
+    koreanGlossedInRow('처음, 처음에'),
+    text`a dolog kezdete (${reference('lesson-1B-12', '1B 12. lecke')})`,
+  ],
+  ['legelőször', koreanGlossedInRow('맨 처음'), 'nyomatékos: a legelején'],
+  [
+    'először is, elsősorban',
+    koreanGlossedInRow('우선'),
+    text`ami a legfontosabb vagy legsürgősebb (${reference('lesson-3A-4', '3A 4. lecke')})`,
+  ],
+  ['mindenekelőtt', koreanGlossedInRow('무엇보다(도)'), 'ami mindennél fontosabb'],
+  [
+    'először is, másodszor',
+    lines(numberGlossedInRow(nativeNumber('첫째(로)')), numberGlossedInRow(nativeNumber('둘째(로)'))),
+    'felsorolás, érvelés',
+  ],
+  ['azután, aztán', koreanGlossedInRow('그다음에'), 'a következő lépés'],
+  [
+    'sorrendben, sorban',
+    koreanGlossedInRow('순서대로'),
+    text`a megadott sorrend szerint (${reference('lesson-3A-10', '3A 10. lecke')})`,
+  ],
+  ['egymás után, sorra', koreanGlossedInRow('차례로'), 'egyik a másik után'],
+  ['legelöl, leghátul', koreanGlossedInRow('맨 앞에, 맨 뒤에'), 'helyben: a sor elején, végén'],
+  ['utolsó helyen', koreanGlossedInRow('꼴찌로, 맨 마지막에'), 'versenyben, illetve sorban'],
+  ['utoljára (utolsó alkalommal)', koreanGlossedInRow('마지막으로'), 'az utolsó alkalom'],
+  [
+    'legutóbb, múltkor',
+    koreanGlossedInRow('지난번(에)'),
+    text`a legutóbbi alkalom (${reference('lesson-1B-8', '1B 8. lecke')})`,
+  ],
+  ['végül, végezetül', koreanGlossedInRow('마지막으로, 끝으로'), 'a felsorolás vagy a beszéd végén'],
+  [
+    'végül, végül is',
+    koreanGlossedInRow('결국'),
+    text`a dolgok kimenetele, gyakran nem a várt (${reference('lesson-3B-5', '3B 5. lecke')})`,
+  ],
+  [
+    'végre, végül',
+    koreanGlossedInRow('드디어, 마침내'),
+    text`amire vártunk (${reference('lesson-2A-11', '2A 11. lecke')})`,
+  ],
+];
+
+// ---------- 10. words used with numbers ----------
+const decadeRows: Text[][] = [
+  [
+    koreanGlossedInRow('대'),
+    series(
+      [sinoNumber('10대'), 'tizenévesek'],
+      [sinoNumber('20대'), 'huszonévesek, a húszas éveiben'],
+      [sinoNumber('30대'), 'harmincasok'],
+      [sinoNumber('20대 초반'), 'a húszas évei elején']
+    ),
+    text`korosztály (${reference('lesson-2B-12', '2B 12. lecke')}); ${koreanGlossedInRow('초반, 중반, 후반')} „eleje, közepe, vége”`,
+  ],
+  [
+    koreanGlossedInRow('년대'),
+    series(
+      [sinoNumber('1920년대'), 'az 1920-as évek'],
+      [sinoNumber('90년대'), 'a kilencvenes évek'],
+      [sinoNumber('2000년대'), 'a 2000-es évek']
+    ),
+    text`évtized; ${numberGlossedInRow(sinoNumber('20대'))} korosztály, ${numberGlossedInRow(sinoNumber('20년대'))} évtized`,
+  ],
+  [
+    koreanGlossedInRow('대 (számlálószó)'),
+    series(
+      [nativeNumber('차 한 대'), 'egy autó'],
+      [nativeNumber('컴퓨터 두 대'), 'két számítógép'],
+      [nativeNumber('자전거 세 대'), 'három kerékpár']
+    ),
+    'járművek és gépek számlálószava, koreai eredetű számmal',
+  ],
+];
+
+const proportionRows: Text[][] = [
+  [
+    koreanGlossedInRow('반'),
+    series([nativeNumber('한 시 반'), 'fél kettő (1:30)'], [nativeNumber('두 시간 반'), 'két és fél óra']),
+    text`fél; egész dolog fele: ${koreanGlossedInRow('절반')} (${reference('lesson-3B-6', '3B 6. lecke')})`,
+  ],
+  [
+    koreanGlossedInRow('배'),
+    series(
+      [nativeNumber('두 배'), 'kétszeres, kétszer annyi'],
+      [nativeNumber('세 배'), 'háromszoros'],
+      [nativeNumber('열 배'), 'tízszeres']
+    ),
+    'koreai eredetű számmal',
+  ],
+  [
+    koreanGlossedInRow('분의'),
+    series(
+      [sinoNumber('2분의 1', '이분의 일'), 'egyketted, fele'],
+      [sinoNumber('3분의 1', '삼분의 일'), 'egyharmad'],
+      [sinoNumber('4분의 3', '사분의 삼'), 'háromnegyed']
+    ),
+    'előbb a nevező: „3-ból 1”',
+  ],
+  [
+    koreanGlossedInRow('점'),
+    series([sinoNumber('2.5'), '2,5'], [sinoNumber('0.5'), '0,5'], [sinoNumber('36.5도'), '36,5 fok']),
+    'tizedesvessző helyett pont; a tizedesjegyeket egyenként mondjuk',
+  ],
+  [
+    koreanGlossedInRow('퍼센트 / 프로'),
+    series([sinoNumber('30%', '삼십 퍼센트'), '30 százalék'], [sinoNumber('50%', '오십 프로'), '50 százalék']),
+    text`a ${koreanGlossedInRow('프로')} hétköznapi`,
+  ],
+];
+
+const distributionRows: Text[][] = [
+  [
+    koreanGlossedInRow('씩'),
+    series(
+      [nativeNumber('하나씩'), 'egyenként'],
+      [nativeNumber('두 개씩'), 'kettesével'],
+      [nativeNumber('세 명씩'), 'hármasával (emberek)']
+    ),
+    'egyforma részekre osztva, fejenként',
+  ],
+  [
+    koreanGlossedInRow('더하기, 빼기, 곱하기, 나누기'),
+    series(
+      [sinoNumber('1 더하기 2는 3', '일 더하기 이는 삼'), '1 + 2 = 3'],
+      [sinoNumber('10 빼기 4는 6', '십 빼기 사는 육'), '10 − 4 = 6'],
+      [sinoNumber('3 곱하기 3은 9', '삼 곱하기 삼은 구'), '3 × 3 = 9'],
+      [sinoNumber('8 나누기 2는 4', '팔 나누기 이는 사'), '8 : 2 = 4']
+    ),
+    text`a négy alapművelet, kínai eredetű számmal; a ${koreanGlossedInRow('나누기')} „felosztás” is (${reference('lesson-3A-4', '3A 4. lecke')})`,
+  ],
+  [
+    koreanGlossedInRow('짝수 / 홀수'),
+    lines(koreanWithTranslation('짝수', 'páros szám'), koreanWithTranslation('홀수', 'páratlan szám')),
+    NONE,
+  ],
+];
+
+// ---------- 11. frequency ----------
+const COUNTS: Record<string, string> = { '한 번': 'egyszer', '두 번': 'kétszer', '세 번': 'háromszor' };
+
+/**
+ * One row per step of "period + 에 + count + 번". A Sino-Korean period and the native count are tagged one by one;
+ * with a native period the whole phrase is native.
+ */
+const frequencyRows = (hungarianPeriod: string, period: NumberElement, ...counts: string[]): Text[][] =>
+  counts.map(count => [
+    `${hungarianPeriod} ${COUNTS[count]}`,
+    period.system === 'native'
+      ? numberGlossedInRow(nativeNumber(`${period.content} ${count}`))
+      : [numberGlossedInRow(period), ' ', numberGlossedInRow(nativeNumber(count))],
+  ]);
+
+const frequencyTableRows: Text[][] = [
+  ...frequencyRows('naponta', nativeNumber('하루에'), '한 번', '두 번', '세 번'),
+  ...frequencyRows('hetente', sinoNumber('일주일에'), '한 번', '두 번', '세 번'),
+  ...frequencyRows('két hetente', sinoNumber('2주에'), '한 번', '두 번'),
+  ...frequencyRows('három hetente', sinoNumber('3주에'), '한 번'),
+  ...frequencyRows('havonta', nativeNumber('한 달에'), '한 번', '두 번', '세 번'),
+  ...frequencyRows('két havonta', nativeNumber('두 달에'), '한 번', '두 번'),
+  ...frequencyRows('három havonta', nativeNumber('석 달에'), '한 번'),
+  ...frequencyRows('évente', sinoNumber('1년에'), '한 번', '두 번'),
+  ...frequencyRows('két évente', sinoNumber('2년에'), '한 번'),
+];
+
+const everyFewDaysRows: Text[][] = (
+  [
+    ['kétnaponta', '이틀에', '2일에', ''],
+    ['háromnaponta', '사흘에', '3일에', ''],
+    ['négynaponta', '나흘에', '4일에', ''],
+    ['ötnaponta', '닷새에', '5일에', ' (ritka, választékos)'],
+    ['tíznaponta', '열흘에', '10일에', ''],
+  ] as [string, string, string, string][]
+).map(([hungarian, native, sino, note]) => [
+  hungarian,
+  [numberGlossedInRow(nativeNumber(`${native} 한 번`)), note],
+  [numberGlossedInRow(sinoNumber(sino)), ' ', numberGlossedInRow(nativeNumber('한 번'))],
+]);
+
+// ---------- 12. quantity ----------
+const QUANTITY_HEADERS = ['Koreaiul', 'Magyarul', 'Példa'];
+
+const approximationRows: Text[][] = [
+  [
+    koreanGlossedInRow('쯤'),
+    text`körülbelül, … körül (${reference('lesson-1B-5', '1B 5. lecke')})`,
+    koreanWithTranslation(text`${nativeNumber('세 시')}쯤`, 'három óra körül'),
+  ],
+  [
+    koreanGlossedInRow('정도'),
+    text`nagyjából, körülbelül (${reference('lesson-3A-9', '3A 9. lecke')})`,
+    koreanWithTranslation(text`${sinoNumber('30분')} 정도`, 'nagyjából fél óra'),
+  ],
+  [
+    koreanGlossedInRow('약'),
+    'kb. (szám előtt, írottabb)',
+    koreanWithTranslation(text`약 ${sinoNumber('100명')}`, 'kb. száz fő'),
+  ],
+  [
+    koreanGlossedInRow('거의'),
+    text`majdnem; tagadással: alig (${reference('lesson-3A-1', '3A 1. lecke')})`,
+    lines(
+      koreanWithTranslation('거의 다 왔어요.', 'Majdnem odaértünk.'),
+      koreanWithTranslation('거의 안 먹어요.', 'Alig eszik.')
+    ),
+  ],
+  [
+    numberGlossedInRow(nativeNumber('한두, 두세, 서너, 대여섯')),
+    'egy-két, két-három, három-négy, öt-hat',
+    lines(
+      numberWithTranslation(nativeNumber('두세 명'), 'két-három ember'),
+      numberWithTranslation(nativeNumber('서너 시간'), 'három-négy óra')
+    ),
+  ],
+];
+
+const limitRows: Text[][] = [
+  [
+    koreanGlossedInRow('이상'),
+    text`legalább, … vagy több (${reference('lesson-2B-6', '2B 6. lecke')})`,
+    koreanWithTranslation(text`${sinoNumber('30분')} 이상`, 'legalább fél óra'),
+  ],
+  [
+    koreanGlossedInRow('이하'),
+    '… vagy kevesebb, legfeljebb',
+    koreanWithTranslation(text`${nativeNumber('세 살')} 이하`, 'hároméves vagy fiatalabb'),
+  ],
+  [
+    koreanGlossedInRow('미만'),
+    'kevesebb mint (a határ nincs benne)',
+    koreanWithTranslation(text`${sinoNumber('19세')} 미만`, '19 év alatti'),
+  ],
+  [
+    koreanGlossedInRow('이내'),
+    text`… belül (${reference('lesson-3A-5', '3A 5. lecke')})`,
+    koreanWithTranslation(text`${sinoNumber('7일')} 이내`, '7 napon belül'),
+  ],
+  [
+    koreanGlossedInRow('넘다 / 넘게'),
+    text`túllép / több mint (${reference('lesson-2B-6', '2B 6. lecke')})`,
+    koreanWithTranslation(text`${nativeNumber('한 시간')} 넘게`, 'több mint egy órán át'),
+  ],
+  [
+    koreanGlossedInRow('남짓'),
+    'valamivel több mint',
+    koreanWithTranslation(text`${sinoNumber('10년')} 남짓`, 'valamivel több mint tíz év'),
+  ],
+  [
+    koreanGlossedInRow('적어도 / 최소한'),
+    'legalább',
+    koreanWithTranslation(text`적어도 ${nativeNumber('두 번')}`, 'legalább kétszer'),
+  ],
+  [
+    koreanGlossedInRow('많아야 / 최대'),
+    'legfeljebb',
+    koreanWithTranslation(text`많아야 ${nativeNumber('세 개')}`, 'legfeljebb három (darab)'),
+  ],
+];
+
+const enoughRows: Text[][] = [
+  [
+    koreanGlossedInRow('충분하다'),
+    text`elég, elegendő (${reference('lesson-3A-3', '3A 3. lecke')})`,
+    koreanWithTranslation('시간이 충분해요.', 'Van elég idő.'),
+  ],
+  [koreanGlossedInRow('넉넉하다'), 'bőven elég', koreanWithTranslation('돈이 넉넉해요.', 'Bőven van pénz.')],
+  [
+    koreanGlossedInRow('모자라다'),
+    text`nem elég, kevés, hiányzik (${reference('lesson-3A-2', '3A 2. lecke')})`,
+    koreanWithTranslation(text`${sinoNumber('천 원')}이 모자라요.`, 'Hiányzik ezer von.'),
+  ],
+  [
+    koreanGlossedInRow('부족하다'),
+    text`hiányos, kevés, nincs elég (${reference('lesson-2B-11', '2B 11. lecke')})`,
+    koreanWithTranslation('잠이 부족해요.', 'Keveset alszom.'),
+  ],
+  [
+    koreanGlossedInRow('남다'),
+    text`marad (${reference('lesson-2B-8', '2B 8. lecke')})`,
+    koreanWithTranslation(text`${nativeNumber('두 개')} 남았어요.`, 'Kettő maradt.'),
+  ],
+];
+
+const onlyRows: Text[][] = [
+  [
+    koreanGlossedInRow('밖에 + tagadás'),
+    text`csak (a kevés hangsúlyos) (${reference('2B-08-2')})`,
+    koreanWithTranslation(text`${nativeNumber('하나')}밖에 없어요.`, 'Csak egy van.'),
+  ],
+  [
+    koreanGlossedInRow('만'),
+    'csak',
+    koreanWithTranslation(text`${nativeNumber('한 번')}만 더 해 보세요.`, 'Próbáld meg még csak egyszer.'),
+  ],
+  [
+    koreanGlossedInRow('겨우'),
+    'mindössze, épp hogy',
+    koreanWithTranslation(text`겨우 ${nativeNumber('열 명')} 왔어요.`, 'Mindössze tízen jöttek.'),
+  ],
+  [
+    koreanGlossedInRow('모두 / 전부'),
+    text`összesen; mind (${reference('lesson-1A-6', '1A 6. lecke')})`,
+    koreanWithTranslation(text`모두 ${sinoNumber('삼만 원')}이에요.`, 'Összesen harmincezer von.'),
+  ],
+  [
+    koreanGlossedInRow('몇'),
+    'hány?; néhány',
+    lines(
+      koreanWithTranslation('몇 명이에요?', 'Hányan vannak?'),
+      koreanWithTranslation('친구 몇 명이 왔어요.', 'Eljött néhány barát.')
+    ),
+  ],
+  [koreanGlossedInRow('여러'), 'több, számos', koreanWithTranslation('여러 번', 'többször, sokszor')],
+  [
+    numberGlossedInRow(sinoNumber('수십, 수백, 수천')),
+    'több tíz, több száz, több ezer',
+    numberWithTranslation(sinoNumber('수십 명'), 'több tucat ember'),
+  ],
+  [
+    koreanGlossedInRow('대부분'),
+    text`a legtöbb, többség (${reference('lesson-3B-9', '3B 9. lecke')})`,
+    koreanWithTranslation('대부분의 학생', 'a legtöbb diák'),
   ],
 ];
 
@@ -138,6 +654,7 @@ export const numbersIntro: Content = [
     text`a ${bold('koreai eredetű')} számokkal ${bold('megszámolunk')}: darabot, embert, alkalmat; ezzel mondjuk az órát és hétköznapian az életkort is;`,
     text`a ${bold('kínai eredetű')} számokkal ${bold('számozunk és mérünk')}: dátum, perc, pénz, emelet, telefonszám.`
   ),
+  paragraph`A számok mellett kis címke mutatja a számsort: ${nativeNumber('여섯 달')}, ${sinoNumber('육 개월')}. A számjeggyel írt alakoknál a hangul olvasat is ott van: ${sinoNumber('20대')}.`,
 ];
 
 const cards: [id: NumbersCard['id'], title: string, content: Content][] = [
@@ -148,11 +665,11 @@ const cards: [id: NumbersCard['id'], title: string, content: Content][] = [
       paragraph`A kínai eredetű számokat az ${reference('lesson-1A-2', '1A 2. lecke')}, a koreai eredetűeket az ${reference('lesson-1A-6', '1A 6. lecke')} szókincse hozza. Koreai eredetű szám csak 1-től 99-ig van.`,
       simpleTable(['Szám', 'Koreai eredetű', 'Számlálószó előtt', 'Kínai eredetű'], numberRows),
       list(
-        text`${bold('Nulla')}: ${korean('영')} a számtanban, hőmérsékletnél, eredményben; ${korean('공')} telefon- és szobaszámban, számjegyenként mondva: ${korean('공일공')} „010”.`,
-        text`${bold('Összetett számok')}: tízes + egyes, mindkét sorban: ${korean('스물하나')}, illetve ${korean('이십일')} „21”.`,
-        text`${bold('Rövid alak')} számlálószó előtt: az utolsó tag rövidül, ${korean('열두 명')} „tizenkét fő”, ${korean('서른세 살')} „harminchárom éves”. A ${korean('스무')} csak a kerek 20: ${korean('스무 개')} „húsz darab”, de ${korean('스물한 개')} „huszonegy darab”.`,
-        text`${bold('100-tól')} a százas mindig kínai eredetű, a maradék lehet koreai: ${korean('백다섯 개')} „százöt darab”. Nagyobb mennyiségnél már 100 alatt is gyakori a kínai: ${korean('오십 명')} „ötven fő”.`,
-        text`${bold('Kiejtés')}: ${korean('여덟')} [여덜] (${reference('pronunciation-double-final-consonant', 'Kiejtés 3.')}), ${korean('십육')} [심뉵] (${reference('pronunciation-n-insertion', 'Kiejtés 8.')}).`
+        text`${bold('Nulla')}: ${sinoNumber('영')} a számtanban, hőmérsékletnél, eredményben; ${sinoNumber('공')} telefon- és szobaszámban, számjegyenként mondva: ${sinoNumber('공일공')} „010”.`,
+        text`${bold('Összetett számok')}: tízes + egyes, mindkét sorban: ${nativeNumber('스물하나')}, illetve ${sinoNumber('이십일')} „21”.`,
+        text`${bold('Rövid alak')} számlálószó előtt: az utolsó tag rövidül, ${nativeNumber('열두 명')} „tizenkét fő”, ${nativeNumber('서른세 살')} „harminchárom éves”. A ${nativeNumber('스무')} csak a kerek 20: ${nativeNumber('스무 개')} „húsz darab”, de ${nativeNumber('스물한 개')} „huszonegy darab”.`,
+        text`${bold('100-tól')} a százas mindig kínai eredetű, a maradék lehet koreai: ${korean('백다섯 개')} „százöt darab” (${sinoNumber('백')} + ${nativeNumber('다섯')}). Nagyobb mennyiségnél már 100 alatt is gyakori a kínai: ${sinoNumber('오십 명')} „ötven fő”.`,
+        text`${bold('Kiejtés')}: ${nativeNumber('여덟')} [여덜] (${reference('pronunciation-double-final-consonant', 'Kiejtés 3.')}), ${sinoNumber('십육')} [심뉵] (${reference('pronunciation-n-insertion', 'Kiejtés 8.')}).`
       ),
     ],
   ],
@@ -160,12 +677,12 @@ const cards: [id: NumbersCard['id'], title: string, content: Content][] = [
     'numbers-large',
     'Nagy számok',
     [
-      paragraph`Csak kínai eredetűek. A koreai ${bold('tízezresével')} csoportosít: az ezer után a ${korean('만')} (10\u00a0000) az új egység, ezért a számjegyeket hátulról ${bold('négyesével')} érdemes tagolni: 35\u00a0000 = 3|5000 → ${korean('삼만 오천')}, 128\u00a0000 = 12|8000 → ${korean('십이만 팔천')}.`,
+      paragraph`Csak kínai eredetűek. A koreai ${bold('tízezresével')} csoportosít: az ezer után a ${sinoNumber('만')} (10 000) az új egység, ezért a számjegyeket hátulról ${bold('négyesével')} érdemes tagolni: 35 000 = 3|5000 → ${sinoNumber('삼만 오천')}, 128 000 = 12|8000 → ${sinoNumber('십이만 팔천')}.`,
       simpleTable(['Szám', 'Kínai eredetű', 'Magyarul', 'Felépítés'], largeNumberRows),
-      paragraph`Az elöl álló 1-et nem mondjuk: ${korean('백 원')} „száz von”, ${korean('천 원')} „ezer von”, ${korean('만 원')} „tízezer von” (nem ${korean('일만 원')}). Kiejtés: ${korean('십만')} [심만], ${korean('백만')} [뱅만] (${reference('pronunciation-nasalization', 'Kiejtés 6.')}).`,
+      paragraph`Az elöl álló 1-et nem mondjuk: ${sinoNumber('백 원')} „száz von”, ${sinoNumber('천 원')} „ezer von”, ${sinoNumber('만 원')} „tízezer von” (nem ${korean('일만 원')}). Kiejtés: ${sinoNumber('십만')} [심만], ${sinoNumber('백만')} [뱅만] (${reference('pronunciation-nasalization', 'Kiejtés 6.')}).`,
       exampleList([
-        ['이 가방은 삼만 오천 원이에요.', 'Ez a táska harmincötezer von.'],
-        ['비행기표가 백이십만 원이에요.', 'A repülőjegy egymillió-kétszázezer von.'],
+        [text`이 가방은 ${sinoNumber('삼만 오천 원')}이에요.`, 'Ez a táska harmincötezer von.'],
+        [text`비행기표가 ${sinoNumber('백이십만 원')}이에요.`, 'A repülőjegy egymillió-kétszázezer von.'],
       ]),
     ],
   ],
@@ -173,7 +690,7 @@ const cards: [id: NumbersCard['id'], title: string, content: Content][] = [
     'numbers-native-counters',
     'Számlálószavak koreai eredetű számmal',
     [
-      paragraph`Sorrend: ${bold('főnév + szám + számlálószó')} (${reference('1A-06-1')}). Az 1–4 és a 20 rövid alakot kap: ${korean('한, 두, 세, 네, 스무')}.`,
+      paragraph`Sorrend: ${bold('főnév + szám + számlálószó')} (${reference('1A-06-1')}). Az 1–4 és a 20 rövid alakot kap: ${nativeNumber('한, 두, 세, 네, 스무')}.`,
       simpleTable(COUNTER_HEADERS, nativeCounterRows),
     ],
   ],
@@ -183,7 +700,7 @@ const cards: [id: NumbersCard['id'], title: string, content: Content][] = [
     [
       paragraph`A szám alakja mindig ugyanaz, nincs rövid alakja.`,
       simpleTable(COUNTER_HEADERS, sinoCounterRows),
-      paragraph`Eltelt időnél is a számlálószó dönt (${reference('3A-07-1')}): ${korean('한국에 온 지 육 개월 됐어요')} „hat hónapja jöttem Koreába”, de ${korean('한국에 온 지 여섯 달 됐어요')} ugyanezzel a jelentéssel.`,
+      paragraph`Eltelt időnél is a számlálószó dönt (${reference('3A-07-1')}): ${korean(text`한국에 온 지 ${sinoNumber('육 개월')} 됐어요`)} „hat hónapja jöttem Koreába”, de ${korean(text`한국에 온 지 ${nativeNumber('여섯 달')} 됐어요`)} ugyanezzel a jelentéssel (${reference('numbers-durations', '7. Időtartam')}).`,
     ],
   ],
   [
@@ -192,6 +709,7 @@ const cards: [id: NumbersCard['id'], title: string, content: Content][] = [
     [
       paragraph`Van, ahol a számsor változtatja meg a jelentést, és van, ahol két számlálószó jelenti ugyanazt:`,
       simpleTable(['Szó', 'Koreai eredetű számmal', 'Kínai eredetű számmal', 'Különbség'], bothRows),
+      paragraph`Az időtartamok párjai (${nativeNumber('여섯 달')} / ${sinoNumber('육 개월')}, ${nativeNumber('이틀')} / ${sinoNumber('이 일')}) a ${reference('numbers-durations', '7. Időtartam')} kártyán vannak.`,
     ],
   ],
   [
@@ -199,16 +717,133 @@ const cards: [id: NumbersCard['id'], title: string, content: Content][] = [
     'Dátum és idő',
     [
       list(
-        text`${bold('Dátum')}: az év, a hónap és a nap is kínai eredetű szám: ${korean('이천이십육 년 삼월 십오 일')} „2026. március 15.” (${reference('lesson-1A-7', '1A 7. lecke')}). Két hónapnév rendhagyó: ${korean('유월')} „június” (nem ${korean('육월')}) és ${korean('시월')} „október” (nem ${korean('십월')}). Kérdés: ${korean('몇 월 며칠이에요?')} „Hányadika van?”`,
-        text`${bold('Időpont')}: az óra koreai, a perc kínai eredetű: ${korean('세 시 이십오 분')} „3 óra 25 perc” (${reference('1A-07-2')}).`,
-        text`${bold('Menetrend, hivatalos idő')}: a 24 órás időben az óra is kínai eredetű: ${korean('십오 시 삼십 분')} „15:30”.`,
-        text`${bold('Időtartam')}: az óra koreai, a perc kínai eredetű: ${korean('두 시간 삼십 분')} „két és fél óra”.`
+        text`${bold('Dátum')}: az év, a hónap és a nap is kínai eredetű szám: ${sinoNumber('이천이십육 년 삼월 십오 일')} „2026. március 15.” (${reference('lesson-1A-7', '1A 7. lecke')}). Két hónapnév rendhagyó: ${sinoNumber('유월')} „június” (nem ${korean('육월')}) és ${sinoNumber('시월')} „október” (nem ${korean('십월')}). Kérdés: ${korean('몇 월 며칠이에요?')} „Hányadika van?”`,
+        text`${bold('Időpont')}: az óra koreai, a perc kínai eredetű: ${nativeNumber('세 시')} ${sinoNumber('이십오 분')} „3 óra 25 perc” (${reference('1A-07-2')}).`,
+        text`${bold('Menetrend, hivatalos idő')}: a 24 órás időben az óra is kínai eredetű: ${sinoNumber('십오 시 삼십 분')} „15:30”.`,
+        text`${bold('Időtartam')}: az óra koreai, a perc kínai eredetű: ${nativeNumber('두 시간')} ${sinoNumber('삼십 분')} „két és fél óra”.`
       ),
       exampleList([
-        ['오늘은 유월 십 일이에요.', 'Ma június 10. van.'],
-        ['기차가 십오 시 삼십 분에 출발해요.', 'A vonat 15:30-kor indul.'],
-        ['집에서 회사까지 한 시간 이십 분 걸려요.', 'Otthonról a munkahelyig egy óra húsz perc az út.'],
+        [text`오늘은 ${sinoNumber('유월 십 일')}이에요.`, 'Ma június 10. van.'],
+        [text`기차가 ${sinoNumber('십오 시 삼십 분')}에 출발해요.`, 'A vonat 15:30-kor indul.'],
+        [
+          text`집에서 회사까지 ${nativeNumber('한 시간')} ${sinoNumber('이십 분')} 걸려요.`,
+          'Otthonról a munkahelyig egy óra húsz perc az út.',
+        ],
       ]),
+    ],
+  ],
+  [
+    'numbers-durations',
+    'Időtartam: nap, hét, hónap, év',
+    [
+      paragraph`Az időtartamnál a számlálószó dönti el a számsort, és több mértékhez két számlálószó is van, egy koreai és egy kínai eredetű számmal:`,
+      simpleTable(['Mit mér', 'Koreai eredetű számmal', 'Kínai eredetű számmal', 'Megjegyzés'], durationRows),
+      paragraph`${bold('A napok koreai szavai')}: minden napszámnak saját szava van. A ${nativeNumber('하루')} (${reference('lesson-1A-7', '1A 7. lecke')}), ${nativeNumber('이틀')} és ${nativeNumber('사흘')} mindennapos; ${nativeNumber('나흘')}-tól a beszédben inkább a kínai eredetű ${sinoNumber('4일')}, ${sinoNumber('5일')} a gyakori.`,
+      simpleTable(['Hány nap', 'Koreai szó', 'Kínai eredetű számmal'], dayWordRows),
+      list(
+        text`${bold('며칠')}: „hányadika?” (${reference('lesson-1A-7', '1A 7. lecke')}), és „hány nap?, néhány nap”: ${korean('며칠 동안 있었어요?')} „Hány napig voltál ott?”`,
+        text`${bold('날 vagy 일?')} A ${korean('일')} számlálószó, kínai eredetű számmal: ${sinoNumber('십오 일')} „15-e” vagy „15 nap”. A ${korean('날')} főnév („nap”), számmal nem számolunk vele (nem ${korean('두 날')}), hanem szavakban áll: ${nativeNumber('첫날')} „az első nap” (${reference('lesson-3B-10', '3B 10. lecke')}), ${korean('다음 날')} „másnap”, ${korean('마지막 날')} „az utolsó nap”, ${korean('그날')} „azon a napon”, ${korean('생일날')} „a születésnap napja”, ${nativeNumber('이튿날')} „a második nap, másnap”.`
+      ),
+      paragraph`${bold('Előtte, utána, óta')}: a minta minden időtartammal ugyanaz, a számsort az időtartam számlálószava adja.`,
+      simpleTable(['Szó', 'Jelentés', 'Példák'], timeRelationRows),
+      exampleList([
+        [text`한국에 온 지 ${sinoNumber('3년')}이 됐어요.`, 'Három éve jöttem Koreába.'],
+        [text`${nativeNumber('이틀')} 동안 비가 왔어요.`, 'Két napig esett az eső.'],
+        [text`고향에 ${sinoNumber('1년')} 만에 갔어요.`, 'Egy év után mentem haza újra.'],
+      ]),
+    ],
+  ],
+  [
+    'numbers-ordinals',
+    'Sorszám és helyezés',
+    [
+      paragraph`A sorszám se nem tisztán koreai, se nem tisztán kínai eredetű: a koreai eredetű számhoz a ${korean('번째')} vagy a ${korean('째')} járul, az elsőnek pedig saját alakja van, a ${nativeNumber('첫')}. Hivatalos, írott számozásban a kínai eredetű szám elé ${korean('제')} kerül.`,
+      simpleTable(['Alak', 'Példák', 'Mikor'], ordinalRows),
+      list(
+        text`${bold('번 ↔ 번째')}: ${nativeNumber('두 번')} „kétszer”, ${nativeNumber('두 번째')} „második”; kínai eredetű számmal ${sinoNumber('이 번')} „2-es (szám)”.`
+      ),
+      paragraph`${bold('Helyezés')} versenyben, rangsorban: kínai eredetű számmal.`,
+      simpleTable(['Szó', 'Példák', 'Mikor'], placeRows),
+      exampleList([
+        [
+          text`이번 시험에서 반에서 ${sinoNumber('1등', '일등')}을 했어요.`,
+          'Ezen a vizsgán első lettem az osztályban.',
+        ],
+        [text`이 노래가 ${sinoNumber('1위')}예요.`, 'Ez a dal az első helyen áll.'],
+        [text`${nativeNumber('두 번째')} 사거리에서 왼쪽으로 가세요.`, 'A második kereszteződésnél menjen balra.'],
+      ]),
+    ],
+  ],
+  [
+    'numbers-order',
+    'Sorrend kifejezései',
+    [
+      paragraph`A magyar „először” és „végül” több koreai szónak felel meg; az dönt, hogy sorrendről, első alkalomról vagy kimenetelről van-e szó.`,
+      simpleTable(['Magyarul', 'Koreaiul', 'Mikor'], orderRows),
+      exampleList([
+        ['먼저 손을 씻으세요.', 'Előbb moss kezet.'],
+        ['처음에는 한국어가 어려웠어요.', 'Eleinte nehéz volt a koreai.'],
+        ['우선 집부터 구해야 해요.', 'Először is lakást kell találnom.'],
+        ['마지막으로 본 게 언제예요?', 'Mikor láttad utoljára?'],
+        ['마지막으로 한 가지만 더 말할게요.', 'Végül még egy dolgot mondok.'],
+        ['결국 여행을 못 갔어요.', 'Végül nem tudtunk elutazni.'],
+        ['드디어 시험이 끝났어요!', 'Végre vége a vizsgának!'],
+      ]),
+    ],
+  ],
+  [
+    'numbers-related-words',
+    'Számokkal használt szavak',
+    [
+      paragraph`${bold('Évtized, korosztály')}:`,
+      simpleTable(['Szó', 'Példák', 'Mikor'], decadeRows),
+      paragraph`${bold('Rész, arány')}:`,
+      simpleTable(['Szó', 'Példák', 'Mikor'], proportionRows),
+      paragraph`${bold('Elosztás, számolás')}:`,
+      simpleTable(['Szó', 'Példák', 'Mikor'], distributionRows),
+      exampleList([
+        [text`우리 언니는 ${sinoNumber('20대 후반')}이에요.`, 'A nővérem a húszas évei végén jár.'],
+        [text`이 가방은 저것보다 ${nativeNumber('두 배')} 비싸요.`, 'Ez a táska kétszer olyan drága, mint az.'],
+        [text`사탕을 ${nativeNumber('두 개씩')} 나눠 주세요.`, 'Osszon ki fejenként két cukrot.'],
+      ]),
+    ],
+  ],
+  [
+    'numbers-frequency',
+    'Gyakoriság: hetente kétszer, két havonta',
+    [
+      paragraph`Szabály: ${bold('időszak + 에 + szám + 번')}. Az időszak a saját számlálószava szerinti számsorral megy (${korean('주')}, ${korean('년')}: kínai eredetű, ${korean('달')}: koreai eredetű), a ${korean('번')} („-szor”) mindig koreai eredetű.`,
+      simpleTable(['Magyarul', 'Koreaiul'], frequencyTableRows),
+      paragraph`${bold('Néhány naponta')} két út van: minden napszámnak saját koreai szava van (${nativeNumber('이틀')}, ${nativeNumber('사흘')} …), de nagyjából 3 naptól a beszédben a kínai eredetű alak (${sinoNumber('3일')}, ${sinoNumber('4일')} …) a gyakoribb. Külön szó: ${korean('격일로')} „minden második nap”.`,
+      simpleTable(['Magyarul', 'Koreai eredetű napszóval', 'Kínai eredetű számmal'], everyFewDaysRows),
+      list(
+        text`${bold('마다')} (${reference('2A-03-1')}): ${sinoNumber('2주마다')} „két hetente”, ${nativeNumber('세 시간마다')} „háromóránként”, ${sinoNumber('10분마다')} „tízpercenként”.`,
+        text`${bold('매')} + időszak: ${korean('매일')} „minden nap” (${reference('lesson-1A-7', '1A 7. lecke')}), ${korean('매주')} „minden héten”, ${korean('매달')} „minden hónapban”, ${korean('매년')} „minden évben”; ${korean('격주로')} „minden második héten”.`,
+        text`${bold('Kérdés')}: ${korean('얼마나 자주 …?')} „Milyen gyakran …?”, ${korean(text`${sinoNumber('일주일에')} 몇 번 …?`)} „Hetente hányszor …?”`
+      ),
+      exampleList([
+        [text`${sinoNumber('일주일에')} 몇 번 운동해요?`, 'Hetente hányszor edzel?'],
+        [text`${sinoNumber('2주에')} ${nativeNumber('한 번')} 머리를 잘라요.`, 'Kéthetente vágatok hajat.'],
+        [text`부모님께 ${nativeNumber('한 달에 두 번')}쯤 전화해요.`, 'A szüleimet havonta nagyjából kétszer hívom.'],
+        [text`버스가 ${sinoNumber('10분마다')} 와요.`, 'A busz tízpercenként jön.'],
+      ]),
+    ],
+  ],
+  [
+    'numbers-quantity',
+    'Mennyiség: elég, kevés, körülbelül',
+    [
+      paragraph`${bold('Körülbelül, majdnem')}:`,
+      simpleTable(QUANTITY_HEADERS, approximationRows),
+      paragraph`${bold('Határok')}:`,
+      simpleTable(QUANTITY_HEADERS, limitRows),
+      paragraph`${bold('Elég vagy kevés')}:`,
+      simpleTable(QUANTITY_HEADERS, enoughRows),
+      list(
+        text`${bold('모자라다 ↔ 부족하다')}: a ${korean('모자라다')} hétköznapibb, konkrét, megszámolható hiány (${korean('돈이 모자라요')} „nem elég a pénz”); a ${korean('부족하다')} általánosabb és írottabb, főnévként is él (${korean('부족')} „hiány”). Mindkettő a ${reference('lesson-3A-6', '3A 6. lecke')} jegyzeteiben is szerepel.`
+      ),
+      paragraph`${bold('Csak, mindössze, összesen')}:`,
+      simpleTable(QUANTITY_HEADERS, onlyRows),
     ],
   ],
 ];

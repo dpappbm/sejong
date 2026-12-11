@@ -27,8 +27,8 @@ export const partsOf = (text: Text): (string | TextElement)[] =>
   typeof text === 'string' || 'kind' in text ? [text] : text.flatMap(partsOf);
 
 /**
- * The Korean forms in the table cells of a content that have no Hungarian line after them. Exceptions: an ending
- * starting with "-", and koreanGlossedInRow(), whose meaning stands in a Hungarian column of the row.
+ * The Korean forms and number forms in the table cells of a content that have no Hungarian line after them. Exceptions:
+ * an ending starting with "-", and the glossed-in-row forms, whose meaning stands in a Hungarian column of the row.
  */
 export const untranslatedKorean = (where: string, content: Content): string[] =>
   content
@@ -36,7 +36,8 @@ export const untranslatedKorean = (where: string, content: Content): string[] =>
     .flatMap(cell => {
       const parts = partsOf(cell);
       return parts.flatMap((part, index) => {
-        if (typeof part === 'string' || part.kind !== 'korean' || part.glossedInRow) return [];
+        if (typeof part === 'string' || (part.kind !== 'korean' && part.kind !== 'number') || part.glossedInRow)
+          return [];
         const next = parts[index + 1];
         const isTranslated = typeof next === 'object' && next.kind === 'translation' && !isEmpty(next.content);
         const korean = plainText(part).trim();

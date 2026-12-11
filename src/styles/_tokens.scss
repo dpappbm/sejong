@@ -56,6 +56,10 @@ $level-colors: (
   --warning-border: #6d5222;
   --current: #5fd4cc;
   --current-background: #12302e;
+  --native-number: #6fc3e0;
+  --native-number-background: #13262e;
+  --sino-number: #f28fb8;
+  --sino-number-background: #321823;
   @include level-tokens("dark");
   --shadow: none;
 }
@@ -80,6 +84,10 @@ $level-colors: (
   --warning-border: #f0c27a;
   --current: #0b7a75;
   --current-background: #d9f3f1;
+  --native-number: #0e6b8c;
+  --native-number-background: #e1f2f8;
+  --sino-number: #a8326e;
+  --sino-number-background: #fbe6ef;
   @include level-tokens("light");
   --shadow: 0 1px 2px rgba(20, 20, 30, 0.05), 0 4px 14px rgba(20, 20, 30, 0.05);
 }

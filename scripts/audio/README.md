@@ -35,7 +35,9 @@ To listen, open one of the pages in `scripts/audio/work/`: `index.html` (every t
 
 Markup is dropped, and the same text gets one file. Some texts are read differently than written (`spoken-text.mjs`): the speakers of a dialogue (`가:`, `나:`) are left out, and `하나/한` is read as `하나, 한`.
 
-Numbers, Latin letters, parentheses and alternatives inside a phrase are never guessed: `놓고/두고 오다` and `다치다/부상을 당하다` look alike, but share different parts. A text with any of them needs its spoken form in `overrides.json`, otherwise the collector stops and lists the texts:
+A number written as a number element of the content (`nativeNumber('3시')`, `sinoNumber('20대')` in `src/lib/richText.ts`) knows its number system, so it is read out by rule: `세 시`, `이십 대` (`readAloud()`, `src/lib/koreanNumbers.ts`). The "Számok" chapter, which uses these the most, is not collected yet; it would be a new source in `collect-texts.mjs`.
+
+Other numbers, Latin letters, parentheses and alternatives inside a phrase are never guessed: `놓고/두고 오다` and `다치다/부상을 당하다` look alike, but share different parts. A text with any of them needs its spoken form in `overrides.json`, otherwise the collector stops and lists the texts:
 
 ```json
 "spokenForms": {

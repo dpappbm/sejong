@@ -1,5 +1,6 @@
 ---
-import type { Text } from '../../lib/richText';
+import { hasDigit } from '../../lib/koreanNumbers';
+import { numberReading, type Text } from '../../lib/richText';
 import Reference from './Reference.astro';
 
 interface Props {
@@ -24,6 +25,13 @@ const { content } = Astro.props;
       <span class:list={['korean', content.glossedInRow && 'glossed-in-row']}>
         <Astro.self content={content.content} />
       </span>
+    )}
+    {content.kind === 'number' && (
+      <>
+        <span class:list={['korean', content.glossedInRow && 'glossed-in-row']}>{content.content}</span>
+        {hasDigit(content.content) && <span class="number-reading korean">[{numberReading(content)}]</span>}
+        <span class={`number-system ${content.system}`}>{content.system === 'native' ? 'koreai' : 'kínai'}</span>
+      </>
     )}
     {content.kind === 'warning' && (
       <span class="warning">

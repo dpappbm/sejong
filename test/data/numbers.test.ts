@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { numbersCards, numbersIntro } from '../../src/data/numbers';
-import { examplesOf, plainText } from '../../src/lib/richText';
+import { elementsOf, examplesOf, numberReading, plainText, textsOf } from '../../src/lib/richText';
 import { incompleteExamples, unlinkedMentions, untranslatedKorean } from '../helpers';
 
 describe('numbers chapter', () => {
@@ -26,6 +26,20 @@ describe('numbers chapter', () => {
 
   it('has translated examples', () => {
     expect(numbersCards.flatMap(card => incompleteExamples(card.id, examplesOf(card.content)))).toEqual([]);
+  });
+
+  it('can read every number aloud in its system', () => {
+    const unreadable = [...numbersCards.map(card => card.content), numbersIntro]
+      .flatMap(content => textsOf(content).flatMap(elementsOf))
+      .flatMap(element => {
+        if (element.kind !== 'number') return [];
+        try {
+          return /d/.test(numberReading(element)) ? [element.content] : [];
+        } catch {
+          return [element.content];
+        }
+      });
+    expect(unreadable).toEqual([]);
   });
 
   it('gives the references of the introduction with reference()', () => {
