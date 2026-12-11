@@ -1,9 +1,11 @@
-// The chapters (basic rules, pronunciation, honorific words, numbers) for the cards of the home page.
+// The chapters (basic rules, pronunciation, honorific words, numbers): the cards of the home page, and the heading and
+// contents of each chapter page.
 import { basicRules } from '../data/basics';
 import honorifics from '../data/honorifics';
 import { numbersCards } from '../data/numbers';
 import pronunciation from '../data/pronunciation';
-import { CHAPTER_PATHS, hrefOf } from './content';
+import type { ReferenceId } from '../data/types';
+import { CHAPTER_PATHS } from './content';
 import { honorificCategoryId } from './references';
 
 export interface ChapterOutline {
@@ -14,7 +16,7 @@ export interface ChapterOutline {
   ownTag?: string;
   description: string;
   /** The chapter's cards, each linking to its place on the chapter page. */
-  items: { label: string; href: string }[];
+  items: { label: string; id: ReferenceId }[];
 }
 
 export const chapters: ChapterOutline[] = [
@@ -24,7 +26,7 @@ export const chapters: ChapterOutline[] = [
     title: 'Alapszabályok',
     ownTag: '＋ Saját összefoglaló',
     description: 'Szótő és 받침, a -아/어 összevonás, rendhagyó igék, partikulák, jelzői alakok és beszédszintek.',
-    items: basicRules.map(({ id, title }) => ({ label: title, href: hrefOf(id)! })),
+    items: basicRules.map(({ id, title }) => ({ label: title, id })),
   },
   {
     path: CHAPTER_PATHS.pronunciation,
@@ -34,7 +36,7 @@ export const chapters: ChapterOutline[] = [
     description: 'A tankönyvi „발음” dobozok szabálytípus szerint, a leckék példáival.',
     items: pronunciation.categories.map(category => ({
       label: category.hungarian,
-      href: hrefOf(`pronunciation-${category.id}`)!,
+      id: `pronunciation-${category.id}`,
     })),
   },
   {
@@ -46,7 +48,7 @@ export const chapters: ChapterOutline[] = [
     description: 'Tiszteleti és szerény szópárok: partikulák, főnevek, igék, szerény alakok és megszólítás.',
     items: honorifics.categories.map((category, index) => ({
       label: category.hungarian,
-      href: hrefOf(honorificCategoryId(index))!,
+      id: honorificCategoryId(index),
     })),
   },
   {
@@ -55,7 +57,11 @@ export const chapters: ChapterOutline[] = [
     title: 'Számok',
     korean: '수',
     ownTag: '＋ Saját összeállítás',
-    description: 'Koreai és kínai eredetű számok, nagy számok, számlálószavak, dátum és idő.',
-    items: numbersCards.map(({ id, title }) => ({ label: title, href: hrefOf(id)! })),
+    description:
+      'Koreai és kínai eredetű számok, nagy számok, számlálószavak, dátum és idő, időtartam, sorszám, sorrend, gyakoriság és mennyiség.',
+    items: numbersCards.map(({ id, title }) => ({ label: title, id })),
   },
 ];
+
+/** The chapter of a chapter page. */
+export const chapterAt = (path: string): ChapterOutline => chapters.find(chapter => chapter.path === path)!;

@@ -1,4 +1,5 @@
-// Chapter pages: basic rules, pronunciation, honorific words.
+// Chapter pages: basic rules, pronunciation, honorific words, numbers.
+@use "mixins" as *;
 
 .chapter-badge {
   background: var(--accent);
@@ -54,4 +55,30 @@
   p {
     margin: 6px 0;
   }
+}
+
+// The contents of a chapter page: links to its cards, under the title.
+.chapter-contents {
+  --level-color: var(--accent);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: -4px 0 16px;
+
+  .lesson-forms {
+    margin-top: 0;
+  }
+
+  @include mobile {
+    flex-direction: column;
+    gap: 2px;
+  }
+}
+
+.chapter-contents-label {
+  padding-top: 3px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--muted);
+  @include uppercase-label;
 }
