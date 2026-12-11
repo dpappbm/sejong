@@ -747,7 +747,8 @@ const cards: [id: NumbersCard['id'], title: string, content: Content][] = [
       paragraph`A sorszám se nem tisztán koreai, se nem tisztán kínai eredetű: a koreai eredetű számhoz a ${korean('번째')} vagy a ${korean('째')} járul, az elsőnek pedig saját alakja van, a ${nativeNumber('첫')}. Hivatalos, írott számozásban a kínai eredetű szám elé ${korean('제')} kerül.`,
       simpleTable(['Alak', 'Példák', 'Mikor'], ordinalRows),
       list(
-        text`${bold('번 ↔ 번째')}: ${nativeNumber('두 번')} „kétszer”, ${nativeNumber('두 번째')} „második”; kínai eredetű számmal ${sinoNumber('이 번')} „2-es (szám)”.`
+        text`${bold('번 ↔ 번째')}: ${nativeNumber('두 번')} „kétszer”, ${nativeNumber('두 번째')} „második”; kínai eredetű számmal ${sinoNumber('이 번')} „2-es (szám)”.`,
+        text`${bold('제일 = „első” és „leg-”')}: a ${sinoNumber('제1과')} „1. lecke” ugyanaz a 第一 („első”), mint a ${sinoNumber('제일')} határozószó (${reference('lesson-1B-10', '1B 10. lecke')}), amely felsőfokot képez: „leg-, a leginkább” (${reference('1B-08-2', '1B 8. lecke')}). Szinonimája a ${korean('가장')} (${reference('lesson-1B-1', '1B 1. lecke')}), amely kicsit írottabb; a beszédben a ${sinoNumber('제일')} a gyakoribb.`
       ),
       paragraph`${bold('Helyezés')} versenyben, rangsorban: kínai eredetű számmal.`,
       simpleTable(['Szó', 'Példák', 'Mikor'], placeRows),
@@ -758,6 +759,8 @@ const cards: [id: NumbersCard['id'], title: string, content: Content][] = [
         ],
         [text`이 노래가 ${sinoNumber('1위')}예요.`, 'Ez a dal az első helyen áll.'],
         [text`${nativeNumber('두 번째')} 사거리에서 왼쪽으로 가세요.`, 'A második kereszteződésnél menjen balra.'],
+        [text`${sinoNumber('제일')} 좋아하는 음식이 뭐예요?`, 'Mi a kedvenc ételed? (amit a legjobban szeretsz)'],
+        [text`우리 반에서 민수 씨가 키가 ${sinoNumber('제일')} 커요.`, 'Az osztályunkban Minszu a legmagasabb.'],
       ]),
     ],
   ],
