@@ -44,7 +44,7 @@ const wordRow = (word: string | NumberElement, examples: [Text, string][], note:
 ];
 
 /** A word with its meaning and examples: [word, meaning, examples]. */
-const quantityRow = (word: string | NumberElement, hungarian: Text, ...examples: [Text, string][]): Text[] => [
+const meaningRow = (word: string | NumberElement, hungarian: Text, ...examples: [Text, string][]): Text[] => [
   glossed(word),
   hungarian,
   lines(...examples.map(([koreanText, translationText]) => koreanWithTranslation(koreanText, translationText))),
@@ -356,6 +356,11 @@ const orderRows: Text[][] = [
     koreanGlossedInRow('우선'),
     text`ami a legfontosabb vagy legsürgősebb (${reference('lesson-3A-4', '3A 4. lecke')})`,
   ],
+  [
+    'először is, előbb (mielőtt mást); egyelőre',
+    numberGlossedInRow(sinoNumber('일단')),
+    text`ami most jön, a többi ráér; hétköznapibb, mint a ${koreanGlossedInRow('우선')}`,
+  ],
   ['mindenekelőtt', koreanGlossedInRow('무엇보다(도)'), 'ami mindennél fontosabb'],
   [
     'először is, másodszor',
@@ -498,6 +503,52 @@ const distributionRows: Text[][] = [
   ),
 ];
 
+const hiddenNumberRows: Text[][] = [
+  meaningRow(sinoNumber('일단'), '(一旦) először is; egyelőre; ha egyszer', [
+    text`${sinoNumber('일단')} 시작하면 끝까지 해야 해요.`,
+    'Ha egyszer belekezdtél, végig kell csinálnod.',
+  ]),
+  meaningRow(sinoNumber('제일'), text`(第一) leg- (${reference('numbers-ordinals', '8. Sorszám')})`, [
+    text`${sinoNumber('제일')} 좋아요.`,
+    'Ez a legjobb.',
+  ]),
+  meaningRow(sinoNumber('유일하다'), '(唯一) egyetlen', [
+    text`${sinoNumber('유일한')} 방법이에요.`,
+    'Ez az egyetlen megoldás.',
+  ]),
+  meaningRow(sinoNumber('일부'), '(一部) egy része', [text`${sinoNumber('일부')} 학생들`, 'a diákok egy része']),
+  meaningRow(sinoNumber('동일하다'), '(同一) azonos', [text`${sinoNumber('동일한')} 조건`, 'azonos feltételek']),
+  meaningRow(sinoNumber('일생'), text`(一生) egész élet (${reference('lesson-4B-8', '4B 8. lecke')})`, [
+    text`${sinoNumber('일생')}을 바치다`,
+    'egész életét szenteli (valaminek)',
+  ]),
+  meaningRow(sinoNumber('만일'), '(萬一, „tízezerből egy”) ha netán', [
+    text`${sinoNumber('만일')} 늦으면 연락하세요.`,
+    'Ha netán késnél, szólj.',
+  ]),
+  meaningRow(
+    nativeNumber('한번'),
+    text`egyszer csak; próbáld meg (${reference('lesson-1B-12', '1B 12. lecke')}); egybeírva próba, külön írva (${numberGlossedInRow(nativeNumber('한 번'))}) a szám: „egy alkalom”`,
+    [text`${nativeNumber('한번')} 먹어 보세요.`, 'Kóstold meg.']
+  ),
+  meaningRow(nativeNumber('한때'), 'egykor, valamikor', [
+    text`${nativeNumber('한때')} 가수였어요.`,
+    'Egykor énekes volt.',
+  ]),
+  meaningRow(nativeNumber('한동안'), 'egy darabig, egy ideig', [
+    text`${nativeNumber('한동안')} 바빴어요.`,
+    'Egy ideig sok dolgom volt.',
+  ]),
+  meaningRow(nativeNumber('한꺼번에'), 'egyszerre, egy csapásra', [
+    text`${nativeNumber('한꺼번에')} 다 샀어요.`,
+    'Mindet egyszerre vettem meg.',
+  ]),
+  meaningRow(nativeNumber('하나도'), 'tagadással: egyáltalán nem', [
+    text`${nativeNumber('하나도')} 안 매워요.`,
+    'Egyáltalán nem csípős.',
+  ]),
+];
+
 // ---------- 11. frequency ----------
 const COUNTS: Record<string, string> = { '한 번': 'egyszer', '두 번': 'kétszer', '세 번': 'háromszor' };
 
@@ -544,22 +595,22 @@ const everyFewDaysRows: Text[][] = (
 const QUANTITY_HEADERS = ['Koreaiul', 'Magyarul', 'Példa'];
 
 const approximationRows: Text[][] = [
-  quantityRow('쯤', text`körülbelül, … körül (${reference('lesson-1B-5', '1B 5. lecke')})`, [
+  meaningRow('쯤', text`körülbelül, … körül (${reference('lesson-1B-5', '1B 5. lecke')})`, [
     text`${nativeNumber('세 시')}쯤`,
     'három óra körül',
   ]),
-  quantityRow('정도', text`nagyjából, körülbelül (${reference('lesson-3A-9', '3A 9. lecke')})`, [
+  meaningRow('정도', text`nagyjából, körülbelül (${reference('lesson-3A-9', '3A 9. lecke')})`, [
     text`${sinoNumber('30분')} 정도`,
     'nagyjából fél óra',
   ]),
-  quantityRow('약', 'kb. (szám előtt, írottabb)', [text`약 ${sinoNumber('100명')}`, 'kb. száz fő']),
-  quantityRow(
+  meaningRow('약', 'kb. (szám előtt, írottabb)', [text`약 ${sinoNumber('100명')}`, 'kb. száz fő']),
+  meaningRow(
     '거의',
     text`majdnem; tagadással: alig (${reference('lesson-3A-1', '3A 1. lecke')})`,
     ['거의 다 왔어요.', 'Majdnem odaértünk.'],
     ['거의 안 먹어요.', 'Alig eszik.']
   ),
-  quantityRow(
+  meaningRow(
     nativeNumber('한두, 두세, 서너, 대여섯'),
     'egy-két, két-három, három-négy, öt-hat',
     [nativeNumber('두세 명'), 'két-három ember'],
@@ -568,68 +619,68 @@ const approximationRows: Text[][] = [
 ];
 
 const limitRows: Text[][] = [
-  quantityRow('이상', text`legalább, … vagy több (${reference('lesson-2B-6', '2B 6. lecke')})`, [
+  meaningRow('이상', text`legalább, … vagy több (${reference('lesson-2B-6', '2B 6. lecke')})`, [
     text`${sinoNumber('30분')} 이상`,
     'legalább fél óra',
   ]),
-  quantityRow('이하', '… vagy kevesebb, legfeljebb', [text`${nativeNumber('세 살')} 이하`, 'hároméves vagy fiatalabb']),
-  quantityRow('미만', 'kevesebb mint (a határ nincs benne)', [text`${sinoNumber('19세')} 미만`, '19 év alatti']),
-  quantityRow('이내', text`… belül (${reference('lesson-3A-5', '3A 5. lecke')})`, [
+  meaningRow('이하', '… vagy kevesebb, legfeljebb', [text`${nativeNumber('세 살')} 이하`, 'hároméves vagy fiatalabb']),
+  meaningRow('미만', 'kevesebb mint (a határ nincs benne)', [text`${sinoNumber('19세')} 미만`, '19 év alatti']),
+  meaningRow('이내', text`… belül (${reference('lesson-3A-5', '3A 5. lecke')})`, [
     text`${sinoNumber('7일')} 이내`,
     '7 napon belül',
   ]),
-  quantityRow('넘다 / 넘게', text`túllép / több mint (${reference('lesson-2B-6', '2B 6. lecke')})`, [
+  meaningRow('넘다 / 넘게', text`túllép / több mint (${reference('lesson-2B-6', '2B 6. lecke')})`, [
     text`${nativeNumber('한 시간')} 넘게`,
     'több mint egy órán át',
   ]),
-  quantityRow('남짓', 'valamivel több mint', [text`${sinoNumber('10년')} 남짓`, 'valamivel több mint tíz év']),
-  quantityRow('적어도 / 최소한', 'legalább', [text`적어도 ${nativeNumber('두 번')}`, 'legalább kétszer']),
-  quantityRow('많아야 / 최대', 'legfeljebb', [text`많아야 ${nativeNumber('세 개')}`, 'legfeljebb három (darab)']),
+  meaningRow('남짓', 'valamivel több mint', [text`${sinoNumber('10년')} 남짓`, 'valamivel több mint tíz év']),
+  meaningRow('적어도 / 최소한', 'legalább', [text`적어도 ${nativeNumber('두 번')}`, 'legalább kétszer']),
+  meaningRow('많아야 / 최대', 'legfeljebb', [text`많아야 ${nativeNumber('세 개')}`, 'legfeljebb három (darab)']),
 ];
 
 const enoughRows: Text[][] = [
-  quantityRow('충분하다', text`elég, elegendő (${reference('lesson-3A-3', '3A 3. lecke')})`, [
+  meaningRow('충분하다', text`elég, elegendő (${reference('lesson-3A-3', '3A 3. lecke')})`, [
     '시간이 충분해요.',
     'Van elég idő.',
   ]),
-  quantityRow('넉넉하다', 'bőven elég', ['돈이 넉넉해요.', 'Bőven van pénz.']),
-  quantityRow('모자라다', text`nem elég, kevés, hiányzik (${reference('lesson-3A-2', '3A 2. lecke')})`, [
+  meaningRow('넉넉하다', 'bőven elég', ['돈이 넉넉해요.', 'Bőven van pénz.']),
+  meaningRow('모자라다', text`nem elég, kevés, hiányzik (${reference('lesson-3A-2', '3A 2. lecke')})`, [
     text`${sinoNumber('천 원')}이 모자라요.`,
     'Hiányzik ezer von.',
   ]),
-  quantityRow('부족하다', text`hiányos, kevés, nincs elég (${reference('lesson-2B-11', '2B 11. lecke')})`, [
+  meaningRow('부족하다', text`hiányos, kevés, nincs elég (${reference('lesson-2B-11', '2B 11. lecke')})`, [
     '잠이 부족해요.',
     'Keveset alszom.',
   ]),
-  quantityRow('남다', text`marad (${reference('lesson-2B-8', '2B 8. lecke')})`, [
+  meaningRow('남다', text`marad (${reference('lesson-2B-8', '2B 8. lecke')})`, [
     text`${nativeNumber('두 개')} 남았어요.`,
     'Kettő maradt.',
   ]),
 ];
 
 const onlyRows: Text[][] = [
-  quantityRow('밖에 + tagadás', text`csak (a kevés hangsúlyos) (${reference('2B-08-2')})`, [
+  meaningRow('밖에 + tagadás', text`csak (a kevés hangsúlyos) (${reference('2B-08-2')})`, [
     text`${nativeNumber('하나')}밖에 없어요.`,
     'Csak egy van.',
   ]),
-  quantityRow('만', 'csak', [text`${nativeNumber('한 번')}만 더 해 보세요.`, 'Próbáld meg még csak egyszer.']),
-  quantityRow('겨우', 'mindössze, épp hogy', [text`겨우 ${nativeNumber('열 명')} 왔어요.`, 'Mindössze tízen jöttek.']),
-  quantityRow('모두 / 전부', text`összesen; mind (${reference('lesson-1A-6', '1A 6. lecke')})`, [
+  meaningRow('만', 'csak', [text`${nativeNumber('한 번')}만 더 해 보세요.`, 'Próbáld meg még csak egyszer.']),
+  meaningRow('겨우', 'mindössze, épp hogy', [text`겨우 ${nativeNumber('열 명')} 왔어요.`, 'Mindössze tízen jöttek.']),
+  meaningRow('모두 / 전부', text`összesen; mind (${reference('lesson-1A-6', '1A 6. lecke')})`, [
     text`모두 ${sinoNumber('삼만 원')}이에요.`,
     'Összesen harmincezer von.',
   ]),
-  quantityRow(
+  meaningRow(
     '몇',
     'hány?; néhány',
     ['몇 명이에요?', 'Hányan vannak?'],
     ['친구 몇 명이 왔어요.', 'Eljött néhány barát.']
   ),
-  quantityRow('여러', 'több, számos', ['여러 번', 'többször, sokszor']),
-  quantityRow(sinoNumber('수십, 수백, 수천'), 'több tíz, több száz, több ezer', [
+  meaningRow('여러', 'több, számos', ['여러 번', 'többször, sokszor']),
+  meaningRow(sinoNumber('수십, 수백, 수천'), 'több tíz, több száz, több ezer', [
     sinoNumber('수십 명'),
     'több tucat ember',
   ]),
-  quantityRow('대부분', text`a legtöbb, többség (${reference('lesson-3B-9', '3B 9. lecke')})`, [
+  meaningRow('대부분', text`a legtöbb, többség (${reference('lesson-3B-9', '3B 9. lecke')})`, [
     '대부분의 학생',
     'a legtöbb diák',
   ]),
@@ -774,6 +825,7 @@ const cards: [id: NumbersCard['id'], title: string, content: Content][] = [
         ['먼저 손을 씻으세요.', 'Előbb moss kezet.'],
         ['처음에는 한국어가 어려웠어요.', 'Eleinte nehéz volt a koreai.'],
         ['우선 집부터 구해야 해요.', 'Először is lakást kell találnom.'],
+        [text`${sinoNumber('일단')} 밥부터 먹고 얘기해요.`, 'Először együnk, aztán beszéljünk.'],
         ['마지막으로 본 게 언제예요?', 'Mikor láttad utoljára?'],
         ['마지막으로 한 가지만 더 말할게요.', 'Végül még egy dolgot mondok.'],
         ['결국 여행을 못 갔어요.', 'Végül nem tudtunk elutazni.'],
@@ -793,6 +845,8 @@ const cards: [id: NumbersCard['id'], title: string, content: Content][] = [
         [text`이 가방은 저것보다 ${nativeNumber('두 배')} 비싸요.`, 'Ez a táska kétszer olyan drága, mint az.'],
         [text`사탕을 ${nativeNumber('두 개씩')} 나눠 주세요.`, 'Osszon ki fejenként két cukrot.'],
       ]),
+      paragraph`${bold('Számot rejtő szavak')}: ezekben a szavakban egy szám rejtőzik, de már nem számolnak vele.`,
+      simpleTable(['Szó', 'Jelentés', 'Példa'], hiddenNumberRows),
     ],
   ],
   [
