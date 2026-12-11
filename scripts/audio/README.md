@@ -17,7 +17,7 @@ npm run audio:generate -- --write    # generate them
 npm run audio:review -- --book 3A    # build the two listening pages
 ```
 
-Generating takes about 4 seconds per file on a four-core laptop, uses all its cores and about 2 GB of memory (less with `--workers 2`). The run can be stopped at any time: the next one continues with the missing files.
+Generating takes about 4 seconds per file on a four-core laptop, uses all its cores and about 2 GB of memory (less with `--workers 2`). The run can be stopped at any time with `npm run audio:stop` (on Windows stopping the command alone may leave the container running): every finished file is saved in the manifest right away, and the same command continues with the missing files.
 
 To listen, open one of the pages in `scripts/audio/work/`: `index.html` (every text), `review.html` (only the files the measurements find suspicious) or `pronunciation.html` (the examples of the pronunciation boxes, with the pronunciation the book expects). They work from the disk, remember your ratings in the browser and copy them with one button.
 
@@ -33,7 +33,7 @@ To listen, open one of the pages in `scripts/audio/work/`: `index.html` (every t
 | `src/data/vocabulary/<book>.ts` | `textbook` (the `own` words get no sound)                                                                             |
 | `src/data/pronunciation.ts`     | `examples` of the lessons of the book                                                                                 |
 
-Markup is dropped, and the same text gets one file. Some texts are read differently than written (`spoken-text.mjs`): the speakers of a dialogue (`가:`, `나:`) are left out, and `하나/한` is read as `하나, 한`.
+Markup is dropped, and the same text gets one file. Some texts are read differently than written (`spoken-text.mjs`): the speakers of a dialogue (`가:`, `나:`) are left out, `하나/한` is read as `하나, 한`, and in the pronunciation boxes the intonation arrows (`↗`, `↘`) are left out and a pause mark (`∨`) becomes a short pause (`그럼, 다음에 만나요.`).
 
 A number written as a number element of the content (`nativeNumber('3시')`, `sinoNumber('20대')` in `src/lib/richText.ts`) knows its number system, so it is read out by rule: `세 시`, `이십 대` (`readAloud()`, `src/lib/koreanNumbers.ts`). The "Számok" chapter, which uses these the most, is not collected yet; it would be a new source in `collect-texts.mjs`.
 
@@ -51,7 +51,7 @@ Other numbers, Latin letters, parentheses and alternatives inside a phrase are n
 
 | File                                                     | Role                                                                     |
 | -------------------------------------------------------- | ------------------------------------------------------------------------ |
-| `docker.mjs`                                             | `audio:setup` and `audio:generate`: runs the container                   |
+| `docker.mjs`                                             | `audio:setup`, `audio:generate`, `audio:stop`: runs the container        |
 | `Dockerfile`, `requirements.txt`                         | the environment, with exact versions                                     |
 | `collect-texts.mjs`                                      | `audio:collect`: content files → `work/texts-<book>.json`                |
 | `spoken-text.mjs`                                        | the spoken form of a text                                                |
