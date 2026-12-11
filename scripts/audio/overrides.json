@@ -46,6 +46,11 @@
   },
   "excluded": {},
   "takes": {
+    "날씨가 맑다.": { "M4": { "method": "plain", "speed": 0.7, "seed": 5 } },
+    "스트레스가 많죠?": {
+      "F5": { "method": "plain", "speed": 0.7, "seed": 3 },
+      "M2": { "method": "plain", "speed": 0.7, "seed": 3 }
+    },
     "감기에 걸렸어요. 집에서 푹 쉬어야 돼요.": { "F1": { "speed": 0.8 } },
     "선생님께 도와 달라고 말씀드렸어요.": { "F1": { "method": "plain", "speed": 0.75, "seed": 3 } },
     "한국어능력시험": { "M2": { "method": "plain", "speed": 0.7, "seed": 2 } },
