@@ -2,6 +2,7 @@
 // Home page: one card per chapter (basic rules, pronunciation, honorific words, numbers) with its cards as link chips.
 import { chapters } from '../lib/chapters';
 import { withBase } from '../lib/content';
+import ChapterLinks from './ChapterLinks.astro';
 ---
 
 <section class="chapter-cards" id="general" aria-label="Általános fejezetek">
@@ -16,13 +17,7 @@ import { withBase } from '../lib/content';
         {chapter.ownTag && <span class="tag own">{chapter.ownTag}</span>}
       </div>
       <p class="chapter-card-description">{chapter.description}</p>
-      <div class="lesson-forms">
-        {chapter.items.map(item => (
-          <a class="lesson-form" href={item.href}>
-            {item.label}
-          </a>
-        ))}
-      </div>
+      <ChapterLinks chapter={chapter} />
     </div>
   ))}
 </section>

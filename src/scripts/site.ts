@@ -229,8 +229,12 @@ function openParents(element: Element): void {
   }
 }
 
+/** The id an address points to: "#date-and-time" → "date-and-time". */
+const idOfHash = (hash: string): string => decodeURIComponent(hash.slice(1));
+
 /** smooth: true for jumps within the page; arriving from another page lands on the target at once. */
-function arriveAt(id: string, smooth: boolean): void {
+function arriveAt(hash: string, smooth: boolean): void {
+  const id = idOfHash(hash);
   const element = id ? document.getElementById(id) : null;
   if (!element) return;
   // hide-future: a hidden ("not yet learned") target: switch hiding off, otherwise the link would lead nowhere.
@@ -249,7 +253,7 @@ function arriveAt(id: string, smooth: boolean): void {
   }
 }
 
-window.addEventListener('hashchange', () => arriveAt(decodeURIComponent(location.hash.slice(1)), true));
+window.addEventListener('hashchange', () => arriveAt(location.hash, true));
 window.addEventListener('beforeprint', () =>
   document.querySelectorAll('details').forEach(details => {
     details.open = true;
@@ -280,7 +284,12 @@ document.addEventListener('click', event => {
   // The router's own click handler runs first and cancels the default action, so defaultPrevented is not checked here.
   if (!link || link.target) return;
   const url = new URL(link.href, location.href);
-  if (url.origin !== location.origin || url.pathname === location.pathname) return;
+  if (url.origin !== location.origin) return;
+  // A link within the page: the router scrolls without a "hashchange", so the collapsed parents are opened here.
+  if (url.pathname === location.pathname) {
+    if (url.hash) arriveAt(url.hash, true);
+    return;
+  }
   rememberOrigin(url.href);
 });
 
@@ -363,5 +372,5 @@ document.addEventListener('astro:page-load', () => {
   showBackButton();
   updateToTop();
   updateSticky();
-  if (location.hash && navigationType !== 'traverse') arriveAt(decodeURIComponent(location.hash.slice(1)), false);
+  if (location.hash && navigationType !== 'traverse') arriveAt(location.hash, false);
 });

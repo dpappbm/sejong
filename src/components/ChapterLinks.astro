@@ -1,0 +1,19 @@
+---
+// The cards of a chapter as a row of link chips: on the home page and at the top of the chapter page.
+import type { ChapterOutline } from '../lib/chapters';
+import Reference from './text/Reference.astro';
+
+interface Props {
+  chapter: ChapterOutline;
+}
+
+const { chapter } = Astro.props;
+---
+
+<div class="lesson-forms">
+  {chapter.items.map(item => (
+    <Reference to={item.id} class="lesson-form">
+      {item.label}
+    </Reference>
+  ))}
+</div>

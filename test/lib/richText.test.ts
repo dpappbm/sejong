@@ -12,12 +12,15 @@ import {
   koreanWithTranslation,
   lineBreak,
   list,
+  nativeNumber,
   paragraph,
   plainText,
+  readAloud,
   reference,
   referenceLabel,
   referencesOf,
   simpleTable,
+  sinoNumber,
   text,
   textsOf,
   warning,
@@ -38,6 +41,15 @@ describe('plainText', () => {
     expect(plainText(text`Lásd ${reference('3A-09-1')}, ${bold(korean('가다'))}`)).toBe('Lásd 3A 9. lecke, 가다');
     expect(plainText(text`가${lineBreak}나`)).toBe('가 나');
     expect(plainText(text`ad; ${warning('csak ha mi adunk')}`)).toBe('ad; ⚠ csak ha mi adunk');
+  });
+});
+
+describe('readAloud', () => {
+  it('spells out the numbers, the rest is the plain text', () => {
+    const sentence = text`${bold(sinoNumber('20대'))}에 ${nativeNumber('3시')}까지 ${nativeNumber('여섯 달')}`;
+    expect(plainText(sentence)).toBe('20대에 3시까지 여섯 달');
+    expect(readAloud(sentence)).toBe('이십 대에 세 시까지 여섯 달');
+    expect(readAloud(sinoNumber('1등', '일등'))).toBe('일등');
   });
 });
 
@@ -101,6 +113,14 @@ describe('Blocks', () => {
     );
     expect(await render([list('egy', text`${bold('két')}tő`), heading('Cím')])).toBe(
       '<ul><li>egy</li><li><b>két</b>tő</li></ul><h5>Cím</h5>'
+    );
+  });
+
+  it('colours a number by its system, and shows the reading of digits', async () => {
+    expect(await render([paragraph`${sinoNumber('20대')} ${nativeNumber('여섯 달')}`])).toBe(
+      '<p><span class="korean number sino" title="kínai eredetű szám">20대</span>' +
+        '<span class="number-reading korean">[이십 대]</span>' +
+        '<span class="korean number native" title="koreai eredetű szám">여섯 달</span></p>'
     );
   });
 

@@ -28,3 +28,22 @@
     }
   }
 }
+
+// A number in the colour of its system (native / Sino-Korean); forms written with digits get their reading after them.
+.number {
+  color: var(--number-color);
+
+  &.native {
+    --number-color: var(--native-number);
+  }
+
+  &.sino {
+    --number-color: var(--sino-number);
+  }
+}
+
+.number-reading {
+  margin-left: 0.25em;
+  color: var(--muted);
+  font-size: 0.9em;
+}

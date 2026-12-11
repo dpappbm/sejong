@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BackButton from '../components/BackButton.astro';
+import ChapterHeading from '../components/ChapterHeading.astro';
 import PageNavigation from '../components/PageNavigation.astro';
 import PronunciationCategoryCard from '../components/pronunciation/PronunciationCategoryCard.astro';
 import pronunciation from '../data/pronunciation';
@@ -15,10 +16,7 @@ import { CHAPTER_PATHS } from '../lib/content';
   <BackButton />
   <PageNavigation path={CHAPTER_PATHS.pronunciation} />
   <section class="chapter-section pronunciation-chapter">
-    <h2>
-      <span class="level-badge chapter-badge">♪</span>
-      Kiejtés <span class="korean">(발음)</span>
-    </h2>
+    <ChapterHeading path={CHAPTER_PATHS.pronunciation} />
     <p class="pronunciation-chapter-intro">
       A tankönyvi „발음” dobozok szabálytípus szerint. Mindegyiknél ott a tankönyvi mintaszó és a gyakorló példák a
       kiejtéssel, magyar fordítással és a lecke linkjével. A gyakorló példák kiejtését a tankönyv nem írja ki; ez a
