@@ -1,6 +1,6 @@
 ---
 import { hasDigit } from '../../lib/koreanNumbers';
-import { numberReading, type Text } from '../../lib/richText';
+import { NUMBER_SYSTEM_LABELS, numberReading, type Text } from '../../lib/richText';
 import Reference from './Reference.astro';
 
 interface Props {
@@ -21,17 +21,20 @@ const { content } = Astro.props;
         <Astro.self content={content.content} />
       </b>
     )}
-    {content.kind === 'korean' && (
-      <span class:list={['korean', content.glossedInRow && 'glossed-in-row']}>
+    {(content.kind === 'korean' || content.kind === 'number') && (
+      <span
+        class:list={[
+          'korean',
+          content.glossedInRow && 'glossed-in-row',
+          content.kind === 'number' && ['number', content.system],
+        ]}
+        title={content.kind === 'number' ? NUMBER_SYSTEM_LABELS[content.system] : undefined}
+      >
         <Astro.self content={content.content} />
       </span>
     )}
-    {content.kind === 'number' && (
-      <>
-        <span class:list={['korean', content.glossedInRow && 'glossed-in-row']}>{content.content}</span>
-        {hasDigit(content.content) && <span class="number-reading korean">[{numberReading(content)}]</span>}
-        <span class={`number-system ${content.system}`}>{content.system === 'native' ? 'koreai' : 'kínai'}</span>
-      </>
+    {content.kind === 'number' && hasDigit(content.content) && (
+      <span class="number-reading korean">[{numberReading(content)}]</span>
     )}
     {content.kind === 'warning' && (
       <span class="warning">

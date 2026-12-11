@@ -14,8 +14,8 @@ export type TextElement =
   | NumberElement;
 
 /**
- * A Korean form with a number and the number system it is read in, e.g. "20대" (Sino-Korean). It is shown with a
- * small native / Sino-Korean tag, and with its reading if it is written with digits. `reading` overrides the
+ * A Korean form with a number and the number system it is read in, e.g. "20대" (Sino-Korean). It is shown in the colour
+ * of its system, and with its reading if it is written with digits. `reading` overrides the
  * computed reading (readNumbers()).
  */
 export interface NumberElement {
@@ -71,21 +71,27 @@ export const koreanWithTranslation = (koreanText: Text, hungarian: Text): Text =
 
 export const lineBreak: TextElement = { kind: 'lineBreak' };
 
+/** The maker of the number forms of one system. */
+const numberIn =
+  (system: NumberSystem) =>
+  (written: string, reading?: string): NumberElement => ({
+    kind: 'number',
+    content: written,
+    system,
+    ...(reading ? { reading } : {}),
+  });
+
 /** A form with a native Korean number: nativeNumber('여섯 달'), nativeNumber('3시') (read 세 시). */
-export const nativeNumber = (written: string, reading?: string): NumberElement => ({
-  kind: 'number',
-  content: written,
-  system: 'native',
-  ...(reading ? { reading } : {}),
-});
+export const nativeNumber = numberIn('native');
 
 /** A form with a Sino-Korean number: sinoNumber('육 개월'), sinoNumber('20대') (read 이십 대). */
-export const sinoNumber = (written: string, reading?: string): NumberElement => ({
-  kind: 'number',
-  content: written,
-  system: 'sino',
-  ...(reading ? { reading } : {}),
-});
+export const sinoNumber = numberIn('sino');
+
+/** The name of a number system, as the tooltip of a number form says it. */
+export const NUMBER_SYSTEM_LABELS: Record<NumberSystem, string> = {
+  native: 'koreai eredetű szám',
+  sino: 'kínai eredetű szám',
+};
 
 /** The same, for a table cell whose meaning stands in a Hungarian column of the row. */
 export const numberGlossedInRow = (element: NumberElement): NumberElement => ({ ...element, glossedInRow: true });
@@ -141,28 +147,32 @@ export const comparisonTable = (patterns: [string, string], rows: [Example, Exam
 });
 
 // ---------- reading ----------
-/** The text as the reader sees it, without formatting. */
-export function plainText(value: Text): string {
-  if (typeof value === 'string') return value;
-  if ('kind' in value) {
-    if (value.kind === 'lineBreak') return ' ';
-    if (value.kind === 'warning') return `⚠ ${plainText(value.content)}`;
-    if (value.kind === 'number') return value.content;
-    return value.kind === 'reference' ? value.label : plainText(value.content);
-  }
-  return value.map(plainText).join('');
+/** The text without formatting; a number form gives what numberText() makes of it. */
+function flatText(value: Text, numberText: (element: NumberElement) => string): string {
+  const flat = (part: Text): string => {
+    if (typeof part === 'string') return part;
+    if (!('kind' in part)) return part.map(flat).join('');
+    switch (part.kind) {
+      case 'lineBreak':
+        return ' ';
+      case 'reference':
+        return part.label;
+      case 'number':
+        return numberText(part);
+      case 'warning':
+        return `⚠ ${flat(part.content)}`;
+      default:
+        return flat(part.content);
+    }
+  };
+  return flat(value);
 }
 
+/** The text as the reader sees it, without formatting. */
+export const plainText = (value: Text): string => flatText(value, element => element.content);
+
 /** The text as it is read aloud: like plainText(), but the numbers are spelled out ("20대" → "이십 대"). */
-export function readAloud(value: Text): string {
-  if (typeof value === 'string') return value;
-  if ('kind' in value) {
-    if (value.kind === 'number') return numberReading(value);
-    if (value.kind === 'bold' || value.kind === 'korean') return readAloud(value.content);
-    return plainText(value);
-  }
-  return value.map(readAloud).join('');
-}
+export const readAloud = (value: Text): string => flatText(value, numberReading);
 
 /** An example with its optional parts unpacked. */
 export function exampleParts([koreanText, hungarian, details]: Example) {

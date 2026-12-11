@@ -116,11 +116,11 @@ describe('Blocks', () => {
     );
   });
 
-  it('tags a number with its system, and shows the reading of digits', async () => {
+  it('colours a number by its system, and shows the reading of digits', async () => {
     expect(await render([paragraph`${sinoNumber('20대')} ${nativeNumber('여섯 달')}`])).toBe(
-      '<p><span class="korean">20대</span><span class="number-reading korean">[이십 대]</span>' +
-        '<span class="number-system sino">kínai</span>' +
-        '<span class="korean">여섯 달</span><span class="number-system native">koreai</span></p>'
+      '<p><span class="korean number sino" title="kínai eredetű szám">20대</span>' +
+        '<span class="number-reading korean">[이십 대]</span>' +
+        '<span class="korean number native" title="koreai eredetű szám">여섯 달</span></p>'
     );
   });
 
