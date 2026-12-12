@@ -46,6 +46,30 @@
   },
   "excluded": {},
   "takes": {
+    "저는 매운 음식을 잘 먹어요. 어렸을 때부터 많이 먹었거든요.": {
+      "F1": { "method": "plain", "speed": 0.85, "seed": 3 }
+    },
+    "음식이 정말 맛있어요. 맛있기는요. 그냥 간단하게 만들었어요.": {
+      "F1": { "method": "plain", "speed": 1.0, "seed": 3 },
+      "F5": { "method": "plain", "speed": 0.85, "seed": 2 }
+    },
+    "밖에 비가 오는 모양이에요. 우산을 쓴 사람이 많아요.": {
+      "F5": { "method": "plain", "speed": 0.8, "seed": 2 },
+      "M2": { "method": "plain", "speed": 0.9, "seed": 3 }
+    },
+    "친구가 참 착해요. 성실하고요.": {
+      "F1": { "method": "plain", "speed": 0.85, "seed": 3 },
+      "M4": { "method": "plain", "speed": 0.85, "seed": 5 }
+    },
+    "그럼, 다음에 만나요.": {
+      "F1": { "method": "plain", "speed": 0.85, "seed": 3 },
+      "M4": { "method": "plain", "speed": 0.7, "seed": 1 }
+    },
+    "윷놀이 할 줄 알죠?": {
+      "F5": { "method": "plain", "speed": 0.85, "seed": 3 },
+      "M4": { "method": "plain", "speed": 0.75, "seed": 3 }
+    },
+    "식순": { "F5": { "method": "plain", "speed": 1.0, "seed": 2 } },
     "여기에서 사진을 찍어도 돼요? 아니요, 찍으면 안 돼요.": {
       "F1": { "method": "plain", "speed": 1.0, "seed": 1 },
       "F5": { "method": "plain", "speed": 0.9, "seed": 1 },

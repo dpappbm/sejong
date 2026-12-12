@@ -159,6 +159,38 @@
       "sha256": "1309c139922a5127376ef4f83ffcaaa0db483fc8df11dba3c3691f4836c3506b",
       "bytes": 6124032,
       "sounds": 419
+    },
+    {
+      "book": "3B",
+      "voice": "F1",
+      "file": "3B-F1-317515b0653a.tar",
+      "sha256": "317515b0653a3fa68a8a8b35b2375e5e6aecdce3e386c786eef43226c2cb5019",
+      "bytes": 4873216,
+      "sounds": 400
+    },
+    {
+      "book": "3B",
+      "voice": "F5",
+      "file": "3B-F5-0e6b60611221.tar",
+      "sha256": "0e6b606112211f28d1db8e2942d4c843f579e70c2651a066477fe400f5eeb3c3",
+      "bytes": 5121536,
+      "sounds": 400
+    },
+    {
+      "book": "3B",
+      "voice": "M2",
+      "file": "3B-M2-1de2f90316f7.tar",
+      "sha256": "1de2f90316f702aa13cc274b042238e0425cd0930e891d58a76f205230775d19",
+      "bytes": 4628480,
+      "sounds": 400
+    },
+    {
+      "book": "3B",
+      "voice": "M4",
+      "file": "3B-M4-901c73ef8663.tar",
+      "sha256": "901c73ef86630b5d96342c12c48597a0d0af2b5a1c8c2873e2513b951fc975cd",
+      "bytes": 4912640,
+      "sounds": 400
     }
   ]
 }
