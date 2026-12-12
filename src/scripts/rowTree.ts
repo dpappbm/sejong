@@ -1,6 +1,18 @@
 // The checkbox tree of a lesson's rows (src/components/lesson/LessonRowTree.astro) inside the export and flash-card dialogs.
+import type { Sounds } from '../lib/lessonExport';
 
 export type Row = [korean: string, hungarian: string];
+
+interface TreeData {
+  groups: Record<string, Row[]>;
+  sounds: Sounds;
+}
+
+const treeData = (dialog: HTMLElement): Partial<TreeData> =>
+  JSON.parse(dialog.querySelector('[data-tree-data]')?.textContent || '{}');
+
+/** The sounds of the Korean texts of the tree's rows. */
+export const treeSounds = (dialog: HTMLElement): Sounds => treeData(dialog).sounds ?? {};
 
 export interface RowGroup {
   /** The "data-tree-rows" key of the leaf checkbox ("point-2-examples", "vocabulary-textbook"). */
@@ -13,7 +25,7 @@ const checkboxes = (root: ParentNode, selector: string) =>
 
 /** The rows of the checked leaf checkboxes in page order; a row that occurs twice is kept once, at its first place. */
 export function selectedGroups(dialog: HTMLElement): RowGroup[] {
-  const data = JSON.parse(dialog.querySelector('[data-tree-data]')?.textContent || '{}') as Record<string, Row[]>;
+  const data = treeData(dialog).groups ?? {};
   const seen = new Set<string>();
   return checkboxes(dialog, '[data-tree-rows]:checked').map(checkbox => {
     const key = checkbox.dataset.treeRows!;

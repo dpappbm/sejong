@@ -23,7 +23,9 @@ import {
   type QuestionLanguage,
   type Round,
 } from '../lib/flashcards';
-import { applyTreeChange, isTreeCheckbox, resetTree, selectedGroups } from './rowTree';
+import type { Sound } from '../lib/sound';
+import { applyTreeChange, isTreeCheckbox, resetTree, selectedGroups, treeSounds } from './rowTree';
+import { createSoundButton } from './sound';
 
 type Screen = 'selection' | 'round' | 'summary';
 type Scope = 'lesson' | 'book';
@@ -273,6 +275,13 @@ function updateProgress(dialog: HTMLDialogElement): void {
   progressLine.textContent = text;
 }
 
+/** The sound of a Korean question; a rule (a grammatical form) is never read aloud. */
+function questionSound(dialog: HTMLDialogElement, round: Round): Sound | undefined {
+  if (round.questionLanguage !== 'korean' || round.card.kind === 'rule') return undefined;
+  const sounds = scopeOf(dialog) === 'book' ? bookPractice?.sounds : treeSounds(dialog);
+  return sounds?.[round.card.korean];
+}
+
 function showRound(dialog: HTMLDialogElement): void {
   if (!game) return;
   const card = game.questions[game.index];
@@ -287,7 +296,11 @@ function showRound(dialog: HTMLDialogElement): void {
   game.answered = false;
   updateProgress(dialog);
   const question = part(dialog, 'question');
-  if (question) setText(question, round.question, round.questionLanguage);
+  if (question) {
+    setText(question, round.question, round.questionLanguage);
+    const sound = questionSound(dialog, round);
+    if (sound) question.append(createSoundButton(sound, round.question));
+  }
   const answers = part(dialog, 'answers');
   if (answers) {
     const answerLanguage = otherLanguage(round.questionLanguage);
