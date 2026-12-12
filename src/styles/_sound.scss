@@ -31,8 +31,7 @@ table.plain td.korean:has(> .sound-button) {
     width: 18px;
     height: 18px;
     background: currentcolor;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 9v6h4l5 5V4L8 9zm12.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z'/%3E%3C/svg%3E")
-      center / contain no-repeat;
+    mask: url("../icons/sound.svg") center / contain no-repeat;
   }
 
   @include hover-focus {

@@ -1,7 +1,8 @@
 ---
+import ExportIcon from '../icons/export.svg';
+import PracticeIcon from '../icons/practice.svg';
 import { lessonPath, withBase, type LessonInfo } from '../lib/content';
 import { lessonExportEnabled } from '../lib/features';
-import PracticeIcon from './PracticeIcon.astro';
 
 interface Props {
   lesson: LessonInfo;
@@ -45,21 +46,7 @@ const pointHref = (point: number) => (linked ? `${pageUrl}#point-${point}` : `#p
         aria-haspopup="dialog"
         title="A lecke exportálása: szabályok, példák, szókincs"
       >
-        <svg
-          viewBox="0 0 24 24"
-          width="13"
-          height="13"
-          aria-hidden="true"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2.2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <path d="M12 15V3" />
-          <path d="m7 8 5-5 5 5" />
-          <path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" />
-        </svg>
+        <ExportIcon />
         Export
       </button>
     )}

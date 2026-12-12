@@ -1,6 +1,7 @@
 ---
 // The "Export" dialog of a lesson page: the row tree of what to export (rule and examples of each grammar point,
 // vocabulary), a collapsed preview of the selected rows and a copy-to-clipboard button; src/scripts/lessonExport.ts drives it.
+import CopyIcon from '../icons/copy.svg';
 import type { LessonInfo } from '../lib/content';
 import LessonRowTree from './LessonRowTree.astro';
 
@@ -47,20 +48,7 @@ const { lesson } = Astro.props;
   </div>
   <footer class="export-dialog-footer">
     <button class="dialog-button dialog-primary-button" type="button" data-export-copy>
-      <svg
-        viewBox="0 0 24 24"
-        width="16"
-        height="16"
-        aria-hidden="true"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <rect x="9" y="9" width="11" height="11" rx="2" />
-        <path d="M5 15V6a2 2 0 0 1 2-2h9" />
-      </svg>
+      <CopyIcon />
       Másolás vágólapra
     </button>
     <span class="export-status" data-export-status role="status" aria-live="polite"></span>
