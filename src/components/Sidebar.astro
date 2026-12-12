@@ -1,5 +1,5 @@
 ---
-import { chapters } from '../lib/chapters';
+import { listedChapters } from '../lib/chapters';
 import {
   BOOK_DATA,
   BOOKS,
@@ -77,7 +77,7 @@ const isCurrent = (book: string, lesson: number) => currentLesson?.book === book
           Általános
         </a>
         <ul>
-          {chapters.map(chapter => (
+          {listedChapters.map(chapter => (
             <li>
               <a href={withBase(chapter.path)}>
                 <b>{chapter.symbol}</b> {chapter.title}

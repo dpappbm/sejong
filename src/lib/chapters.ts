@@ -1,5 +1,5 @@
-// The chapters (basic rules, pronunciation, honorific words, numbers, tags): the cards of the home page, and the heading and
-// contents of each chapter page.
+// The chapters (basic rules, pronunciation, honorific words, numbers, tags): the cards of the home page and the menu (all but
+// the tags), and the heading and contents of each chapter page.
 import { basicRules } from '../data/basics';
 import honorifics from '../data/honorifics';
 import { numbersCards } from '../data/numbers';
@@ -26,6 +26,8 @@ export interface ChapterOutline {
   description: string;
   /** The chapter's cards, each linking to its place on the chapter page. */
   items: LinkChip[];
+  /** false: not on the home page and in the menu (the Címkék page, reached from the tags of the points). */
+  listed?: false;
 }
 
 export const chapters: ChapterOutline[] = [
@@ -77,8 +79,12 @@ export const chapters: ChapterOutline[] = [
     description:
       'A nyelvtani pontok címkék szerint: mihez kapcsolódnak, mit jelentenek, és mit nem engednek meg (pl. múlt idő előttük, felszólítás utánuk).',
     items: usedTagGroups().flatMap(group => group.tags.map(tagChip)),
+    listed: false,
   },
 ];
+
+/** The chapters on the home page and in the menu. */
+export const listedChapters = chapters.filter(chapter => chapter.listed !== false);
 
 /** The chapter of a chapter page. */
 export const chapterAt = (path: string): ChapterOutline => chapters.find(chapter => chapter.path === path)!;
