@@ -53,12 +53,11 @@ table.plain td.korean:has(> .sound-button) {
     color: var(--accent);
     background: color-mix(in srgb, var(--accent) 16%, transparent);
 
-    // a square: pressing again stops it
+    // A square: pressing again stops it. It is cut from the icon's box, which keeps its size: the box gives the
+    // baseline of the button, so a smaller one would move the button and push the lines apart.
     &::before {
-      width: calc(var(--sound-icon-size) * 2 / 3);
-      height: calc(var(--sound-icon-size) * 2 / 3);
-      border-radius: 2px;
       mask: none;
+      clip-path: inset(calc(var(--sound-icon-size) / 6) round 2px);
     }
   }
 
