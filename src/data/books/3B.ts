@@ -536,7 +536,7 @@ const points: PointSource[] = [
     point: 1,
     form: '-는/(으)ㄴ 모양이다',
     name: '„úgy tűnik, hogy …” (következtetés tényekből)',
-    tags: [TAG.noun, TAG.verb, TAG.adjective, TAG.supposition, TAG.written],
+    tags: [TAG.noun, TAG.verb, TAG.adjective, TAG.supposition, TAG.written, TAG.notFirstPerson],
     explanation: [
       paragraph`Egy ${bold('tény vagy helyzet alapján következtetünk')}: „úgy látszik, …”. Első személyről nem mondjuk.`,
       list(

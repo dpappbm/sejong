@@ -673,7 +673,7 @@ const points: PointSource[] = [
     point: 1,
     form: '-더니',
     name: '„(láttam, hogy) …, aztán / de (most) …”',
-    tags: [TAG.verb, TAG.adjective, TAG.connective, TAG.change, TAG.experience],
+    tags: [TAG.verb, TAG.adjective, TAG.connective, TAG.change, TAG.experience, TAG.notFirstPerson],
     explanation: [
       paragraph`Ige vagy melléknév után a beszélő által ${bold('a múltban megfigyelt')} helyzetet idézi fel, és azt mondja el, mi ${bold('következett utána')}, vagy mi változott meg: „Tegnap még hideg volt, ma meg meleg van.” Általában ${bold('más személyről')} vagy dolgokról (nem a beszélőről). A tő végétől függetlenül ${korean('-더니')}.`,
     ],

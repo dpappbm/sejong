@@ -175,7 +175,7 @@ const points: PointSource[] = [
     point: 2,
     form: '-나/(으)ㄴ가 보다',
     name: '„úgy látszik, …; biztos …” (következtetés)',
-    tags: [TAG.noun, TAG.verb, TAG.adjective, TAG.supposition],
+    tags: [TAG.noun, TAG.verb, TAG.adjective, TAG.supposition, TAG.notFirstPerson],
     explanation: [
       paragraph`Abból, amit ${bold('láttunk vagy hallottunk')}, következtetünk valamire: „úgy tűnik, hogy …”. Első személyről nem használjuk.`,
       list(
