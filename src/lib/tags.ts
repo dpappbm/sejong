@@ -1,5 +1,5 @@
 // Lookups of the tags of the grammar points (src/data/tags.ts): their order and points.
-import { TAG_GROUPS, TAGS, tagSlug, type TagGroup, type TagId } from '../data/tags';
+import { groupOf, TAG_GROUPS, TAGS, tagSlug, type TagGroup, type TagId } from '../data/tags';
 import { BOOKS, LESSONS, type BookCode, type PointInfo } from './content';
 
 /** The global id of a tag, e.g. "tag-verb"; it leads to the page of the tag (/tags/word-class/verb/). */
@@ -11,6 +11,13 @@ const TAG_ORDER: TagId[] = TAG_GROUPS.flatMap(group => group.tags);
 /** The tags of a point in the order of the tag groups. */
 export const sortedTags = (point: PointInfo): TagId[] =>
   [...(point.tags ?? [])].sort((a, b) => TAG_ORDER.indexOf(a) - TAG_ORDER.indexOf(b));
+
+/** The groups whose tags also stand in the header of a point card; every tag is in its "Címkék" bar. */
+export const HEADER_TAG_GROUPS: TagGroup['id'][] = ['word-class', 'restriction'];
+
+/** The tags of a point shown in its header: the word classes and the restrictions, in the order of the tag groups. */
+export const headerTags = (point: PointInfo): TagId[] =>
+  sortedTags(point).filter(tag => HEADER_TAG_GROUPS.includes(groupOf(tag).id));
 
 /** The points with a tag, in textbook order. */
 export const pointsWithTag = (tag: TagId): PointInfo[] =>

@@ -22,7 +22,7 @@
   margin-right: 4px;
   white-space: nowrap;
 
-  // a tag of a grammar point, linking to its card on the "Címkék" page; the restrictions stand out
+  // a tag of a grammar point, linking to the page of the tag; the restrictions stand out
   &.tag-link {
     @include tag-tone(var(--accent));
     text-decoration: none;
@@ -50,6 +50,13 @@
   &.current-lesson {
     @include tag-tone(var(--current), var(--current-background));
   }
+}
+
+// every tag of a grammar point in its "Címkék" bar
+.point-tags-list {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 6px;
 }
 
 .legend .progress-current-only .tag {

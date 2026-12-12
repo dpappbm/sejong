@@ -123,7 +123,10 @@ export interface PointSource {
   customContent?: Content;
   /** Related points and rules that the texts do not link to (the links of the texts need not be listed). */
   references?: ReferenceId[];
-  /** At most 5 tags (src/data/tags.ts), in any order; shown in the order of the tag groups. */
+  /**
+   * Every fitting tag (src/data/tags.ts), in any order; shown in the order of the tag groups: the word classes and the
+   * restrictions in the header of the card, all of them in its "Címkék" bar.
+   */
   tags?: TagId[];
   /** false: the point is not conjugated (no irregular rows expected). */
   conjugable?: boolean;

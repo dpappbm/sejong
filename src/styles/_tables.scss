@@ -8,7 +8,8 @@
   border-radius: 10px;
 }
 
-// the collapsed "Képzés" bar of a grammar point
+// the collapsed "Címkék" and "Képzés" bars of a grammar point
+details.point-tags,
 details.conjugation {
   border: 1px solid var(--line);
   border-radius: 10px;

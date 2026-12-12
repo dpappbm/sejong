@@ -1,0 +1,26 @@
+---
+// The collapsed "Címkék" bar of a grammar point: every tag of the point in one list. Only when the header (word classes
+// and restrictions) does not show them all.
+import type { PointInfo } from '../../lib/content';
+import { headerTags, sortedTags } from '../../lib/tags';
+import PointTags from './PointTags.astro';
+
+interface Props {
+  point: PointInfo;
+}
+
+const { point } = Astro.props;
+const tags = sortedTags(point);
+---
+
+{tags.length > headerTags(point).length && (
+  <details class="point-tags">
+    <summary>
+      <span class="disclosure-arrow" aria-hidden="true"></span>
+      <b>Címkék</b>
+    </summary>
+    <div class="point-tags-list">
+      <PointTags tags={tags} />
+    </div>
+  </details>
+)}

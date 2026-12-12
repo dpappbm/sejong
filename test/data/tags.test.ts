@@ -3,12 +3,11 @@ import { describe, expect, it } from 'vitest';
 import { groupOf, TAG, TAG_GROUPS, TAGS, type TagId } from '../../src/data/tags';
 import { wordRows } from '../../src/lib/conjugationTable';
 import { BOOKS, LESSONS, locate, POINTS_BY_ID, tagGroupPath, type PointInfo } from '../../src/lib/content';
-import { pointsWithTag, sortedTags, TAG_IDS, tagReferenceId, usedTagGroups } from '../../src/lib/tags';
+import { headerTags, pointsWithTag, sortedTags, TAG_IDS, tagReferenceId, usedTagGroups } from '../../src/lib/tags';
 
 const points = LESSONS.flatMap(lesson => lesson.points);
 const tagged = points.filter(point => point.tags);
 const WORD_CLASS_TAGS = TAG_GROUPS.find(group => group.id === 'word-class')!.tags;
-const MAXIMUM_TAGS = 5;
 
 /**
  * The word-class tags a point's conjugation table decides on (checked) and the ones it calls for (expected); null
@@ -47,15 +46,10 @@ describe('tags of the grammar points', () => {
     }
   });
 
-  it(`are at most ${MAXIMUM_TAGS}, each once, with a word class among them`, () => {
+  it('are each given once, with a word class among them', () => {
     expect(
       tagged
-        .filter(
-          ({ tags = [] }) =>
-            tags.length > MAXIMUM_TAGS ||
-            new Set(tags).size < tags.length ||
-            !tags.some(tag => WORD_CLASS_TAGS.includes(tag))
-        )
+        .filter(({ tags = [] }) => new Set(tags).size < tags.length || !tags.some(tag => WORD_CLASS_TAGS.includes(tag)))
         .map(point => point.id)
     ).toEqual([]);
   });
@@ -70,14 +64,18 @@ describe('tags of the grammar points', () => {
     expect(mismatches).toEqual([]);
   });
 
-  it('are shown in the order of the tag groups', () => {
-    expect(sortedTags(POINTS_BY_ID.get('1B-03-1')!)).toEqual([
+  it('are shown in the order of the tag groups, the word classes and restrictions also in the header', () => {
+    const point = POINTS_BY_ID.get('1B-03-1')!;
+    expect(sortedTags(point)).toEqual([
+      TAG.noun,
       TAG.verb,
       TAG.adjective,
+      TAG.connective,
       TAG.reason,
       TAG.noPastBefore,
       TAG.noCommandAfter,
     ]);
+    expect(headerTags(point)).toEqual([TAG.noun, TAG.verb, TAG.adjective, TAG.noPastBefore, TAG.noCommandAfter]);
   });
 
   it('get a card on the "Címkék" page only where some point has them', () => {

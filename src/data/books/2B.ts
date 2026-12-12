@@ -224,7 +224,7 @@ const points: PointSource[] = [
     point: 2,
     form: '에게만, 에게도',
     name: '„csak neki” / „neki is”',
-    tags: [TAG.noun, TAG.particle],
+    tags: [TAG.noun, TAG.particle, TAG.honorific],
     conjugable: false,
     explanation: [
       paragraph`Az ${korean('에게')} („-nak/-nek”) összetételei: ${bold('에게만')} = ${korean('에게 + 만')} „${bold('csak')} neki (egyetlen személynek)”; ${bold('에게도')} = ${korean('에게 + 도')} „neki ${bold('is')} (a másik mellett)”. Minden főnév után ugyanaz; beszédben ${korean('한테만, 한테도')}.`,
@@ -535,7 +535,7 @@ const points: PointSource[] = [
     point: 1,
     form: '-는데/(으)ㄴ데 (대조)',
     name: '„…, de …” (ellentét)',
-    tags: [TAG.noun, TAG.verb, TAG.adjective, TAG.connective, TAG.contrast],
+    tags: [TAG.noun, TAG.verb, TAG.adjective, TAG.connective, TAG.contrast, TAG.spoken],
     explanation: [
       paragraph`Ige, melléknév, ${korean('이다')} után azt fejezi ki, hogy a második tagmondat ${bold('ellentétben áll')} az elsővel: két szembeállított tény. Képzése azonos a ${reference('2A-08-1', '2A 8. leckében')} tanult háttér-jelentésűvel:`,
       list(
@@ -621,7 +621,7 @@ const points: PointSource[] = [
     point: 1,
     form: '-기 때문에',
     name: '„mivel, mert” (ok)',
-    tags: [TAG.verb, TAG.adjective, TAG.connective, TAG.reason, TAG.noCommandAfter],
+    tags: [TAG.verb, TAG.adjective, TAG.connective, TAG.reason, TAG.noCommandAfter, TAG.noun, TAG.written],
     explanation: [
       paragraph`Ige vagy melléknév után az ${bold('okot, okozatot')} fejezi ki: „mivel X, Y”. A tő végétől függetlenül ${korean('-기 때문에')}. Múltra: ${korean('-았기/었기 때문에')}; a ${korean('-겠-')} nem állhat előtte. Főnévvel: ${korean('N 때문에')} „X miatt”.`,
     ],
@@ -652,7 +652,7 @@ const points: PointSource[] = [
     point: 2,
     form: '-는데요/(으)ㄴ데요 (감탄)',
     name: '„… ám! milyen …!” (rácsodálkozás, csodálat)',
-    tags: [TAG.noun, TAG.verb, TAG.adjective, TAG.sentenceEnding],
+    tags: [TAG.noun, TAG.verb, TAG.adjective, TAG.sentenceEnding, TAG.discovery],
     explanation: [
       paragraph`Mondat végén valamiről ${bold('csodálattal, meglepetéssel, lelkesedéssel')} beszél, gyakran válaszként: „Jaj, de jó!”, „Én is szeretnék!”. Képzése:`,
       list(

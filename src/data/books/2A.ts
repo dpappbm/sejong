@@ -302,7 +302,7 @@ const points: PointSource[] = [
     point: 2,
     form: '-지 않다, -지 못하다',
     name: 'hosszú tagadás („nem …”, „nem tud …”)',
-    tags: [TAG.verb, TAG.adjective, TAG.negation, TAG.ability],
+    tags: [TAG.verb, TAG.adjective, TAG.negation, TAG.ability, TAG.written],
     explanation: [
       paragraph`A ${korean('안')} és a ${korean('못')} hosszú, kicsit írottabb párja.`,
       list(
