@@ -1,11 +1,10 @@
-// The rows of a whole book for the book practice dialog of the home page: /1a/practice.json …
-// A separate route next to [lesson].astro; it is only fetched when the dialog is opened.
+// The rows of a whole book for the book practice dialog (book page and home page): /1a/practice.json …
+// A separate route next to index.astro and [lesson].astro; it is only fetched when the dialog is opened.
 import type { APIRoute, GetStaticPaths } from 'astro';
 import { buildBookPractice } from '../../lib/bookPractice';
-import { BOOKS, type BookCode } from '../../lib/content';
+import { bookStaticPaths, type BookCode } from '../../lib/content';
 
-export const getStaticPaths = (() =>
-  BOOKS.map(book => ({ params: { book: book.toLowerCase() }, props: { book } }))) satisfies GetStaticPaths;
+export const getStaticPaths = bookStaticPaths satisfies GetStaticPaths;
 
 export const GET: APIRoute<{ book: BookCode }> = ({ props }) =>
   new Response(JSON.stringify(buildBookPractice(props.book)), {

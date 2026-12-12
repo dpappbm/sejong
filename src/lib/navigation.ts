@@ -1,10 +1,11 @@
-// The previous / next chain of the pages: home ← basic rules ↔ pronunciation ↔ honorific words ↔ numbers ↔ 1A 1 … 4B last → home.
-import { CHAPTER_PATHS, LESSONS, lessonPath } from './content';
+// The previous / next chain of the pages: home ← basic rules ↔ pronunciation ↔ honorific words ↔ numbers ↔ 1A book ↔
+// 1A 1 … 1A last ↔ 1B book ↔ 1B 1 … 4B last → home. Each book page comes right before its first lesson.
+import { BOOKS, CHAPTER_PATHS, bookLabel, bookPath, bookTitle, lessonPath, lessonsOf } from './content';
 
 export interface PageLink {
   path: string;
   label: string;
-  /** Korean title shown after the label (lessons). */
+  /** Korean title shown after the label (books and lessons). */
   korean?: string;
 }
 
@@ -15,11 +16,14 @@ export const PAGE_SEQUENCE: PageLink[] = [
   { path: CHAPTER_PATHS.pronunciation, label: 'Kiejtés' },
   { path: CHAPTER_PATHS.honorifics, label: 'Tiszteleti szavak' },
   { path: CHAPTER_PATHS.numbers, label: 'Számok' },
-  ...LESSONS.map(lesson => ({
-    path: lessonPath(lesson.book, lesson.lesson),
-    label: `${lesson.book} · ${lesson.lesson}. lecke`,
-    korean: lesson.title.korean,
-  })),
+  ...BOOKS.flatMap(book => [
+    { path: bookPath(book), label: bookLabel(book), korean: bookTitle(book) },
+    ...lessonsOf(book).map(lesson => ({
+      path: lessonPath(lesson.book, lesson.lesson),
+      label: `${lesson.book} · ${lesson.lesson}. lecke`,
+      korean: lesson.title.korean,
+    })),
+  ]),
 ];
 
 /** The previous and next page of a page in the chain; both ends lead to the home page. */

@@ -207,12 +207,16 @@ document.addEventListener('click', event => {
 //   writeStorage('kg-hideFuture', hideFutureCheckbox.checked ? '1' : '0');
 // });
 
-// ---------- the menu follows the page: highlight the shown lesson and open its book ----------
+// ---------- the menu follows the page: highlight the shown lesson or book and open the book ----------
 function highlightMenu(): void {
   const { book, lesson } = pageData();
   sidebar.querySelectorAll<HTMLAnchorElement>('.contents-book li[data-book] > a').forEach(link => {
     const item = link.parentElement!;
     link.classList.toggle('active', !!book && item.dataset.book === book && item.dataset.lesson === lesson);
+  });
+  // A book page has a book but no lesson.
+  sidebar.querySelectorAll<HTMLAnchorElement>('.contents-book-link').forEach(link => {
+    link.classList.toggle('active', !lesson && link.closest<HTMLElement>('.contents-book')!.dataset.book === book);
   });
   if (book) {
     const menuBook = sidebar.querySelector<HTMLDetailsElement>(`.contents-book[data-book="${book}"]`);

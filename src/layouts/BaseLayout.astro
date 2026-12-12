@@ -2,7 +2,7 @@
 import { ClientRouter } from 'astro:transitions';
 import '../styles/main.scss';
 import Sidebar from '../components/Sidebar.astro';
-import type { LessonInfo } from '../lib/content';
+import type { BookCode, LessonInfo } from '../lib/content';
 import { hasSound } from '../lib/sound';
 
 interface Props {
@@ -12,6 +12,8 @@ interface Props {
   pageLabel: string;
   /** The lesson shown on this page, if it is a lesson page. */
   lesson?: LessonInfo;
+  /** The book of this page: the book of a book page or of a lesson page. */
+  book?: BookCode;
   /** The page shown for a missing address: the next page gets no "← Vissza" button back to it. */
   notFound?: boolean;
 }
@@ -21,6 +23,7 @@ const {
   description = 'A Sejong-tankönyvek (세종한국어 1A–4B) teljes nyelvtana magyarul.',
   pageLabel,
   lesson,
+  book = lesson?.book,
   notFound = false,
 } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -50,13 +53,13 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   <body
     data-base={base}
     data-page-label={pageLabel}
-    data-book={lesson?.book}
+    data-book={book}
     data-lesson={lesson?.lesson}
     data-not-found={notFound ? 'true' : undefined}
   >
     <div class="navigation-progress" id="navigation-progress" aria-hidden="true" transition:persist></div>
     <div class="layout">
-      <Sidebar currentLesson={lesson} />
+      <Sidebar currentBook={book} currentLesson={lesson} />
       <main>
         <slot />
         <footer>

@@ -1,5 +1,6 @@
 // The flash-card games: a lesson's (src/components/LessonFlashcardDialog.astro) and a whole book's
-// (src/components/BookFlashcardDialog.astro, on the home page; a lesson row there opens it with only that lesson chosen).
+// (src/components/BookFlashcardDialog.astro, on the book pages and the home page; a lesson row of a book page opens it with
+// only that lesson chosen).
 // Choose rows, answer a multiple-choice round per row, see the summary. A book game asks its selection in batches: "Újra" draws the rows not asked yet.
 // The dialogs are part of the swapped page content, so they are looked up on every event; the listeners are bound once.
 import type { BookPractice, PracticeRowKind } from '../lib/bookPractice';
@@ -550,8 +551,6 @@ document.addEventListener('click', event => {
   const target = event.target as Element;
   const bookButton = target.closest<HTMLElement>('.book-flashcard-open-button');
   if (bookButton) {
-    // The button sits in the <summary> of the book: the book must not fold up.
-    event.preventDefault();
     const dialog = bookDialog();
     if (dialog && bookButton.dataset.book) void openBookDialog(dialog, bookButton.dataset.book);
     return;
@@ -560,7 +559,7 @@ document.addEventListener('click', event => {
   if (lessonButton) {
     const { book, lessonKey } = lessonButton.dataset;
     if (book && lessonKey) {
-      // Home page: the book dialog with only this lesson chosen.
+      // Book page: the book dialog with only this lesson chosen.
       const dialog = bookDialog();
       if (dialog) void openBookDialog(dialog, book, [lessonKey]);
     } else {

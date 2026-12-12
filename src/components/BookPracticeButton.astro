@@ -1,0 +1,23 @@
+---
+// The "Gyakorlás" button of a whole book (on its home card and its book page): opens the book practice dialog
+// (src/components/BookFlashcardDialog.astro, which the page must contain).
+import type { BookCode } from '../lib/content';
+import PracticeIcon from './PracticeIcon.astro';
+
+interface Props {
+  book: BookCode;
+}
+
+const { book } = Astro.props;
+---
+
+<button
+  class="lesson-tool-button book-flashcard-open-button"
+  type="button"
+  data-book={book}
+  aria-haspopup="dialog"
+  title={`Gyakorlás: többválasztós kérdések a(z) ${book} könyv soraiból`}
+>
+  <PracticeIcon />
+  Gyakorlás
+</button>

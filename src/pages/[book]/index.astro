@@ -1,0 +1,53 @@
+---
+// The page of a book (/2b/): its title and "Gyakorlás" button, then one row per lesson linking to the lesson page.
+import BackButton from '../../components/BackButton.astro';
+import BookFlashcardDialog from '../../components/BookFlashcardDialog.astro';
+import BookPracticeButton from '../../components/BookPracticeButton.astro';
+import LessonHeader from '../../components/LessonHeader.astro';
+import PageNavigation from '../../components/PageNavigation.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  bookColorClass,
+  bookDescription,
+  bookLabel,
+  bookPath,
+  bookStaticPaths,
+  bookTitle,
+  lessonsOf,
+  type BookCode,
+} from '../../lib/content';
+
+export const getStaticPaths = bookStaticPaths;
+
+interface Props {
+  book: BookCode;
+}
+
+const { book } = Astro.props;
+const lessons = lessonsOf(book);
+---
+
+<BaseLayout
+  title={`${bookLabel(book)}: ${bookTitle(book)} – 한국어 문법`}
+  description={`${bookTitle(book)}: ${bookDescription(book)}. ${lessons.map(lesson => lesson.title.korean).join(', ')}`}
+  pageLabel={bookLabel(book)}
+  book={book}
+>
+  <BackButton />
+  <PageNavigation path={bookPath(book)} />
+  <section class:list={['book-page', bookColorClass(book)]}>
+    <h2>
+      <span class="level-badge">{book}</span>
+      {bookTitle(book)}
+      <span class="count">{bookDescription(book)}</span>
+      <BookPracticeButton book={book} />
+    </h2>
+    {lessons.map(lesson => (
+      <div class="lesson lesson-row" data-book={lesson.book} data-lesson={lesson.lesson}>
+        <LessonHeader lesson={lesson} linked />
+      </div>
+    ))}
+  </section>
+  <BookFlashcardDialog />
+  <PageNavigation path={bookPath(book)} />
+</BaseLayout>

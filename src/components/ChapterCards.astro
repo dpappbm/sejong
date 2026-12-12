@@ -1,23 +1,19 @@
 ---
 // Home page: one card per chapter (basic rules, pronunciation, honorific words, numbers) with its cards as link chips.
 import { chapters } from '../lib/chapters';
-import { withBase } from '../lib/content';
-import ChapterLinks from './ChapterLinks.astro';
+import HomeCard from './HomeCard.astro';
 ---
 
-<section class="chapter-cards" id="general" aria-label="Általános fejezetek">
+<section class="home-cards" id="general" aria-label="Általános fejezetek">
   {chapters.map(chapter => (
-    <div class="chapter-card">
-      <div class="chapter-card-title">
-        <span class="level-badge">{chapter.symbol}</span>
-        <a class="chapter-card-link" href={withBase(chapter.path)}>
-          {chapter.title}
-        </a>
-        {chapter.korean && <span class="korean">({chapter.korean})</span>}
-        {chapter.ownTag && <span class="tag own">{chapter.ownTag}</span>}
-      </div>
-      <p class="chapter-card-description">{chapter.description}</p>
-      <ChapterLinks chapter={chapter} />
-    </div>
+    <HomeCard
+      badge={chapter.symbol}
+      path={chapter.path}
+      title={chapter.title}
+      korean={chapter.korean}
+      ownTag={chapter.ownTag}
+      description={chapter.description}
+      items={chapter.items}
+    />
   ))}
 </section>

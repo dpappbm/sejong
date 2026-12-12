@@ -1,21 +1,29 @@
 ---
 import {
   BOOK_DATA,
+  BOOKS,
   CHAPTER_PATHS,
   LESSONS,
-  LEVELS,
   POINT_COUNT,
+  bookColorClass,
+  bookPath,
+  bookTitle,
   lessonPath,
+  lessonsOf,
   withBase,
+  type BookCode,
   type LessonInfo,
 } from '../lib/content';
 import { VOICES, hasSound } from '../lib/sound';
 
 interface Props {
+  /** The book of a book page or a lesson page: open in the menu. */
+  currentBook?: BookCode;
+  /** The lesson of a lesson page: highlighted in the menu. */
   currentLesson?: LessonInfo;
 }
 
-const { currentLesson } = Astro.props;
+const { currentBook, currentLesson } = Astro.props;
 /** Name without the trailing explanation in parentheses, for the menu. */
 const shortName = (name: string) => name.replace(/\s*\(.*\)\s*$/, '').trim();
 const isCurrent = (book: string, lesson: number) => currentLesson?.book === book && currentLesson.lesson === lesson;
@@ -91,44 +99,46 @@ const isCurrent = (book: string, lesson: number) => currentLesson?.book === book
           </li>
         </ul>
       </li>
-      {LEVELS.map(level => (
-        <li class={`contents-level level-${level.color}`}>
-          <a class="level-title" href={withBase(`/#level-${level.id}`)}>
-            {level.hungarian} <span class="korean">· {level.korean}</span>
-          </a>
-          <ul>
-            {level.books.map(book => {
-              const points = LESSONS.filter(lesson => lesson.book === book).flatMap(lesson => lesson.points);
-              return (
-                <li>
-                  <details class="contents-book" data-book={book} open={currentLesson?.book === book}>
-                    <summary>
-                      <span class="disclosure-arrow" aria-hidden="true"></span>
-                      <span class="book-code">{book}</span> 세종한국어 {book}
-                      <span class="count">{BOOK_DATA[book].points.length}</span>
-                    </summary>
-                    <ul>
-                      {points.map(point => (
-                        <li data-book={book} data-lesson={point.lesson}>
-                          <a
-                            class={isCurrent(book, point.lesson) ? 'active' : undefined}
-                            href={withBase(`${lessonPath(book, point.lesson)}#point-${point.point}`)}
-                            title={`${shortName(point.name)} · ${point.lesson}. lecke`}
-                          >
-                            <span class="korean contents-form">{point.form}</span>
-                            <span class="contents-name">{shortName(point.name)}</span>
-                            <span class="lesson-label">{point.lesson}</span>
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  </details>
-                </li>
-              );
-            })}
-          </ul>
-        </li>
-      ))}
+      <li class="contents-level contents-books">
+        <a class="level-title" href={withBase('/#books')}>
+          Könyvek
+        </a>
+        <ul>
+          {BOOKS.map(book => (
+            <li class={bookColorClass(book)}>
+              <details class="contents-book" data-book={book} open={currentBook === book}>
+                <summary>
+                  <span class="disclosure-arrow" aria-hidden="true"></span>
+                  <a
+                    class:list={['contents-book-link', { active: currentBook === book && !currentLesson }]}
+                    href={withBase(bookPath(book))}
+                  >
+                    <span class="book-code">{book}</span> {bookTitle(book)}
+                  </a>
+                  <span class="count">{BOOK_DATA[book].points.length}</span>
+                </summary>
+                <ul>
+                  {lessonsOf(book)
+                    .flatMap(lesson => lesson.points)
+                    .map(point => (
+                      <li data-book={book} data-lesson={point.lesson}>
+                        <a
+                          class={isCurrent(book, point.lesson) ? 'active' : undefined}
+                          href={withBase(`${lessonPath(book, point.lesson)}#point-${point.point}`)}
+                          title={`${shortName(point.name)} · ${point.lesson}. lecke`}
+                        >
+                          <span class="korean contents-form">{point.form}</span>
+                          <span class="contents-name">{shortName(point.name)}</span>
+                          <span class="lesson-label">{point.lesson}</span>
+                        </a>
+                      </li>
+                    ))}
+                </ul>
+              </details>
+            </li>
+          ))}
+        </ul>
+      </li>
     </ul>
   </nav>
 </aside>

@@ -8,12 +8,12 @@ import PageNavigation from '../../components/PageNavigation.astro';
 import PronunciationBox from '../../components/pronunciation/PronunciationBox.astro';
 import Vocabulary from '../../components/Vocabulary.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { LESSONS, LEVELS, lessonPath, type LessonInfo } from '../../lib/content';
+import { bookColorClass, bookSlug, LESSONS, lessonPath, type LessonInfo } from '../../lib/content';
 import { lessonExportEnabled } from '../../lib/features';
 
 export function getStaticPaths() {
   return LESSONS.map(lesson => ({
-    params: { book: lesson.book.toLowerCase(), lesson: String(lesson.lesson) },
+    params: { book: bookSlug(lesson.book), lesson: String(lesson.lesson) },
     props: { lesson },
   }));
 }
@@ -23,7 +23,6 @@ interface Props {
 }
 
 const { lesson } = Astro.props;
-const level = LEVELS.find(item => item.books.includes(lesson.book))!;
 const path = lessonPath(lesson.book, lesson.lesson);
 const label = `${lesson.book} ${lesson.lesson}. lecke`;
 ---
@@ -37,7 +36,7 @@ const label = `${lesson.book} ${lesson.lesson}. lecke`;
   <BackButton />
   <PageNavigation path={path} />
   <section
-    class={`lesson lesson-page level-${level.color}`}
+    class:list={['lesson lesson-page', bookColorClass(lesson.book)]}
     id="lesson"
     data-book={lesson.book}
     data-lesson={lesson.lesson}

@@ -8,6 +8,14 @@ import type { ReferenceId } from '../data/types';
 import { CHAPTER_PATHS } from './content';
 import { honorificCategoryId } from './references';
 
+/** A link chip (src/components/LinkChips.astro). */
+export interface LinkChip {
+  label: string;
+  id: ReferenceId;
+  /** Hover title (default: the title of the target). */
+  title?: string;
+}
+
 export interface ChapterOutline {
   path: string;
   symbol: string;
@@ -16,7 +24,7 @@ export interface ChapterOutline {
   ownTag?: string;
   description: string;
   /** The chapter's cards, each linking to its place on the chapter page. */
-  items: { label: string; id: ReferenceId }[];
+  items: LinkChip[];
 }
 
 export const chapters: ChapterOutline[] = [

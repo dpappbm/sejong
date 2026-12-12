@@ -23,20 +23,23 @@ export const BOOK_DATA: Record<BookCode, BookData> = {
   '4B': book4B,
 };
 
-export interface Level {
-  id: string;
-  books: BookCode[];
-  korean: string;
-  hungarian: string;
-  color: 'green' | 'blue' | 'purple' | 'orange';
-}
-
-export const LEVELS: Level[] = [
-  { id: 'beginner1', books: ['1A', '1B'], korean: '초급 1', hungarian: 'Kezdő 1', color: 'green' },
-  { id: 'beginner2', books: ['2A', '2B'], korean: '초급 2', hungarian: 'Kezdő 2', color: 'blue' },
-  { id: 'intermediate1', books: ['3A', '3B'], korean: '중급 1', hungarian: 'Középhaladó 1', color: 'purple' },
-  { id: 'intermediate2', books: ['4A', '4B'], korean: '중급 2', hungarian: 'Középhaladó 2', color: 'orange' },
-];
+/** The colour of each book on the site: the colour of its level (초급 1 … 중급 2), shared by the two books of the level. */
+export const BOOK_COLORS: Record<BookCode, 'green' | 'blue' | 'purple' | 'orange'> = {
+  '1A': 'green',
+  '1B': 'green',
+  '2A': 'blue',
+  '2B': 'blue',
+  '3A': 'purple',
+  '3B': 'purple',
+  '4A': 'orange',
+  '4B': 'orange',
+};
+/** The class that colours an element and its contents in the book's colour (src/styles/_levels.scss). */
+export const bookColorClass = (book: BookCode) => `level-${BOOK_COLORS[book]}`;
+/** The short name of a book, e.g. "2B könyv". */
+export const bookLabel = (book: BookCode) => `${book} könyv`;
+/** The textbook's title, e.g. "세종한국어 2B". */
+export const bookTitle = (book: BookCode) => `세종한국어 ${book}`;
 
 /** Global id of a grammar point, e.g. pointId('3A', 9, 1) → "3A-09-1". */
 export const pointId = (book: string, lesson: number, point: number) =>
@@ -92,8 +95,19 @@ export const LESSONS: LessonInfo[] = BOOKS.flatMap(book => {
 
 export const POINT_COUNT = POINTS_BY_ID.size;
 
+/** The lessons of a book, in order. */
+export const lessonsOf = (book: BookCode) => LESSONS.filter(lesson => lesson.book === book);
+/** The size of a book, e.g. "12 lecke · 24 nyelvtani pont". */
+export const bookDescription = (book: BookCode) =>
+  `${lessonsOf(book).length} lecke · ${BOOK_DATA[book].points.length} nyelvtani pont`;
+
 // ---------- page locations ----------
-export const lessonPath = (book: string, lesson: number | string) => `/${book.toLowerCase()}/${lesson}/`;
+/** The address part of a book, e.g. "2b". */
+export const bookSlug = (book: string) => book.toLowerCase();
+export const bookPath = (book: string) => `/${bookSlug(book)}/`;
+export const lessonPath = (book: string, lesson: number | string) => `${bookPath(book)}${lesson}/`;
+/** The getStaticPaths of the routes of each book ([book]/index.astro, [book]/practice.json.ts). */
+export const bookStaticPaths = () => BOOKS.map(book => ({ params: { book: bookSlug(book) }, props: { book } }));
 export const CHAPTER_PATHS = {
   basics: '/basics/',
   pronunciation: '/pronunciation/',
