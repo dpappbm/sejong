@@ -1,6 +1,6 @@
 // The tags of the grammar points: the tag set, and the tags of each point against its texts and table.
 import { describe, expect, it } from 'vitest';
-import { groupOf, TAG_GROUPS, TAGS, type TagId } from '../../src/data/tags';
+import { groupOf, TAG, TAG_GROUPS, TAGS, type TagId } from '../../src/data/tags';
 import { wordRows } from '../../src/lib/conjugationTable';
 import { BOOKS, LESSONS, locate, POINTS_BY_ID, tagGroupPath, type PointInfo } from '../../src/lib/content';
 import { pointsWithTag, sortedTags, TAG_IDS, tagReferenceId, usedTagGroups } from '../../src/lib/tags';
@@ -13,7 +13,7 @@ const MAXIMUM_TAGS = 5;
 /** The word-class tags a point's conjugation table calls for; null without a table. */
 function tableWordClasses({ table }: PointInfo): TagId[] | null {
   if (!table) return null;
-  if (table.kind === 'noun') return ['noun'];
+  if (table.kind === 'noun') return [TAG.noun];
   const { regular, irregular } = wordRows(table);
   return WORD_CLASS_TAGS.filter(tag => [...regular, ...irregular].some(word => word.wordClass === tag));
 }
@@ -29,8 +29,8 @@ describe('tag set', () => {
   });
 
   it('gives each tag a page under the page of its group', () => {
-    expect(tagGroupPath(groupOf('noPastBefore'))).toBe('/tags/restriction/');
-    expect(locate(tagReferenceId('noPastBefore'))).toEqual({ path: '/tags/restriction/no-past-before/', anchor: '' });
+    expect(tagGroupPath(groupOf(TAG.noPastBefore))).toBe('/tags/restriction/');
+    expect(locate(tagReferenceId(TAG.noPastBefore))).toEqual({ path: '/tags/restriction/no-past-before/', anchor: '' });
   });
 });
 
@@ -66,11 +66,11 @@ describe('tags of the grammar points', () => {
 
   it('are shown in the order of the tag groups', () => {
     expect(sortedTags(POINTS_BY_ID.get('1B-03-1')!)).toEqual([
-      'verb',
-      'adjective',
-      'reason',
-      'noPastBefore',
-      'noCommandAfter',
+      TAG.verb,
+      TAG.adjective,
+      TAG.reason,
+      TAG.noPastBefore,
+      TAG.noCommandAfter,
     ]);
   });
 
