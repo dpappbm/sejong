@@ -149,7 +149,7 @@ const points: PointSource[] = [
     point: 1,
     form: '-아서/어서 (이유)',
     name: '„mert …, ezért …” (ok)',
-    tags: [TAG.verb, TAG.adjective, TAG.reason, TAG.noPastBefore, TAG.noCommandAfter],
+    tags: [TAG.verb, TAG.adjective, TAG.reason, TAG.noPastBefore, TAG.noCommandAfter, TAG.noun, TAG.connective],
     explanation: [
       paragraph`Ige vagy melléknév után az ${bold('okot')} fejezi ki: „X, ezért Y”. A ${bold('-아/어')} szabály szerint képezzük (ㅏ, ㅗ → -아서, egyéb → -어서, 하다 → 해서).`,
       paragraph`Megkötések: elé ${bold('nem kerülhet múlt')} (-았/었-) és ${korean('-겠-')} (az időt a mondat vége adja), és utána ${bold('nem állhat felszólítás vagy javaslat')}.`,
@@ -204,7 +204,7 @@ const points: PointSource[] = [
     point: 2,
     form: '-(으)ㄹ 거예요',
     name: 'jövő idő, terv („… fogok”)',
-    tags: [TAG.verb, TAG.tense, TAG.intention],
+    tags: [TAG.verb, TAG.tense, TAG.intention, TAG.sentenceEnding, TAG.supposition],
     explanation: [
       paragraph`Ige után ${bold('jövőbeli cselekvést, tervet')} fejez ki.`,
       paragraph`${bold('받침')} után: ${bold('-을 거예요')}, magánhangzó után: ${bold('-ㄹ 거예요')}, ${bold('ㄹ-tő')}: ${bold('거예요')} (${korean('만들다 → 만들 거예요')}).`,
@@ -265,7 +265,7 @@ const points: PointSource[] = [
     point: 2,
     form: '-습니다/ㅂ니다, -습니까?/ㅂ니까?',
     name: 'formális (hivatalos) stílus',
-    tags: [TAG.verb, TAG.adjective, TAG.speechLevel],
+    tags: [TAG.verb, TAG.adjective, TAG.speechLevel, TAG.noun, TAG.sentenceEnding],
     explanation: [
       paragraph`A legformálisabb beszédszint (격식체): hírekben, előadáson, ügyfélszolgálaton, katonaságnál, hivatalos helyzetben. Kijelentés: ${korean('-습니다/ㅂ니다')}, kérdés: ${korean('-습니까?/ㅂ니까?')}`,
       paragraph`${bold('받침')} után: ${bold('-습니다')}, magánhangzó után: ${bold('-ㅂ니다')}, ${bold('ㄹ-tőnél')} az ㄹ kiesik: ${korean('만들다 → 만듭니다')}. Főnévvel: ${korean('학생입니다')}.`,
@@ -517,7 +517,7 @@ const points: PointSource[] = [
     point: 1,
     form: '-(으)ㄴ 후에',
     name: '„miután …”',
-    tags: [TAG.verb, TAG.connective, TAG.time],
+    tags: [TAG.verb, TAG.connective, TAG.time, TAG.noun],
     explanation: [
       paragraph`Ige után azt fejezi ki, hogy az első cselekvés ${bold('időben megelőzi')} a másodikat: „miután X, Y”.`,
       paragraph`${bold('받침')} után: ${bold('-은 후에')}, magánhangzó után: ${bold('-ㄴ 후에')}, ${bold('ㄹ-tőnél')} az ㄹ kiesik: ${korean('만든 후에')}. A második tagmondat lehet múlt vagy jövő idejű is.`,
@@ -638,7 +638,7 @@ const points: PointSource[] = [
     point: 1,
     form: '-기 전에',
     name: '„mielőtt …”',
-    tags: [TAG.verb, TAG.connective, TAG.time, TAG.noPastBefore],
+    tags: [TAG.verb, TAG.connective, TAG.time, TAG.noPastBefore, TAG.noun],
     explanation: [
       paragraph`Ige után azt fejezi ki, hogy a második cselekvés az első ${bold('előtt')} történik: „mielőtt X, Y”. A tő végétől függetlenül ${korean('-기 전에')}.`,
     ],

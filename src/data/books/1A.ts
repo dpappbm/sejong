@@ -156,7 +156,7 @@ export default {
       point: 1,
       form: '이/가',
       name: 'alanyjelölő',
-      tags: [TAG.noun, TAG.particle],
+      tags: [TAG.noun, TAG.particle, TAG.honorific],
       studentBookPage: 46,
       vocabularyGrammarPage: 32,
       explanation: [

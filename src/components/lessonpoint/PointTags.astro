@@ -1,8 +1,10 @@
 ---
-// The tags of a grammar point in its header, each linking to the page of the tag.
+// The tags of a grammar point in its header, each linking to the page of the tag. The word classes and restrictions
+// show at once; if the point has more tags, a toggle button shows all of them in one row and hides them again
+// (src/scripts/pointTags.ts).
 import { groupOf, TAGS } from '../../data/tags';
 import type { PointInfo } from '../../lib/content';
-import { sortedTags, tagReferenceId } from '../../lib/tags';
+import { headerTags, sortedTags, tagReferenceId } from '../../lib/tags';
 import Reference from '../text/Reference.astro';
 
 interface Props {
@@ -10,10 +12,27 @@ interface Props {
 }
 
 const { point } = Astro.props;
+const tags = sortedTags(point);
+const shown = headerTags(point);
 ---
 
-{sortedTags(point).map(tag => (
-  <Reference to={tagReferenceId(tag)} class={`tag-link tag ${groupOf(tag).id}`} title={TAGS[tag].description}>
-    {TAGS[tag].label}
-  </Reference>
-))}
+<span class="point-tags">
+  {tags.map(tag => (
+    <Reference
+      to={tagReferenceId(tag)}
+      class:list={['tag-link', 'tag', groupOf(tag).id, { 'extra-tag': !shown.includes(tag) }]}
+      title={TAGS[tag].description}
+    >
+      {TAGS[tag].label}
+    </Reference>
+  ))}
+  {tags.length > shown.length && (
+    <button
+      type="button"
+      class="tag tags-toggle"
+      aria-expanded="false"
+      aria-label="Összes címke"
+      title="Összes címke megjelenítése / elrejtése"
+    />
+  )}
+</span>
