@@ -1,9 +1,9 @@
 ---
 // Home page: one card per book in its colour, linking to the book page, with its "Gyakorlás" button and a short list of
-// its lessons. The page must contain the book practice dialog (src/components/BookFlashcardDialog.astro).
-import { BOOKS, bookColorClass, bookDescription, bookPath, bookTitle } from '../lib/content';
+// its lessons. The page must contain the book practice dialog (src/components/flashcards/BookFlashcardDialog.astro).
+import { BOOKS, bookColorClass, bookDescription, bookPath, bookTitle } from '../../lib/content';
 import BookLessonList from './BookLessonList.astro';
-import BookPracticeButton from './BookPracticeButton.astro';
+import BookPracticeButton from '../flashcards/BookPracticeButton.astro';
 import HomeCard from './HomeCard.astro';
 ---
 

@@ -1,4 +1,4 @@
-// The lesson export dialog (src/components/LessonExportDialog.astro): row tree, live preview, copy to clipboard.
+// The lesson export dialog (src/components/lesson/LessonExportDialog.astro): row tree, live preview, copy to clipboard.
 // The dialog is part of the swapped page content, so it is looked up on every event; the listeners are bound once.
 import { exportText } from '../lib/exportFormat';
 import { applyTreeChange, isTreeCheckbox, resetTree, selectedRows } from './rowTree';

@@ -1,9 +1,9 @@
 ---
 // The page of a tag (/tags/restriction/no-past-before/), where the tags of the points lead: a breadcrumb (Címkék › group ›
 // tag) and the card of the tag with its points.
-import BackButton from '../../../components/BackButton.astro';
-import ChapterHeading from '../../../components/ChapterHeading.astro';
-import TagCard from '../../../components/TagCard.astro';
+import BackButton from '../../../components/layout/BackButton.astro';
+import ChapterHeading from '../../../components/layout/ChapterHeading.astro';
+import TagCard from '../../../components/tags/TagCard.astro';
 import { groupOf, TAG_GROUPS, TAGS, tagSlug, type TagId } from '../../../data/tags';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { CHAPTER_PATHS, tagGroupPath, withBase } from '../../../lib/content';

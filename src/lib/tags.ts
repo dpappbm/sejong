@@ -29,7 +29,7 @@ export const pointsWithTagByBook = (tag: TagId): { book: BookCode; points: Point
     ({ points }) => points.length
   );
 
-/** The link chip of a tag in the contents of the "Címkék" page (src/components/LinkChips.astro): it jumps to the card. */
+/** The link chip of a tag in the contents of the "Címkék" page (src/components/shared/LinkChips.astro): it jumps to the card. */
 export const tagChip = (tag: TagId) => ({
   label: TAGS[tag].label,
   id: tagReferenceId(tag),

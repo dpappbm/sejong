@@ -1,5 +1,5 @@
-// The flash-card games: a lesson's (src/components/LessonFlashcardDialog.astro) and a whole book's
-// (src/components/BookFlashcardDialog.astro, on the book pages and the home page; a lesson row of a book page opens it with
+// The flash-card games: a lesson's (src/components/flashcards/LessonFlashcardDialog.astro) and a whole book's
+// (src/components/flashcards/BookFlashcardDialog.astro, on the book pages and the home page; a lesson row of a book page opens it with
 // only that lesson chosen).
 // Choose rows, answer a multiple-choice round per row, see the summary. A book game asks its selection in batches: "Újra" draws the rows not asked yet.
 // The dialogs are part of the swapped page content, so they are looked up on every event; the listeners are bound once.

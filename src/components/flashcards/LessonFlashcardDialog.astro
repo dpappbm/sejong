@@ -2,10 +2,10 @@
 // The "Gyakorlás" (practice) dialog of a lesson page: choose rows in the row tree, answer a multiple-choice round per row, see
 // the summary. Three screens (selection, round, summary) toggled with "hidden"; src/scripts/flashcards.ts drives it.
 // A click beside the dialog does not close it, and neither does Esc during a round: only ✕ does.
-import type { LessonInfo } from '../lib/content';
+import type { LessonInfo } from '../../lib/content';
 import FlashcardGameScreens from './FlashcardGameScreens.astro';
 import FlashcardLanguageChoice from './FlashcardLanguageChoice.astro';
-import LessonRowTree from './LessonRowTree.astro';
+import LessonRowTree from '../lesson/LessonRowTree.astro';
 
 interface Props {
   lesson: LessonInfo;

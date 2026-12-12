@@ -2,8 +2,8 @@
 // The checkbox tree of a lesson's rows (rule and examples of each grammar point, vocabulary), shared by the export and
 // the flash-card dialogs. The rows are embedded as JSON, keyed like the "data-tree-rows" of the leaf checkboxes;
 // src/scripts/rowTree.ts reads the selection.
-import type { LessonInfo } from '../lib/content';
-import { buildLessonExport, rowGroups } from '../lib/lessonExport';
+import type { LessonInfo } from '../../lib/content';
+import { buildLessonExport, rowGroups } from '../../lib/lessonExport';
 
 interface Props {
   lesson: LessonInfo;

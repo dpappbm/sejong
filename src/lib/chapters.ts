@@ -10,7 +10,7 @@ import { CHAPTER_PATHS } from './content';
 import { honorificCategoryId } from './references';
 import { tagChip } from './tags';
 
-/** A link chip (src/components/LinkChips.astro). */
+/** A link chip (src/components/shared/LinkChips.astro). */
 export interface LinkChip {
   label: string;
   id: ReferenceId;

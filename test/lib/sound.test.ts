@@ -1,7 +1,7 @@
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { describe, expect, it } from 'vitest';
 import { audioId } from '../../scripts/audio/spoken-text.mjs';
-import SoundButton from '../../src/components/SoundButton.astro';
+import SoundButton from '../../src/components/shared/SoundButton.astro';
 import { bold, text } from '../../src/lib/richText';
 import { createSoundOf, hasSound, VOICES } from '../../src/lib/sound';
 

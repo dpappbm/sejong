@@ -1,9 +1,9 @@
 ---
 // A card of the "Címkék" page: a tag, its description and its points by book, each linking to the point.
-import { TAGS, tagSlug, type TagId } from '../data/tags';
-import { bookColorClass, tagPath, withBase } from '../lib/content';
-import { pointsWithTag, pointsWithTagByBook } from '../lib/tags';
-import LinkChips from './LinkChips.astro';
+import { TAGS, tagSlug, type TagId } from '../../data/tags';
+import { bookColorClass, tagPath, withBase } from '../../lib/content';
+import { pointsWithTag, pointsWithTagByBook } from '../../lib/tags';
+import LinkChips from '../shared/LinkChips.astro';
 
 interface Props {
   tag: TagId;

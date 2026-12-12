@@ -1,4 +1,4 @@
-// The checkbox tree of a lesson's rows (src/components/LessonRowTree.astro) inside the export and flash-card dialogs.
+// The checkbox tree of a lesson's rows (src/components/lesson/LessonRowTree.astro) inside the export and flash-card dialogs.
 
 export type Row = [korean: string, hungarian: string];
 

@@ -1,9 +1,9 @@
 ---
 // The title of a chapter page and its contents: links to its cards. On a page below the chapter (the page of a tag) the
 // title is a breadcrumb instead: the chapter, then the steps down to the page, without the contents.
-import { chapterAt } from '../lib/chapters';
-import { withBase } from '../lib/content';
-import LinkChips from './LinkChips.astro';
+import { chapterAt } from '../../lib/chapters';
+import { withBase } from '../../lib/content';
+import LinkChips from '../shared/LinkChips.astro';
 
 interface Props {
   path: string;
