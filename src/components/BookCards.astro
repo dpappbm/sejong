@@ -1,7 +1,8 @@
 ---
-// Home page: one card per book in its colour, linking to the book page, with its "Gyakorlás" button and its lessons as
-// link chips. The page must contain the book practice dialog (src/components/BookFlashcardDialog.astro).
-import { BOOKS, bookColorClass, bookDescription, bookPath, bookTitle, lessonId, lessonsOf } from '../lib/content';
+// Home page: one card per book in its colour, linking to the book page, with its "Gyakorlás" button and a short list of
+// its lessons. The page must contain the book practice dialog (src/components/BookFlashcardDialog.astro).
+import { BOOKS, bookColorClass, bookDescription, bookPath, bookTitle } from '../lib/content';
+import BookLessonList from './BookLessonList.astro';
 import BookPracticeButton from './BookPracticeButton.astro';
 import HomeCard from './HomeCard.astro';
 ---
@@ -14,15 +15,10 @@ import HomeCard from './HomeCard.astro';
       path={bookPath(book)}
       title={bookTitle(book)}
       description={bookDescription(book)}
-      items={lessonsOf(book).map(lesson => ({
-        label: `${lesson.lesson}. ${lesson.title.korean}`,
-        id: lessonId(book, lesson.lesson),
-        title: `${lesson.lesson}. lecke: ${lesson.title.hungarian}`,
-      }))}
-      koreanItems
       class={bookColorClass(book)}
     >
       <BookPracticeButton book={book} slot="tools" />
+      <BookLessonList book={book} />
     </HomeCard>
   ))}
 </section>

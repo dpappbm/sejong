@@ -2,6 +2,7 @@
 // Home page: one card per chapter (basic rules, pronunciation, honorific words, numbers) with its cards as link chips.
 import { chapters } from '../lib/chapters';
 import HomeCard from './HomeCard.astro';
+import LinkChips from './LinkChips.astro';
 ---
 
 <section class="home-cards" id="general" aria-label="Általános fejezetek">
@@ -13,7 +14,8 @@ import HomeCard from './HomeCard.astro';
       korean={chapter.korean}
       ownTag={chapter.ownTag}
       description={chapter.description}
-      items={chapter.items}
-    />
+    >
+      <LinkChips items={chapter.items} />
+    </HomeCard>
   ))}
 </section>
