@@ -52,11 +52,34 @@
   }
 }
 
-// every tag of a grammar point in its "Címkék" bar
-.point-tags-list {
-  display: flex;
-  flex-wrap: wrap;
-  row-gap: 6px;
+// the tags of a grammar point in its header: the tags beyond the word classes and restrictions show only when expanded
+.point-tags {
+  display: contents;
+
+  &:not(.expanded) .extra-tag {
+    display: none;
+  }
+}
+
+// the button showing every tag of a grammar point ("…") and hiding them again ("×")
+.tag.tags-toggle {
+  font-family: inherit;
+  line-height: inherit;
+  min-width: 2.2em;
+  cursor: pointer;
+
+  &::before {
+    content: "…";
+  }
+
+  &[aria-expanded="true"]::before {
+    content: "×";
+  }
+
+  @include hover-focus {
+    color: var(--accent);
+    border-color: currentColor;
+  }
 }
 
 .legend .progress-current-only .tag {

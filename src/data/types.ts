@@ -125,7 +125,7 @@ export interface PointSource {
   references?: ReferenceId[];
   /**
    * Every fitting tag (src/data/tags.ts), in any order; shown in the order of the tag groups: the word classes and the
-   * restrictions in the header of the card, all of them in its "Címkék" bar.
+   * restrictions at once in the header of the card, all of them with its toggle button.
    */
   tags?: TagId[];
   /** false: the point is not conjugated (no irregular rows expected). */

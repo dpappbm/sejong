@@ -1,14 +1,12 @@
 ---
 import { locate, type PointInfo } from '../../lib/content';
 import { groupsFor } from '../../lib/groups';
-import { headerTags } from '../../lib/tags';
 import OwnTag from '../OwnTag.astro';
 import RelatedBar from '../RelatedBar.astro';
 import CorrectIncorrectList from '../shared/CorrectIncorrectList.astro';
 import Blocks from '../text/Blocks.astro';
 import ExampleList from '../text/ExampleList.astro';
 import PointTags from './PointTags.astro';
-import PointTagsBar from './PointTagsBar.astro';
 import NounTable from './conjugationTable/NounTable.astro';
 import WordTable from './conjugationTable/WordTable.astro';
 import GroupBox from './groups/GroupBox.astro';
@@ -33,7 +31,7 @@ const key = `${point.book}-${point.lesson}-${point.point}`;
       <span class="grammar-point-name">{point.name}</span>
     </h4>
     <div class="grammar-point-meta">
-      <PointTags tags={headerTags(point)} />
+      <PointTags point={point} />
       <span class="tag future-tag progress-tag">még nem vettük</span>
       <span class="source-reference">
         SB {point.studentBookPage}. o. · VG {point.vocabularyGrammarPage}. o.
@@ -44,7 +42,6 @@ const key = `${point.book}-${point.lesson}-${point.point}`;
     <div class="explanation">
       <Blocks content={point.explanation} />
     </div>
-    <PointTagsBar point={point} />
     {point.customContent && <Blocks content={point.customContent} />}
     {point.table &&
       (point.table.kind === 'noun' ? (

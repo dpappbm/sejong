@@ -7,6 +7,7 @@
 import { navigate } from 'astro:transitions/client';
 import './lessonExport';
 import './flashcards';
+import './pointTags';
 import './sound';
 
 const BOOKS = ['1A', '1B', '2A', '2B', '3A', '3B', '4A', '4B'];
