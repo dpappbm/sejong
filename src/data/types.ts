@@ -127,7 +127,7 @@ export interface PointSource {
    * Every fitting tag (src/data/tags.ts), in any order; shown in the order of the tag groups: the word classes and the
    * restrictions at once in the header of the card, all of them with its toggle button.
    */
-  tags?: TagId[];
+  tags: TagId[];
   /** false: the point is not conjugated (no irregular rows expected). */
   conjugable?: boolean;
   /** true: a conjugable table without irregular rows is intended. */

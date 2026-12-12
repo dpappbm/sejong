@@ -60,6 +60,10 @@ export const TAGS = {
   },
   sameSubject: { label: 'azonos alany', description: 'A két tagmondat alanya ugyanaz.' },
   firstPerson: { label: 'első személyű alany', description: 'Kijelentésben csak a beszélő lehet az alany.' },
+  notFirstPerson: {
+    label: 'nem első személyű alany',
+    description: 'A beszélő nem lehet az alany: másokról, dolgokról mondjuk.',
+  },
   motionVerbAfter: { label: 'utána mozgásige', description: 'Utána mozgást jelentő ige áll (가다, 오다, 다니다).' },
   negativePredicate: { label: 'tagadó állítmánnyal', description: 'Csak tagadó állítmánnyal állhat.' },
   written: { label: 'írott nyelv', description: 'Főleg írott, hivatalos nyelvben használjuk.' },
@@ -132,6 +136,7 @@ export const TAG_GROUPS: TagGroup[] = [
       TAG.noCommandAfter,
       TAG.sameSubject,
       TAG.firstPerson,
+      TAG.notFirstPerson,
       TAG.motionVerbAfter,
       TAG.negativePredicate,
       TAG.written,

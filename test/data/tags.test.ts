@@ -2,11 +2,10 @@
 import { describe, expect, it } from 'vitest';
 import { groupOf, TAG, TAG_GROUPS, TAGS, type TagId } from '../../src/data/tags';
 import { wordRows } from '../../src/lib/conjugationTable';
-import { BOOKS, LESSONS, locate, POINTS_BY_ID, tagGroupPath, type PointInfo } from '../../src/lib/content';
-import { headerTags, pointsWithTag, sortedTags, TAG_IDS, tagReferenceId, usedTagGroups } from '../../src/lib/tags';
+import { LESSONS, locate, POINTS_BY_ID, tagGroupPath, type PointInfo } from '../../src/lib/content';
+import { headerTags, pointsWithTag, sortedTags, TAG_IDS, tagReferenceId } from '../../src/lib/tags';
 
 const points = LESSONS.flatMap(lesson => lesson.points);
-const tagged = points.filter(point => point.tags);
 const WORD_CLASS_TAGS = TAG_GROUPS.find(group => group.id === 'word-class')!.tags;
 
 /**
@@ -39,26 +38,19 @@ describe('tag set', () => {
 });
 
 describe('tags of the grammar points', () => {
-  it('are given to every point of a book or to none', () => {
-    for (const book of BOOKS) {
-      const bookPoints = points.filter(point => point.book === book);
-      expect([0, bookPoints.length], book).toContain(bookPoints.filter(point => point.tags).length);
-    }
-  });
-
   it('are each given once, with a word class among them', () => {
     expect(
-      tagged
-        .filter(({ tags = [] }) => new Set(tags).size < tags.length || !tags.some(tag => WORD_CLASS_TAGS.includes(tag)))
+      points
+        .filter(({ tags }) => new Set(tags).size < tags.length || !tags.some(tag => WORD_CLASS_TAGS.includes(tag)))
         .map(point => point.id)
     ).toEqual([]);
   });
 
   it('name the word classes of the conjugation table', () => {
-    const mismatches = tagged.flatMap(point => {
+    const mismatches = points.flatMap(point => {
       const table = tableWordClasses(point);
       if (!table) return [];
-      const given = table.checked.filter(tag => point.tags!.includes(tag));
+      const given = table.checked.filter(tag => point.tags.includes(tag));
       return table.expected.join() !== given.join() ? [`${point.id}: ${given} instead of ${table.expected}`] : [];
     });
     expect(mismatches).toEqual([]);
@@ -78,10 +70,7 @@ describe('tags of the grammar points', () => {
     expect(headerTags(point)).toEqual([TAG.noun, TAG.verb, TAG.adjective, TAG.noPastBefore, TAG.noCommandAfter]);
   });
 
-  it('get a card on the "Címkék" page only where some point has them', () => {
-    const shown = usedTagGroups().flatMap(group => group.tags);
-    expect(shown.length).toBeGreaterThan(0);
-    expect(shown.filter(tag => !pointsWithTag(tag).length)).toEqual([]);
-    expect(TAG_IDS.filter(tag => pointsWithTag(tag).length && !shown.includes(tag))).toEqual([]);
+  it('use every tag of the set', () => {
+    expect(TAG_IDS.filter(tag => !pointsWithTag(tag).length)).toEqual([]);
   });
 });
