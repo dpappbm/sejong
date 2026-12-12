@@ -13,7 +13,7 @@ import time
 
 import numpy as np
 
-from score import length_class, levels, list_items, measure, problems, score, segments
+from score import dialogue_turns, length_class, levels, list_items, measure, problems, score, segments
 
 SCRIPTS = os.path.dirname(os.path.abspath(__file__))
 MODEL, AUDIO, WORK = "/model", "/audio", "/work"
@@ -22,7 +22,10 @@ MANIFEST = f"{AUDIO}/manifest.json"
 with open(f"{SCRIPTS}/profiles.json", encoding="utf-8") as file:
     PROFILES = json.load(file)
 with open(f"{SCRIPTS}/overrides.json", encoding="utf-8") as file:
-    TAKES = json.load(file)["takes"]
+    OVERRIDES = json.load(file)
+TAKES = OVERRIDES["takes"]
+# The speakers of a dialogue whose sex is not given (spoken-text.mjs): the voice says the first, its partner the next.
+ANONYMOUS_SPEAKERS = "가나다"
 
 # Filled in each worker process by start_worker().
 tts = None
@@ -110,13 +113,30 @@ def save(y, path):
     os.replace(part, path)
 
 
-def override_of(text, voice):
-    """The take given in overrides.json for a text; for a list, those of its words, keyed by the word."""
+def voice_of(speaker, voice):
+    """The voice of a speaker of a dialogue in the file of a voice: that voice or its partner of the other sex."""
+    partner = PROFILES["partners"][voice]
+    if speaker in ANONYMOUS_SPEAKERS:
+        return partner if ANONYMOUS_SPEAKERS.index(speaker) % 2 else voice
+    return voice if voice[0] == OVERRIDES["speakers"][speaker] else partner
+
+
+def parts_of(text, voice):
+    """The parts said one by one, with their voices: the turns of a dialogue, the words of a list; None for any other text."""
+    turns = dialogue_turns(text)
+    if turns:
+        return [(turn, voice_of(speaker, voice)) for speaker, turn in turns]
     items = list_items(text)
-    if not items:
+    return items and [(item, voice) for item in items]
+
+
+def override_of(text, voice):
+    """The take given in overrides.json for a text; for a dialogue or a list, those of its parts, keyed by the part."""
+    parts = parts_of(text, voice)
+    if not parts:
         return TAKES.get(text, {}).get(voice)
-    found = {item: override_of(item, voice) for item in items}
-    return {item: take for item, take in found.items() if take} or None
+    found = {part: override_of(part, part_voice) for part, part_voice in parts}
+    return {part: take for part, take in found.items() if take} or None
 
 
 def best_take(text, voice):
@@ -151,27 +171,27 @@ def best_take(text, voice):
     )
 
 
-def list_take(items, voice):
-    """The words of a list one by one, with a pause between them."""
-    pause = np.zeros(int(PROFILES["listPause"] * tts.sample_rate))
-    words = [best_take(item, voice) for item in items]
-    y = np.concatenate([part for x, _ in words for part in (x, pause)][:-1])
-    fields = [dict(text=item, **details) for item, (_, details) in zip(items, words)]
+def joined_take(parts, kind):
+    """The parts of a dialogue or a list one by one, each by its voice, with a pause between them."""
+    pause = np.zeros(int(PROFILES["pauses"][kind] * tts.sample_rate))
+    takes = [best_take(part, part_voice) for part, part_voice in parts]
+    y = np.concatenate([piece for x, _ in takes for piece in (x, pause)][:-1])
+    fields = [dict(text=part, voice=part_voice, **details) for (part, part_voice), (_, details) in zip(parts, takes)]
     return y, dict(
-        method="list",
+        method=kind,
         items=fields,
-        fallback=any(word["fallback"] for word in fields),
-        problems=sorted({problem for word in fields for problem in word["problems"]}),
-        usable=sum(word["usable"] for word in fields),
-        takes=sum(word["takes"] for word in fields),
+        fallback=any(item["fallback"] for item in fields),
+        problems=sorted({problem for item in fields for problem in item["problems"]}),
+        usable=sum(item["usable"] for item in fields),
+        takes=sum(item["takes"] for item in fields),
     )
 
 
 def generate(job):
     voice, audio_id, text = job
     started = time.time()
-    items = list_items(text)
-    y, details = list_take(items, voice) if items else best_take(text, voice)
+    parts = parts_of(text, voice)
+    y, details = joined_take(parts, length_class(text)) if parts else best_take(text, voice)
     path = f"{AUDIO}/{voice}/{audio_id}.mp3"
     save(y, path)
     return voice, audio_id, dict(

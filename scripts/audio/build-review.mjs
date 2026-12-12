@@ -38,7 +38,7 @@ const RATINGS = [
 ];
 const escape = text => text.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
 
-/** A take picked by its seed has been listened to; a list, when every word with a problem is picked so. */
+/** A take picked by its seed has been listened to; a dialogue or a list, when every part with a problem is picked so. */
 const isListenedTo = entry =>
   entry.override?.seed || entry.items?.every(item => !item.problems.length || entry.override?.[item.text]?.seed);
 
@@ -63,8 +63,10 @@ for (const voice of Object.keys(voices)) {
   }
 }
 
-const play = (voice, text) =>
-  `<button class="play" data-src="../../../public/audio/${voice}/${text.id}.mp3" aria-label="${escape(text.spoken)} – ${voice}">▶ ${voice}</button>`;
+/** The voices heard in the file of a voice: a dialogue has two. */
+const heard = (voice, entry) => (entry.method === 'dialogue' ? entry.items.map(item => item.voice).join(' + ') : voice);
+const play = (voice, text, entry) =>
+  `<button class="play" data-src="../../../public/audio/${voice}/${text.id}.mp3" aria-label="${escape(text.spoken)} – ${voice}">▶ ${heard(voice, entry)}</button>`;
 const rate = (voice, text) => {
   const key = `${voice}-${text.id}`;
   return `<div class="rating">${RATINGS.map(
@@ -77,7 +79,7 @@ const rate = (voice, text) => {
 const cell = (voice, text) => {
   const entry = cells.get(`${voice}-${text.id}`);
   if (!entry) return '<td class="none">nincs</td>';
-  return `<td>${play(voice, text)}${entry.suspicions.length ? `<small>${entry.suspicions.join(', ')}</small>` : ''}${rate(voice, text)}</td>`;
+  return `<td>${play(voice, text, entry)}${entry.suspicions.length ? `<small>${entry.suspicions.join(', ')}</small>` : ''}${rate(voice, text)}</td>`;
 };
 const heading = text => {
   const use = text.uses[0];

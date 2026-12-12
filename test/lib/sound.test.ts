@@ -10,6 +10,7 @@ const settings = {
   voices: ['F1', 'M4'],
   hasFile: () => true,
   spokenForms: { '3월': '삼월' },
+  speakers: {},
   excluded: {} as Record<string, string[]>,
 };
 
