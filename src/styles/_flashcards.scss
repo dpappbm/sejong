@@ -44,6 +44,9 @@
   &.korean {
     font-size: 1.6rem;
     word-break: keep-all;
+    // the play button as large as the text
+    --sound-button-size: 1.75em;
+    --sound-icon-size: 1.25em;
   }
 }
 
