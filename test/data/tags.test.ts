@@ -1,8 +1,8 @@
 // The tags of the grammar points: the tag set, and the tags of each point against its texts and table.
 import { describe, expect, it } from 'vitest';
-import { TAG_GROUPS, TAGS, type TagId } from '../../src/data/tags';
+import { groupOf, TAG_GROUPS, TAGS, type TagId } from '../../src/data/tags';
 import { wordRows } from '../../src/lib/conjugationTable';
-import { BOOKS, LESSONS, locate, POINTS_BY_ID, type PointInfo } from '../../src/lib/content';
+import { BOOKS, LESSONS, locate, POINTS_BY_ID, tagGroupPath, type PointInfo } from '../../src/lib/content';
 import { pointsWithTag, sortedTags, TAG_IDS, tagReferenceId, usedTagGroups } from '../../src/lib/tags';
 
 const points = LESSONS.flatMap(lesson => lesson.points);
@@ -28,7 +28,8 @@ describe('tag set', () => {
     expect(new Set(labels).size).toBe(labels.length);
   });
 
-  it('gives each tag a page under its group', () => {
+  it('gives each tag a page under the page of its group', () => {
+    expect(tagGroupPath(groupOf('noPastBefore'))).toBe('/tags/restriction/');
     expect(locate(tagReferenceId('noPastBefore'))).toEqual({ path: '/tags/restriction/no-past-before/', anchor: '' });
   });
 });

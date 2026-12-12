@@ -1,0 +1,33 @@
+---
+// The page of a tag group (/tags/restriction/), where the breadcrumb of a tag page leads: a breadcrumb (Címkék › group)
+// and the cards of the group's tags.
+import BackButton from '../../../components/BackButton.astro';
+import ChapterHeading from '../../../components/ChapterHeading.astro';
+import TagGroupCards from '../../../components/TagGroupCards.astro';
+import { TAGS, type TagGroup } from '../../../data/tags';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { CHAPTER_PATHS } from '../../../lib/content';
+import { usedTagGroups } from '../../../lib/tags';
+
+export function getStaticPaths() {
+  return usedTagGroups().map(group => ({ params: { group: group.id }, props: { group } }));
+}
+
+interface Props {
+  group: TagGroup;
+}
+
+const { group } = Astro.props;
+---
+
+<BaseLayout
+  title={`${group.title} – Címkék – 한국어 문법`}
+  pageLabel={`Címkék: ${group.title}`}
+  description={`A nyelvtani pontok címkéi – ${group.title}: ${group.tags.map(tag => TAGS[tag].label).join(', ')}`}
+>
+  <BackButton />
+  <section class="chapter-section tags-chapter">
+    <ChapterHeading path={CHAPTER_PATHS.tags} breadcrumb={[{ label: group.title }]} />
+    <TagGroupCards group={group} />
+  </section>
+</BaseLayout>

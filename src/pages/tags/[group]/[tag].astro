@@ -1,12 +1,12 @@
 ---
 // The page of a tag (/tags/restriction/no-past-before/), where the tags of the points lead: a breadcrumb (Címkék › group ›
-// tag), the card of the tag with its points, and a link to the page of all the tags.
+// tag) and the card of the tag with its points.
 import BackButton from '../../../components/BackButton.astro';
 import ChapterHeading from '../../../components/ChapterHeading.astro';
 import TagCard from '../../../components/TagCard.astro';
 import { groupOf, TAGS, tagSlug, type TagId } from '../../../data/tags';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import { CHAPTER_PATHS, withBase } from '../../../lib/content';
+import { CHAPTER_PATHS, tagGroupPath, withBase } from '../../../lib/content';
 import { pointsWithTag, usedTagGroups } from '../../../lib/tags';
 
 export function getStaticPaths() {
@@ -35,13 +35,8 @@ const group = groupOf(tag);
   <section class="chapter-section tags-chapter">
     <ChapterHeading
       path={CHAPTER_PATHS.tags}
-      breadcrumb={[{ label: group.title, href: `${withBase(CHAPTER_PATHS.tags)}#${group.id}` }, { label }]}
+      breadcrumb={[{ label: group.title, href: withBase(tagGroupPath(group)) }, { label }]}
     />
     <TagCard tag={tag} />
-    <p>
-      <a class="cross-reference" href={withBase(CHAPTER_PATHS.tags)}>
-        Az összes címke megtekintése
-      </a>
-    </p>
   </section>
 </BaseLayout>

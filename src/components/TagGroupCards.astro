@@ -1,0 +1,17 @@
+﻿---
+// The tag cards of a tag group in a grid (the page of all the tags, the page of a group).
+import type { TagGroup } from '../data/tags';
+import TagCard from './TagCard.astro';
+
+interface Props {
+  group: TagGroup;
+}
+
+const { group } = Astro.props;
+---
+
+<div class="tag-cards">
+  {group.tags.map(tag => (
+    <TagCard tag={tag} hasLink />
+  ))}
+</div>

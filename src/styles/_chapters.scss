@@ -143,17 +143,21 @@
   font-size: 0.82rem;
 }
 
-// The title of the page of a tag: Címkék › group › tag; the steps above the page are links.
-h2.breadcrumb {
-  a {
-    color: inherit;
-    text-decoration: none;
+// Title links: the steps of the breadcrumb (Címkék › group › tag), the group titles of the "Címkék" page and the titles of
+// the tag cards, which lead to the pages of the groups and tags. They look like the title and turn the accent colour on
+// hover.
+h2.breadcrumb a,
+.tag-group-title a,
+.tag-card h4 a {
+  color: inherit;
+  text-decoration: none;
 
-    @include hover-focus {
-      color: var(--accent);
-    }
+  @include hover-focus {
+    color: var(--accent);
   }
+}
 
+h2.breadcrumb {
   [aria-current="page"] {
     color: var(--accent);
   }

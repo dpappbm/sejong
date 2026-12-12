@@ -7,7 +7,7 @@ import book3A from '../data/books/3A';
 import book3B from '../data/books/3B';
 import book4A from '../data/books/4A';
 import book4B from '../data/books/4B';
-import { groupOf, tagSlug, type TagId } from '../data/tags';
+import { groupOf, tagSlug, type TagGroup, type TagId } from '../data/tags';
 import type { BookData, Lesson, Point, PointId, ReferenceId } from '../data/types';
 
 export const BOOKS = ['1A', '1B', '2A', '2B', '3A', '3B', '4A', '4B'] as const;
@@ -116,8 +116,10 @@ export const CHAPTER_PATHS = {
   numbers: '/numbers/',
   tags: '/tags/',
 } as const;
-/** The page of a tag, e.g. "/tags/restriction/no-past-before/"; /tags/ itself shows all the tags. */
-export const tagPath = (tag: TagId) => `${CHAPTER_PATHS.tags}${groupOf(tag).id}/${tagSlug(tag)}/`;
+/** The page of a tag group, e.g. "/tags/restriction/"; /tags/ itself shows all the tags. */
+export const tagGroupPath = (group: TagGroup) => `${CHAPTER_PATHS.tags}${group.id}/`;
+/** The page of a tag, e.g. "/tags/restriction/no-past-before/". */
+export const tagPath = (tag: TagId) => `${tagGroupPath(groupOf(tag))}${tagSlug(tag)}/`;
 
 export interface Location {
   path: string;
