@@ -1,0 +1,37 @@
+---
+import BackButton from '../components/BackButton.astro';
+import ChapterHeading from '../components/ChapterHeading.astro';
+import PageNavigation from '../components/PageNavigation.astro';
+import TagCard from '../components/TagCard.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { CHAPTER_PATHS } from '../lib/content';
+import { usedTagGroups } from '../lib/tags';
+---
+
+<BaseLayout
+  title="Címkék – 한국어 문법"
+  pageLabel="Címkék"
+  description="A koreai nyelvtani pontok címkék szerint: szófaj, szerep, jelentés és megszorítások."
+>
+  <BackButton />
+  <PageNavigation path={CHAPTER_PATHS.tags} />
+  <section class="chapter-section tags-chapter">
+    <ChapterHeading path={CHAPTER_PATHS.tags} />
+    <p>
+      Minden nyelvtani pont legfeljebb öt címkét kap: mihez kapcsolódik (szófaj), mi a szerepe, mit jelent, és milyen
+      megszorítás vonatkozik rá. A címkére kattintva a lecke oldaláról ide jutsz; a kártyán a címke összes pontja
+      látszik, könyvenként.
+    </p>
+    {usedTagGroups().map(group => (
+      <>
+        <h3 class="tag-group-title">{group.title}</h3>
+        <div class="tag-cards">
+          {group.tags.map(tag => (
+            <TagCard tag={tag} />
+          ))}
+        </div>
+      </>
+    ))}
+  </section>
+  <PageNavigation path={CHAPTER_PATHS.tags} />
+</BaseLayout>

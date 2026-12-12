@@ -113,6 +113,7 @@ export const CHAPTER_PATHS = {
   pronunciation: '/pronunciation/',
   honorifics: '/honorifics/',
   numbers: '/numbers/',
+  tags: '/tags/',
 } as const;
 
 export interface Location {
@@ -121,7 +122,7 @@ export interface Location {
   anchor: string;
 }
 
-/** The page and element of a global id (point, lesson, basic rule, pronunciation category, honorific category). */
+/** The page and element of a global id (point, lesson, basic rule, pronunciation category, honorific category, tag). */
 export function locate(id: ReferenceId): Location | null {
   let match = POINT_ID_PATTERN.exec(id);
   if (match) return { path: lessonPath(match[1], Number(match[2])), anchor: `point-${match[3]}` };
@@ -131,6 +132,7 @@ export function locate(id: ReferenceId): Location | null {
   if ((match = /^honorific-category-(\d+)$/.exec(id)))
     return { path: CHAPTER_PATHS.honorifics, anchor: `category-${match[1]}` };
   if ((match = /^numbers-(.+)$/.exec(id))) return { path: CHAPTER_PATHS.numbers, anchor: match[1] };
+  if ((match = /^tag-(.+)$/.exec(id))) return { path: CHAPTER_PATHS.tags, anchor: match[1] };
   return null;
 }
 

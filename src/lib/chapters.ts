@@ -1,4 +1,4 @@
-// The chapters (basic rules, pronunciation, honorific words, numbers): the cards of the home page, and the heading and
+// The chapters (basic rules, pronunciation, honorific words, numbers, tags): the cards of the home page, and the heading and
 // contents of each chapter page.
 import { basicRules } from '../data/basics';
 import honorifics from '../data/honorifics';
@@ -7,6 +7,7 @@ import pronunciation from '../data/pronunciation';
 import type { ReferenceId } from '../data/types';
 import { CHAPTER_PATHS } from './content';
 import { honorificCategoryId } from './references';
+import { tagChip, usedTagGroups } from './tags';
 
 /** A link chip (src/components/LinkChips.astro). */
 export interface LinkChip {
@@ -68,6 +69,14 @@ export const chapters: ChapterOutline[] = [
     description:
       'Koreai és kínai eredetű számok, nagy számok, számlálószavak, dátum és idő, időtartam, sorszám, sorrend, gyakoriság és mennyiség.',
     items: numbersCards.map(({ id, title }) => ({ label: title, id })),
+  },
+  {
+    path: CHAPTER_PATHS.tags,
+    symbol: '✦',
+    title: 'Címkék',
+    description:
+      'A nyelvtani pontok címkék szerint: mihez kapcsolódnak, mit jelentenek, és mit nem engednek meg (pl. múlt idő előttük, felszólítás utánuk).',
+    items: usedTagGroups().flatMap(group => group.tags.map(tagChip)),
   },
 ];
 

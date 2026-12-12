@@ -11,6 +11,7 @@ import pronunciation from '../../src/data/pronunciation';
 import type { ReferenceId } from '../../src/data/types';
 import { hrefOf, lessonId, LESSONS } from '../../src/lib/content';
 import { allTargets, honorificCategoryId, referencesFrom, relatedTo } from '../../src/lib/references';
+import { TAG_IDS, tagReferenceId } from '../../src/lib/tags';
 
 const container = await AstroContainer.create();
 const cards: { id: ReferenceId; html: string }[] = [];
@@ -27,6 +28,7 @@ const linkableIds: ReferenceId[] = [
   ...allTargets().map(({ id }) => id),
   ...LESSONS.map(({ book, lesson }) => lessonId(book, lesson)),
   ...pronunciation.categories.map(({ id }) => `pronunciation-${id}` as const),
+  ...TAG_IDS.map(tagReferenceId),
 ];
 const idByHref = new Map(linkableIds.map(id => [hrefOf(id), id]));
 /** The ids (or the unknown addresses) of the links of a kind on a card. */
@@ -50,6 +52,7 @@ describe('rendered cards', () => {
   it.each([
     ['cross-reference', (id: ReferenceId) => referencesFrom(id)],
     ['group-link', null],
+    ['tag-link', null],
   ] as const)('have no dead %s', (className, expected) => {
     for (const card of cards) {
       const links = linkedIds(card, className);

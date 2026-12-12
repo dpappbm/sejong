@@ -6,6 +6,7 @@ import RelatedBar from '../RelatedBar.astro';
 import CorrectIncorrectList from '../shared/CorrectIncorrectList.astro';
 import Blocks from '../text/Blocks.astro';
 import ExampleList from '../text/ExampleList.astro';
+import PointTags from './PointTags.astro';
 import NounTable from './conjugationTable/NounTable.astro';
 import WordTable from './conjugationTable/WordTable.astro';
 import GroupBox from './groups/GroupBox.astro';
@@ -30,7 +31,7 @@ const key = `${point.book}-${point.lesson}-${point.point}`;
       <span class="grammar-point-name">{point.name}</span>
     </h4>
     <div class="grammar-point-meta">
-      <span class="tag textbook">Tankönyv</span>
+      <PointTags point={point} />
       <span class="tag future-tag progress-tag">még nem vettük</span>
       <span class="source-reference">
         SB {point.studentBookPage}. o. · VG {point.vocabularyGrammarPage}. o.

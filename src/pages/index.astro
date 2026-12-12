@@ -4,7 +4,7 @@ import BookCards from '../components/BookCards.astro';
 import BookFlashcardDialog from '../components/BookFlashcardDialog.astro';
 import ChapterCards from '../components/ChapterCards.astro';
 import SiteQrCode from '../components/SiteQrCode.astro';
-import { BOOKS, LESSONS, POINT_COUNT } from '../lib/content';
+import { BOOKS, CHAPTER_PATHS, LESSONS, POINT_COUNT, withBase } from '../lib/content';
 ---
 
 <BaseLayout title="한국어 문법 – a Sejong-tankönyvek teljes nyelvtana" pageLabel="Főoldal">
@@ -37,7 +37,10 @@ import { BOOKS, LESSONS, POINT_COUNT } from '../lib/content';
     </div>
     <div class="legend">
       <span>
-        <span class="tag textbook">Tankönyv</span> a könyv szerinti tartalom
+        <a class="tag-link tag" href={withBase(CHAPTER_PATHS.tags)}>
+          címke
+        </a>{' '}
+        a nyelvtani pont tulajdonságai: kattintva a hasonló pontok listája
       </span>
       <span>
         <span class="tag own">＋ Saját</span> saját kiegészítés, nincs a könyvben
