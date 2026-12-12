@@ -1,0 +1,28 @@
+---
+// The lessons of a book on its home card, one line each: number and Korean title (linking to the lesson page), the
+// Hungarian title and the forms of the grammar points (linking to the points). The full lesson rows are on the book page.
+// The rows get the progress classes like the lesson rows (src/scripts/site.ts).
+import { lessonPath, lessonsOf, withBase, type BookCode } from '../lib/content';
+import LinkChips from './LinkChips.astro';
+
+interface Props {
+  book: BookCode;
+}
+
+const { book } = Astro.props;
+---
+
+<ol class="book-lessons">
+  {lessonsOf(book).map(lesson => (
+    <li class="lesson book-lesson" data-book={lesson.book} data-lesson={lesson.lesson}>
+      <span class="book-lesson-number">{lesson.lesson}.</span>
+      <span class="lesson-title book-lesson-title">
+        <a class="lesson-title-link" href={withBase(lessonPath(lesson.book, lesson.lesson))}>
+          <span class="korean">{lesson.title.korean}</span>
+        </a>
+        {lesson.title.hungarian && <span class="hungarian">{lesson.title.hungarian}</span>}
+      </span>
+      <LinkChips items={lesson.points.map(point => ({ label: point.form, id: point.id }))} korean />
+    </li>
+  ))}
+</ol>

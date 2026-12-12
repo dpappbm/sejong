@@ -1,9 +1,7 @@
 ---
-// A card of the home page (a chapter or a book): badge, title linking to its page, description, and its parts as link
-// chips. The "tools" slot comes after the title (the "Gyakorlás" button of a book).
-import type { LinkChip } from '../lib/chapters';
+// A card of the home page (a chapter or a book): badge, title linking to its page, description; its parts (link chips,
+// lesson list) come in the default slot. The "tools" slot comes after the title (the "Gyakorlás" button of a book).
 import { withBase } from '../lib/content';
-import LinkChips from './LinkChips.astro';
 
 interface Props {
   badge: string;
@@ -13,14 +11,11 @@ interface Props {
   korean?: string;
   ownTag?: string;
   description: string;
-  items: LinkChip[];
-  /** The chips are Korean. */
-  koreanItems?: boolean;
   /** Colour class (default: the accent colour). */
   class?: string;
 }
 
-const { badge, path, title, korean, ownTag, description, items, koreanItems, class: className } = Astro.props;
+const { badge, path, title, korean, ownTag, description, class: className } = Astro.props;
 ---
 
 <div class:list={['home-card', className]}>
@@ -34,5 +29,5 @@ const { badge, path, title, korean, ownTag, description, items, koreanItems, cla
     <slot name="tools" />
   </div>
   <p class="home-card-description">{description}</p>
-  <LinkChips items={items} korean={koreanItems} />
+  <slot />
 </div>
