@@ -10,12 +10,17 @@ const tagged = points.filter(point => point.tags);
 const WORD_CLASS_TAGS = TAG_GROUPS.find(group => group.id === 'word-class')!.tags;
 const MAXIMUM_TAGS = 5;
 
-/** The word-class tags a point's conjugation table calls for; null without a table. */
-function tableWordClasses({ table }: PointInfo): TagId[] | null {
+/**
+ * The word-class tags a point's conjugation table decides on (checked) and the ones it calls for (expected); null
+ * without a table. A noun table calls for the noun tag; a word table decides on the verb and adjective tags by its
+ * regular rows (the other rows may be contrasting words of another class), and leaves the noun tag to the texts.
+ */
+function tableWordClasses({ table }: PointInfo): { checked: TagId[]; expected: TagId[] } | null {
   if (!table) return null;
-  if (table.kind === 'noun') return [TAG.noun];
-  const { regular, irregular } = wordRows(table);
-  return WORD_CLASS_TAGS.filter(tag => [...regular, ...irregular].some(word => word.wordClass === tag));
+  if (table.kind === 'noun') return { checked: [TAG.noun], expected: [TAG.noun] };
+  const { regular } = wordRows(table);
+  const checked = [TAG.verb, TAG.adjective];
+  return { checked, expected: checked.filter(tag => regular.some(word => word.wordClass === tag)) };
 }
 
 describe('tag set', () => {
@@ -57,9 +62,10 @@ describe('tags of the grammar points', () => {
 
   it('name the word classes of the conjugation table', () => {
     const mismatches = tagged.flatMap(point => {
-      const expected = tableWordClasses(point);
-      const given = WORD_CLASS_TAGS.filter(tag => point.tags!.includes(tag));
-      return expected && expected.join() !== given.join() ? [`${point.id}: ${given} instead of ${expected}`] : [];
+      const table = tableWordClasses(point);
+      if (!table) return [];
+      const given = table.checked.filter(tag => point.tags!.includes(tag));
+      return table.expected.join() !== given.join() ? [`${point.id}: ${given} instead of ${table.expected}`] : [];
     });
     expect(mismatches).toEqual([]);
   });
