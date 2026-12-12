@@ -46,6 +46,11 @@
   },
   "excluded": {},
   "takes": {
+    "여기에서 사진을 찍어도 돼요? 아니요, 찍으면 안 돼요.": {
+      "F1": { "method": "plain", "speed": 1.0, "seed": 1 },
+      "F5": { "method": "plain", "speed": 0.9, "seed": 1 },
+      "M4": { "method": "plain", "speed": 0.85, "seed": 2 }
+    },
     "날씨가 맑다.": { "M4": { "method": "plain", "speed": 0.7, "seed": 5 } },
     "스트레스가 많죠?": {
       "F5": { "method": "plain", "speed": 0.7, "seed": 3 },
