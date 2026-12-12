@@ -21,7 +21,9 @@ import { usedTagGroups } from '../../lib/tags';
     </p>
     {usedTagGroups().map(group => (
       <>
-        <h3 class="tag-group-title">{group.title}</h3>
+        <h3 class="tag-group-title" id={group.id}>
+          {group.title}
+        </h3>
         <div class="tag-cards">
           {group.tags.map(tag => (
             <TagCard tag={tag} />

@@ -142,3 +142,24 @@
   font-weight: 700;
   font-size: 0.82rem;
 }
+
+// The title of the page of a tag: Címkék › group › tag; the steps above the page are links.
+h2.breadcrumb {
+  a {
+    color: inherit;
+    text-decoration: none;
+
+    @include hover-focus {
+      color: var(--accent);
+    }
+  }
+
+  [aria-current="page"] {
+    color: var(--accent);
+  }
+}
+
+.breadcrumb-separator {
+  color: var(--muted);
+  font-weight: 400;
+}

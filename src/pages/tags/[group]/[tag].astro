@@ -1,6 +1,6 @@
 ---
-// The page of a tag (/tags/restriction/no-past-before/), where the tags of the points lead: the card of the tag with its
-// points, and a link to the page of all the tags.
+// The page of a tag (/tags/restriction/no-past-before/), where the tags of the points lead: a breadcrumb (Címkék › group ›
+// tag), the card of the tag with its points, and a link to the page of all the tags.
 import BackButton from '../../../components/BackButton.astro';
 import ChapterHeading from '../../../components/ChapterHeading.astro';
 import TagCard from '../../../components/TagCard.astro';
@@ -21,6 +21,7 @@ interface Props {
 
 const { tag } = Astro.props;
 const { label } = TAGS[tag];
+const group = groupOf(tag);
 ---
 
 <BaseLayout
@@ -32,8 +33,10 @@ const { label } = TAGS[tag];
 >
   <BackButton />
   <section class="chapter-section tags-chapter">
-    <ChapterHeading path={CHAPTER_PATHS.tags} contents={false} />
-    <h3 class="tag-group-title">{groupOf(tag).title}</h3>
+    <ChapterHeading
+      path={CHAPTER_PATHS.tags}
+      breadcrumb={[{ label: group.title, href: `${withBase(CHAPTER_PATHS.tags)}#${group.id}` }, { label }]}
+    />
     <TagCard tag={tag} />
     <p>
       <a class="cross-reference" href={withBase(CHAPTER_PATHS.tags)}>
