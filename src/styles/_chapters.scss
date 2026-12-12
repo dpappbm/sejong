@@ -99,6 +99,8 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 12px;
+  // the space under the last card, like under the cards of the other chapters
+  margin-bottom: 16px;
 
   .card {
     margin-bottom: 0;
