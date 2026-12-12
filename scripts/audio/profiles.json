@@ -2,7 +2,8 @@
   "steps": 8,
   "seeds": 5,
   "carrier": "그래요.",
-  "listPause": 0.3,
+  "pauses": { "list": 0.3, "dialogue": 0.4 },
+  "partners": { "F1": "M2", "M2": "F1", "F5": "M4", "M4": "F5" },
   "fallback": { "method": "period", "speeds": [0.9, 1.05] },
   "voices": {
     "F1": {

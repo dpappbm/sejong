@@ -33,7 +33,6 @@
     "설날 (holdnaptár 1. 1.)": "설날",
     "(성격이) 밝다": "성격이 밝다",
     "위(1위, 2위)": "위, 일 위, 이 위",
-    "재민: 학교에서도 한국어를 배워? ↗ 안나: 응.": "학교에서도 한국어를 배워? 응.",
     "놓고/두고 오다": "놓고 오다, 두고 오다",
     "추석 (holdnaptár 8. 15.)": "추석",
     "정월 대보름 (holdnaptár 1. 15.)": "정월 대보름",
@@ -44,14 +43,19 @@
     "정치/경제/사회/문화의 중심지 역할을 하다": "정치, 경제, 사회, 문화의 중심지 역할을 하다",
     "일자리가 부족하다/풍부하다": "일자리가 부족하다, 일자리가 풍부하다"
   },
+  "speakers": { "재민": "M", "안나": "F" },
   "excluded": {},
   "takes": {
+    "몇 시에 만날까요?": { "F5": { "method": "plain", "speed": 0.75, "seed": 4 } },
+    "뭐 먹을까요?": { "F5": { "method": "plain", "speed": 0.7, "seed": 2 } },
+    "아니요, 의사가 아니에요. 간호사예요.": { "M2": { "method": "plain", "speed": 0.8, "seed": 3 } },
+    "네. 밥을 먹어요.": {
+      "M4": { "method": "plain", "speed": 0.9, "seed": 2 },
+      "F5": { "method": "plain", "speed": 0.8, "seed": 3 }
+    },
+    "잘하기는요. 아직 멀었어요.": { "M4": { "method": "plain", "speed": 0.8, "seed": 2 } },
     "저는 매운 음식을 잘 먹어요. 어렸을 때부터 많이 먹었거든요.": {
       "F1": { "method": "plain", "speed": 0.85, "seed": 3 }
-    },
-    "음식이 정말 맛있어요. 맛있기는요. 그냥 간단하게 만들었어요.": {
-      "F1": { "method": "plain", "speed": 1.0, "seed": 3 },
-      "F5": { "method": "plain", "speed": 0.85, "seed": 2 }
     },
     "밖에 비가 오는 모양이에요. 우산을 쓴 사람이 많아요.": {
       "F5": { "method": "plain", "speed": 0.8, "seed": 2 },
@@ -70,11 +74,6 @@
       "M4": { "method": "plain", "speed": 0.75, "seed": 3 }
     },
     "식순": { "F5": { "method": "plain", "speed": 1.0, "seed": 2 } },
-    "여기에서 사진을 찍어도 돼요? 아니요, 찍으면 안 돼요.": {
-      "F1": { "method": "plain", "speed": 1.0, "seed": 1 },
-      "F5": { "method": "plain", "speed": 0.9, "seed": 1 },
-      "M4": { "method": "plain", "speed": 0.85, "seed": 2 }
-    },
     "날씨가 맑다.": { "M4": { "method": "plain", "speed": 0.7, "seed": 5 } },
     "스트레스가 많죠?": {
       "F5": { "method": "plain", "speed": 0.7, "seed": 3 },
@@ -140,8 +139,6 @@
       "M4": { "method": "plain", "speed": 0.7, "seed": 5 },
       "M2": { "method": "plain", "speed": 0.7, "seed": 3 }
     },
-    "몇 시에 만날까요? 세 시에 만나요.": { "F5": { "method": "plain", "speed": 0.8, "seed": 1 } },
-    "밥을 먹어요? 네. 밥을 먹어요.": { "M2": { "method": "plain", "speed": 0.8, "seed": 4 } },
     "읽다": { "F5": { "method": "plain", "speed": 0.8, "seed": 5 } },
     "십삼": { "F5": { "method": "plain", "speed": 0.9, "seed": 1 } },
     "저는 회사원이에요.": { "F1": { "method": "plain", "speed": 0.8, "seed": 3 } },

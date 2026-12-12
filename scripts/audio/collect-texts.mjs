@@ -17,7 +17,7 @@ const { BOOK_DATA } = await load('/src/lib/content.ts');
 const { examplesOf, plainText, readAloud } = await load('/src/lib/richText.ts');
 const { default: vocabulary } = await load('/src/data/vocabulary/index.ts');
 const { default: pronunciation } = await load('/src/data/pronunciation.ts');
-const { spokenForms } = JSON.parse(readFileSync(new URL('overrides.json', directory), 'utf8'));
+const overrides = JSON.parse(readFileSync(new URL('overrides.json', directory), 'utf8'));
 
 if (!BOOK_DATA[book]) throw new Error(`Unknown book: ${book}`);
 
@@ -52,7 +52,7 @@ const problems = [];
 const texts = new Map();
 for (const entry of entries) {
   try {
-    const spoken = spokenText(entry.text, spokenForms);
+    const spoken = spokenText(entry.text, overrides);
     const id = audioId(spoken);
     if (!texts.has(id)) texts.set(id, { id, spoken, uses: [] });
     if (texts.get(id).spoken !== spoken)

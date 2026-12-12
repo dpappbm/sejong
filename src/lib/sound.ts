@@ -21,6 +21,8 @@ interface SoundSettings {
   voices: readonly string[];
   hasFile: (voice: string, id: string) => boolean;
   spokenForms: Record<string, string>;
+  /** Named speaker of a dialogue → the sex of their voice (F or M). */
+  speakers: Record<string, string>;
   /** Spoken text → the voices that say it wrong. */
   excluded: Record<string, string[]>;
 }
@@ -34,12 +36,12 @@ export interface Sound {
 }
 
 /** The function behind soundOf(), for any set of sound files. */
-export function createSoundOf({ books, voices, hasFile, spokenForms, excluded }: SoundSettings) {
+export function createSoundOf({ books, voices, hasFile, spokenForms, speakers, excluded }: SoundSettings) {
   return (korean: Text, book: string | undefined): Sound | null => {
     if (!book || !books.has(book)) return null;
     let spoken: string;
     try {
-      spoken = spokenText(readAloud(korean), spokenForms);
+      spoken = spokenText(readAloud(korean), { spokenForms, speakers });
     } catch {
       return null; // a text without a spoken form was never recorded
     }
@@ -75,5 +77,6 @@ export const soundOf = createSoundOf({
   voices: VOICES.map(voice => voice.id),
   hasFile: (voice, id) => files.get(voice)!.has(id),
   spokenForms: overrides.spokenForms,
+  speakers: overrides.speakers,
   excluded: overrides.excluded,
 });

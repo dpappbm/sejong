@@ -33,7 +33,7 @@ To listen, open one of the pages in `scripts/audio/work/`: `index.html` (every t
 | `src/data/vocabulary/<book>.ts` | `textbook` (the `own` words get no sound)                                                                             |
 | `src/data/pronunciation.ts`     | `examples` of the lessons of the book                                                                                 |
 
-Markup is dropped, and the same text gets one file. Some texts are read differently than written (`spoken-text.mjs`): the speakers of a dialogue (`가:`, `나:`) are left out, `하나/한` is read as `하나, 한`, and in the pronunciation boxes the intonation arrows (`↗`, `↘`) are left out and a pause mark (`∨`) becomes a short pause (`그럼, 다음에 만나요.`).
+Markup is dropped, and the same text gets one file. Some texts are read differently than written (`spoken-text.mjs`): `하나/한` is read as `하나, 한`, and in the pronunciation boxes the intonation arrows (`↗`, `↘`) are left out and a pause mark (`∨`) becomes a short pause (`그럼, 다음에 만나요.`).
 
 A number written as a number element of the content (`nativeNumber('3시')`, `sinoNumber('20대')` in `src/lib/richText.ts`) knows its number system, so it is read out by rule: `세 시`, `이십 대` (`readAloud()`, `src/lib/koreanNumbers.ts`). The "Számok" chapter, which uses these the most, is not collected yet; it would be a new source in `collect-texts.mjs`.
 
@@ -94,7 +94,9 @@ Every text is synthesized several times (5 seeds per speed, 8 steps) and the bes
 | `single` | 1                                      | 1.05, 1.2 | 0.9       | 0.9, 1.05 | 0.9, 1.05 |
 | `stop`   | 1–2, ending in an unreleased stop (밥) | carrier   | carrier   | carrier   | period    |
 
-A list of short words (`하나, 한`, `책, 밖, 부엌`: words of at most 3 syllables, separated by commas) is class `list`: every word is synthesized alone, by its own class, and they are joined with a pause (`listPause` in `profiles.json`, after the 250 ms of silence of each word). Read in one go, the words ran together, the last ones were rushed or left out, and the pitch kept rising. The takes of a list are given in `takes` by word, and apply to the word alone too.
+A list of short words (`하나, 한`, `책, 밖, 부엌`: words of at most 3 syllables, separated by commas) is class `list`: every word is synthesized alone, by its own class, and they are joined with a pause (`pauses` in `profiles.json`, after the 250 ms of silence of each word). Read in one go, the words ran together, the last ones were rushed or left out, and the pitch kept rising. The takes of a list are given in `takes` by word, and apply to the word alone too.
+
+A dialogue is class `dialogue`, and is said by a female and a male voice. Its spoken text keeps the speakers: `가: 뭐 먹을까요? 나: 비빔밥 먹어요.`; turns separated only by a dash (`지금 뭐 해? – 음악 들어.`) get `가` and `나`. In the file of a voice `가` is said by that voice and `나` by its partner of the other sex (`partners` in `profiles.json`: F1 and M2, F5 and M4). A named speaker is said by the voice of their sex, given in `speakers` in `overrides.json` (`"재민": "M"`); a name that is not there is not a speaker, and the collector stops. Every turn is synthesized alone, like a word of a list, and the takes of a turn are given in `takes` by the turn and its voice.
 
 A file whose class has changed (for example by a new class) is generated again, like one whose entry in `takes` has changed.
 

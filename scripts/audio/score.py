@@ -9,6 +9,8 @@ HOP, WINDOW = 0.0025, 0.005
 STOP_FINALS = {1, 2, 3, 7, 9, 14, 17, 18, 19, 20, 22, 23, 24, 25, 26}
 # A word of a list that is read one by one.
 LIST_ITEM = re.compile("[가-힣]{1,3}")
+# The speaker before each turn of a dialogue (see spoken-text.mjs).
+SPEAKER = re.compile("(?:^| )([가-힣]{1,3}): ")
 
 
 def syllable_count(text):
@@ -21,8 +23,17 @@ def list_items(text):
     return items if len(items) > 1 and all(LIST_ITEM.fullmatch(item) for item in items) else None
 
 
+def dialogue_turns(text):
+    """(speaker, turn) pairs of a dialogue, whose turns are said by two voices; None for any other text."""
+    parts = SPEAKER.split(text)
+    return list(zip(parts[1::2], parts[2::2])) if len(parts) > 1 else None
+
+
 def length_class(text):
-    """The class of a spoken text in profiles.json: single, short, stop, medium or long; list for a list of words."""
+    """The class of a spoken text in profiles.json: single, short, stop, medium or long; list for a list of words,
+    dialogue for a dialogue."""
+    if dialogue_turns(text):
+        return "dialogue"
     if list_items(text):
         return "list"
     syllables = syllable_count(text)
