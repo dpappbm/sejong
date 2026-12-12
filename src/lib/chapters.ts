@@ -15,6 +15,8 @@ export interface LinkChip {
   id: ReferenceId;
   /** Hover title (default: the title of the target). */
   title?: string;
+  /** An element of the current page to jump to instead of the page of the target. */
+  anchor?: string;
 }
 
 export interface ChapterOutline {

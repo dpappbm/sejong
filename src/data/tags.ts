@@ -69,7 +69,7 @@ export const TAGS = {
 export type TagId = keyof typeof TAGS;
 
 export interface TagGroup {
-  /** Also the CSS class of the group's tags. */
+  /** Also the CSS class of the group's tags and the address part of its tag pages (/tags/restriction/…/). */
   id: 'word-class' | 'role' | 'meaning' | 'restriction';
   title: string;
   /** The tags of the group, in the order they are shown. */
@@ -137,3 +137,8 @@ export const TAG_GROUPS: TagGroup[] = [
     ],
   },
 ];
+
+const GROUP_OF = new Map(TAG_GROUPS.flatMap(group => group.tags.map(tag => [tag, group] as const)));
+export const groupOf = (tag: TagId): TagGroup => GROUP_OF.get(tag)!;
+/** The address part of a tag, e.g. "no-past-before". */
+export const tagSlug = (tag: TagId) => tag.replace(/[A-Z]/g, letter => `-${letter.toLowerCase()}`);

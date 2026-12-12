@@ -28,8 +28,8 @@ describe('tag set', () => {
     expect(new Set(labels).size).toBe(labels.length);
   });
 
-  it('puts each tag on the "Címkék" page', () => {
-    expect(locate(tagReferenceId('verb'))).toEqual({ path: '/tags/', anchor: 'verb' });
+  it('gives each tag a page under its group', () => {
+    expect(locate(tagReferenceId('noPastBefore'))).toEqual({ path: '/tags/restriction/no-past-before/', anchor: '' });
   });
 });
 

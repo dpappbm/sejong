@@ -1,15 +1,12 @@
-// Lookups of the tags of the grammar points (src/data/tags.ts): their order, group and points.
-import { TAG_GROUPS, TAGS, type TagGroup, type TagId } from '../data/tags';
+// Lookups of the tags of the grammar points (src/data/tags.ts): their order and points.
+import { TAG_GROUPS, TAGS, tagSlug, type TagGroup, type TagId } from '../data/tags';
 import { BOOKS, LESSONS, type BookCode, type PointInfo } from './content';
 
-/** The global id of a tag, e.g. "tag-verb"; its card is on the "Címkék" page. */
+/** The global id of a tag, e.g. "tag-verb"; it leads to the page of the tag (/tags/word-class/verb/). */
 export const tagReferenceId = (tag: TagId) => `tag-${tag}` as const;
 
 export const TAG_IDS = Object.keys(TAGS) as TagId[];
 const TAG_ORDER: TagId[] = TAG_GROUPS.flatMap(group => group.tags);
-const GROUP_OF = new Map(TAG_GROUPS.flatMap(group => group.tags.map(tag => [tag, group] as const)));
-
-export const groupOf = (tag: TagId): TagGroup => GROUP_OF.get(tag)!;
 
 /** The tags of a point in the order of the tag groups. */
 export const sortedTags = (point: PointInfo): TagId[] =>
@@ -31,9 +28,10 @@ export const usedTagGroups = (): TagGroup[] =>
     group => group.tags.length
   );
 
-/** The link chip of a tag (src/components/LinkChips.astro). */
+/** The link chip of a tag in the contents of the "Címkék" page (src/components/LinkChips.astro): it jumps to the card. */
 export const tagChip = (tag: TagId) => ({
   label: TAGS[tag].label,
   id: tagReferenceId(tag),
   title: TAGS[tag].description,
+  anchor: tagSlug(tag),
 });

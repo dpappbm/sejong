@@ -1,12 +1,12 @@
 ---
-import BackButton from '../components/BackButton.astro';
-import ChapterHeading from '../components/ChapterHeading.astro';
-import PageNavigation from '../components/PageNavigation.astro';
-import TagCard from '../components/TagCard.astro';
-import BaseLayout from '../layouts/BaseLayout.astro';
-import { chapterAt } from '../lib/chapters';
-import { CHAPTER_PATHS } from '../lib/content';
-import { usedTagGroups } from '../lib/tags';
+import BackButton from '../../components/BackButton.astro';
+import ChapterHeading from '../../components/ChapterHeading.astro';
+import PageNavigation from '../../components/PageNavigation.astro';
+import TagCard from '../../components/TagCard.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { chapterAt } from '../../lib/chapters';
+import { CHAPTER_PATHS } from '../../lib/content';
+import { usedTagGroups } from '../../lib/tags';
 ---
 
 <BaseLayout title="Címkék – 한국어 문법" pageLabel="Címkék" description={chapterAt(CHAPTER_PATHS.tags).description}>

@@ -5,9 +5,12 @@ import LinkChips from './LinkChips.astro';
 
 interface Props {
   path: string;
+  /** false: only the title (the page of a single tag). */
+  contents?: boolean;
 }
 
-const chapter = chapterAt(Astro.props.path);
+const { path, contents = true } = Astro.props;
+const chapter = chapterAt(path);
 ---
 
 <h2>
@@ -16,7 +19,9 @@ const chapter = chapterAt(Astro.props.path);
   {chapter.korean && <span class="korean">({chapter.korean})</span>}
   {chapter.ownTag && <span class="tag own">{chapter.ownTag}</span>}
 </h2>
-<nav class="chapter-contents" aria-label="Tartalom">
-  <span class="chapter-contents-label">Tartalom</span>
-  <LinkChips items={chapter.items} />
-</nav>
+{contents && (
+  <nav class="chapter-contents" aria-label="Tartalom">
+    <span class="chapter-contents-label">Tartalom</span>
+    <LinkChips items={chapter.items} />
+  </nav>
+)}

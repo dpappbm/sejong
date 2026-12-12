@@ -1,8 +1,8 @@
 ---
 // A card of the "Címkék" page: a tag, its description and its points by book, each linking to the point.
-import { TAGS, type TagId } from '../data/tags';
-import { bookColorClass, locate } from '../lib/content';
-import { pointsWithTag, pointsWithTagByBook, tagReferenceId } from '../lib/tags';
+import { TAGS, tagSlug, type TagId } from '../data/tags';
+import { bookColorClass } from '../lib/content';
+import { pointsWithTag, pointsWithTagByBook } from '../lib/tags';
 import LinkChips from './LinkChips.astro';
 
 interface Props {
@@ -12,7 +12,7 @@ interface Props {
 const { tag } = Astro.props;
 ---
 
-<article class="card tag-card" id={locate(tagReferenceId(tag))!.anchor}>
+<article class="card tag-card" id={tagSlug(tag)}>
   <h4>
     {TAGS[tag].label}
     <span class="count">{pointsWithTag(tag).length} pont</span>
