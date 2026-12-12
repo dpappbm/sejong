@@ -1,0 +1,42 @@
+---
+// The page of a tag (/tags/restriction/no-past-before/), where the tags of the points lead: a breadcrumb (Címkék › group ›
+// tag) and the card of the tag with its points.
+import BackButton from '../../../components/BackButton.astro';
+import ChapterHeading from '../../../components/ChapterHeading.astro';
+import TagCard from '../../../components/TagCard.astro';
+import { groupOf, TAGS, tagSlug, type TagId } from '../../../data/tags';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { CHAPTER_PATHS, tagGroupPath, withBase } from '../../../lib/content';
+import { pointsWithTag, usedTagGroups } from '../../../lib/tags';
+
+export function getStaticPaths() {
+  return usedTagGroups().flatMap(group =>
+    group.tags.map(tag => ({ params: { group: group.id, tag: tagSlug(tag) }, props: { tag } }))
+  );
+}
+
+interface Props {
+  tag: TagId;
+}
+
+const { tag } = Astro.props;
+const { label } = TAGS[tag];
+const group = groupOf(tag);
+---
+
+<BaseLayout
+  title={`${label} – Címkék – 한국어 문법`}
+  pageLabel={`Címke: ${label}`}
+  description={`A „${label}” címkéjű nyelvtani pontok: ${pointsWithTag(tag)
+    .map(point => point.form)
+    .join(', ')}`}
+>
+  <BackButton />
+  <section class="chapter-section tags-chapter">
+    <ChapterHeading
+      path={CHAPTER_PATHS.tags}
+      breadcrumb={[{ label: group.title, href: withBase(tagGroupPath(group)) }, { label }]}
+    />
+    <TagCard tag={tag} />
+  </section>
+</BaseLayout>

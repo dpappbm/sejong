@@ -19,6 +19,7 @@ import {
   sinoNumber,
   text,
 } from '../../lib/richText';
+import { TAG } from '../tags';
 import type { BookData } from '../types';
 /** Noun + 하다 verbs (공부하다) take 안 before 하다; -아/어하다 verbs (좋아하다) are not split. */
 const isNounPlusHada = (word: Word) =>
@@ -72,6 +73,7 @@ export default {
       point: 1,
       form: '이에요/예요',
       name: '„… vagyok / … az” (a 이다 udvarias alakja)',
+      tags: [TAG.noun, TAG.sentenceEnding],
       studentBookPage: 38,
       vocabularyGrammarPage: 30,
       explanation: [
@@ -107,6 +109,7 @@ export default {
       point: 2,
       form: '은/는',
       name: 'a mondat témája („ami … illeti”)',
+      tags: [TAG.noun, TAG.particle, TAG.contrast],
       studentBookPage: 39,
       vocabularyGrammarPage: 31,
       explanation: [
@@ -153,6 +156,7 @@ export default {
       point: 1,
       form: '이/가',
       name: 'alanyjelölő',
+      tags: [TAG.noun, TAG.particle],
       studentBookPage: 46,
       vocabularyGrammarPage: 32,
       explanation: [
@@ -201,6 +205,7 @@ export default {
       point: 2,
       form: '이/가 아니에요',
       name: 'főnév tagadása („nem …”)',
+      tags: [TAG.noun, TAG.negation, TAG.sentenceEnding],
       studentBookPage: 47,
       vocabularyGrammarPage: 33,
       explanation: [
@@ -236,6 +241,7 @@ export default {
       point: 1,
       form: '이, 그, 저',
       name: 'mutató szavak: ez, az (nálad), az (ott)',
+      tags: [TAG.noun, TAG.vocabulary],
       studentBookPage: 54,
       vocabularyGrammarPage: 34,
       explanation: [
@@ -286,6 +292,7 @@ export default {
       point: 2,
       form: '에 있다, 없다',
       name: 'hol van / nincs valami',
+      tags: [TAG.noun, TAG.particle, TAG.place],
       studentBookPage: 55,
       vocabularyGrammarPage: 35,
       explanation: [
@@ -342,6 +349,7 @@ export default {
       point: 1,
       form: '-아요/어요',
       name: 'udvarias jelen idő (해요체)',
+      tags: [TAG.verb, TAG.adjective, TAG.speechLevel, TAG.tense],
       studentBookPage: 62,
       vocabularyGrammarPage: 36,
       explanation: [
@@ -379,6 +387,7 @@ export default {
       point: 2,
       form: '을/를',
       name: 'tárgyjelölő',
+      tags: [TAG.noun, TAG.particle],
       studentBookPage: 63,
       vocabularyGrammarPage: 37,
       explanation: [
@@ -410,6 +419,7 @@ export default {
       point: 1,
       form: '에 가다',
       name: 'hová megy („-ba/-be, -ra/-re megy”)',
+      tags: [TAG.noun, TAG.particle, TAG.place],
       studentBookPage: 70,
       vocabularyGrammarPage: 38,
       explanation: [
@@ -427,6 +437,7 @@ export default {
       point: 2,
       form: '하고',
       name: '„és” főnevek között',
+      tags: [TAG.noun, TAG.particle, TAG.listing],
       studentBookPage: 71,
       vocabularyGrammarPage: 39,
       explanation: [
@@ -460,6 +471,7 @@ export default {
       point: 1,
       form: '단위 명사',
       name: 'számlálószavak (darab, fő, állat…)',
+      tags: [TAG.noun, TAG.vocabulary],
       studentBookPage: 78,
       vocabularyGrammarPage: 40,
       explanation: [
@@ -513,6 +525,7 @@ export default {
       point: 2,
       form: '-(으)세요',
       name: 'udvarias kérés, felszólítás',
+      tags: [TAG.verb, TAG.sentenceEnding, TAG.honorific, TAG.suggestion],
       studentBookPage: 79,
       vocabularyGrammarPage: 41,
       explanation: [
@@ -558,6 +571,7 @@ export default {
       point: 1,
       form: '에 (시간)',
       name: 'időpont („-kor, -n”)',
+      tags: [TAG.noun, TAG.particle, TAG.time],
       studentBookPage: 86,
       vocabularyGrammarPage: 42,
       explanation: [
@@ -583,6 +597,7 @@ export default {
       point: 2,
       form: '○시 ○분',
       name: 'az idő kifejezése (óra, perc)',
+      tags: [TAG.noun, TAG.vocabulary, TAG.time],
       studentBookPage: 87,
       vocabularyGrammarPage: 43,
       explanation: [
@@ -616,6 +631,7 @@ export default {
       point: 1,
       form: '안',
       name: 'rövid tagadás („nem”)',
+      tags: [TAG.verb, TAG.adjective, TAG.negation],
       studentBookPage: 94,
       vocabularyGrammarPage: 44,
       explanation: [
@@ -664,6 +680,7 @@ export default {
       point: 2,
       form: 'ㅂ 불규칙',
       name: 'ㅂ-rendhagyó igék és melléknevek',
+      tags: [TAG.verb, TAG.adjective, TAG.irregular],
       studentBookPage: 95,
       vocabularyGrammarPage: 45,
       explanation: [
@@ -707,6 +724,7 @@ export default {
       point: 1,
       form: '에서',
       name: 'a cselekvés helye („-ban/-ben, -on/-en”)',
+      tags: [TAG.noun, TAG.particle, TAG.place],
       studentBookPage: 102,
       vocabularyGrammarPage: 46,
       explanation: [
@@ -734,6 +752,7 @@ export default {
       point: 2,
       form: '-았/었-',
       name: 'múlt idő',
+      tags: [TAG.verb, TAG.adjective, TAG.tense],
       studentBookPage: 103,
       vocabularyGrammarPage: 47,
       explanation: [
@@ -773,6 +792,7 @@ export default {
       point: 1,
       form: '-고 싶다',
       name: '„szeretnék …” (vágy)',
+      tags: [TAG.verb, TAG.auxiliary, TAG.wish, TAG.firstPerson],
       studentBookPage: 110,
       vocabularyGrammarPage: 48,
       explanation: [
@@ -805,6 +825,7 @@ export default {
       point: 2,
       form: '-(으)ㄹ까요? (제안)',
       name: '„… -junk?” (javaslat)',
+      tags: [TAG.verb, TAG.sentenceEnding, TAG.suggestion, TAG.question],
       studentBookPage: 111,
       vocabularyGrammarPage: 49,
       explanation: [

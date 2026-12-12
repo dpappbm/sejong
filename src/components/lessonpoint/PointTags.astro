@@ -1,0 +1,19 @@
+---
+// The tags of a grammar point in its header, each linking to the page of the tag.
+import { groupOf, TAGS } from '../../data/tags';
+import type { PointInfo } from '../../lib/content';
+import { sortedTags, tagReferenceId } from '../../lib/tags';
+import Reference from '../text/Reference.astro';
+
+interface Props {
+  point: PointInfo;
+}
+
+const { point } = Astro.props;
+---
+
+{sortedTags(point).map(tag => (
+  <Reference to={tagReferenceId(tag)} class={`tag-link tag ${groupOf(tag).id}`} title={TAGS[tag].description}>
+    {TAGS[tag].label}
+  </Reference>
+))}

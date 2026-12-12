@@ -3,6 +3,7 @@
 import type { SampleSetName, Word, WordClass } from '../lib/conjugation';
 import type { BookCode } from '../lib/content';
 import type { Content, Text } from '../lib/richText';
+import type { TagId } from './tags';
 
 // ---------- ids ----------
 type LessonNumber = '01' | '02' | '03' | '04' | '05' | '06' | '07' | '08' | '09' | '10' | '11' | '12';
@@ -19,7 +20,8 @@ export type ReferenceId =
   | NumbersId
   | `lesson-${BookCode}-${number}`
   | `pronunciation-${string}`
-  | `honorific-category-${number}`;
+  | `honorific-category-${number}`
+  | `tag-${TagId}`;
 
 // ---------- examples ----------
 export interface ExampleDetails {
@@ -121,6 +123,8 @@ export interface PointSource {
   customContent?: Content;
   /** Related points and rules that the texts do not link to (the links of the texts need not be listed). */
   references?: ReferenceId[];
+  /** At most 5 tags (src/data/tags.ts), in any order; shown in the order of the tag groups. */
+  tags?: TagId[];
   /** false: the point is not conjugated (no irregular rows expected). */
   conjugable?: boolean;
   /** true: a conjugable table without irregular rows is intended. */

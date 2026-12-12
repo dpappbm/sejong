@@ -7,6 +7,7 @@ import book3A from '../data/books/3A';
 import book3B from '../data/books/3B';
 import book4A from '../data/books/4A';
 import book4B from '../data/books/4B';
+import { groupOf, tagSlug, type TagGroup, type TagId } from '../data/tags';
 import type { BookData, Lesson, Point, PointId, ReferenceId } from '../data/types';
 
 export const BOOKS = ['1A', '1B', '2A', '2B', '3A', '3B', '4A', '4B'] as const;
@@ -113,7 +114,12 @@ export const CHAPTER_PATHS = {
   pronunciation: '/pronunciation/',
   honorifics: '/honorifics/',
   numbers: '/numbers/',
+  tags: '/tags/',
 } as const;
+/** The page of a tag group, e.g. "/tags/restriction/"; /tags/ itself shows all the tags. */
+export const tagGroupPath = (group: TagGroup) => `${CHAPTER_PATHS.tags}${group.id}/`;
+/** The page of a tag, e.g. "/tags/restriction/no-past-before/". */
+export const tagPath = (tag: TagId) => `${tagGroupPath(groupOf(tag))}${tagSlug(tag)}/`;
 
 export interface Location {
   path: string;
@@ -121,7 +127,7 @@ export interface Location {
   anchor: string;
 }
 
-/** The page and element of a global id (point, lesson, basic rule, pronunciation category, honorific category). */
+/** The page and element of a global id (point, lesson, basic rule, pronunciation category, honorific category, tag). */
 export function locate(id: ReferenceId): Location | null {
   let match = POINT_ID_PATTERN.exec(id);
   if (match) return { path: lessonPath(match[1], Number(match[2])), anchor: `point-${match[3]}` };
@@ -131,6 +137,7 @@ export function locate(id: ReferenceId): Location | null {
   if ((match = /^honorific-category-(\d+)$/.exec(id)))
     return { path: CHAPTER_PATHS.honorifics, anchor: `category-${match[1]}` };
   if ((match = /^numbers-(.+)$/.exec(id))) return { path: CHAPTER_PATHS.numbers, anchor: match[1] };
+  if ((match = /^tag-(.+)$/.exec(id))) return { path: tagPath(match[1] as TagId), anchor: '' };
   return null;
 }
 

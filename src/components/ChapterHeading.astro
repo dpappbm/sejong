@@ -1,22 +1,37 @@
 ---
-// The title of a chapter page and its contents: links to its cards.
+// The title of a chapter page and its contents: links to its cards. On a page below the chapter (the page of a tag) the
+// title is a breadcrumb instead: the chapter, then the steps down to the page, without the contents.
 import { chapterAt } from '../lib/chapters';
+import { withBase } from '../lib/content';
 import LinkChips from './LinkChips.astro';
 
 interface Props {
   path: string;
+  /** The steps of the breadcrumb after the chapter; the last one is the page itself and has no address. */
+  breadcrumb?: { label: string; href?: string }[];
 }
 
-const chapter = chapterAt(Astro.props.path);
+const { path, breadcrumb } = Astro.props;
+const chapter = chapterAt(path);
 ---
 
-<h2>
+<h2 class:list={{ breadcrumb }}>
   <span class="level-badge chapter-badge">{chapter.symbol}</span>
-  {chapter.title}
+  {breadcrumb ? <a href={withBase(path)}>{chapter.title}</a> : chapter.title}
+  {breadcrumb?.map(step => (
+    <>
+      <span class="breadcrumb-separator" aria-hidden="true">
+        ›
+      </span>
+      {step.href ? <a href={step.href}>{step.label}</a> : <span aria-current="page">{step.label}</span>}
+    </>
+  ))}
   {chapter.korean && <span class="korean">({chapter.korean})</span>}
   {chapter.ownTag && <span class="tag own">{chapter.ownTag}</span>}
 </h2>
-<nav class="chapter-contents" aria-label="Tartalom">
-  <span class="chapter-contents-label">Tartalom</span>
-  <LinkChips items={chapter.items} />
-</nav>
+{!breadcrumb && (
+  <nav class="chapter-contents" aria-label="Tartalom">
+    <span class="chapter-contents-label">Tartalom</span>
+    <LinkChips items={chapter.items} />
+  </nav>
+)}

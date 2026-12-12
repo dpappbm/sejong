@@ -25,7 +25,7 @@ describe('page navigation', () => {
       const previousBook = BOOKS[index - 1];
       expect(next.path).toBe(lessonPath(book, lessonsOf(book)[0].lesson));
       expect(previous.path).toBe(
-        previousBook ? lessonPath(previousBook, lessonsOf(previousBook).at(-1)!.lesson) : CHAPTER_PATHS.numbers
+        previousBook ? lessonPath(previousBook, lessonsOf(previousBook).at(-1)!.lesson) : CHAPTER_PATHS.tags
       );
     }
   });

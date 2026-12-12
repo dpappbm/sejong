@@ -1,0 +1,28 @@
+---
+// A card of the "Címkék" page: a tag, its description and its points by book, each linking to the point.
+import { TAGS, tagSlug, type TagId } from '../data/tags';
+import { bookColorClass, tagPath, withBase } from '../lib/content';
+import { pointsWithTag, pointsWithTagByBook } from '../lib/tags';
+import LinkChips from './LinkChips.astro';
+
+interface Props {
+  tag: TagId;
+  hasLink?: boolean;
+}
+
+const { tag, hasLink } = Astro.props;
+---
+
+<article class="card tag-card" id={tagSlug(tag)}>
+  <h4>
+    {hasLink ? <a href={withBase(tagPath(tag))}>{TAGS[tag].label}</a> : TAGS[tag].label}
+    <span class="count">{pointsWithTag(tag).length} pont</span>
+  </h4>
+  <p class="tag-description">{TAGS[tag].description}</p>
+  {pointsWithTagByBook(tag).map(({ book, points }) => (
+    <div class:list={['tag-book', bookColorClass(book)]}>
+      <span class="tag-book-code">{book}</span>
+      <LinkChips items={points.map(point => ({ label: point.form, id: point.id }))} korean />
+    </div>
+  ))}
+</article>

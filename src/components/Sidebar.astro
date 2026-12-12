@@ -1,8 +1,8 @@
 ---
+import { listedChapters } from '../lib/chapters';
 import {
   BOOK_DATA,
   BOOKS,
-  CHAPTER_PATHS,
   LESSONS,
   POINT_COUNT,
   bookColorClass,
@@ -77,26 +77,13 @@ const isCurrent = (book: string, lesson: number) => currentLesson?.book === book
           Általános
         </a>
         <ul>
-          <li>
-            <a href={withBase(CHAPTER_PATHS.basics)}>
-              <b>★</b> Alapszabályok
-            </a>
-          </li>
-          <li>
-            <a href={withBase(CHAPTER_PATHS.pronunciation)}>
-              <b>♪</b> Kiejtés
-            </a>
-          </li>
-          <li>
-            <a href={withBase(CHAPTER_PATHS.honorifics)}>
-              <b>◆</b> Tiszteleti szavak
-            </a>
-          </li>
-          <li>
-            <a href={withBase(CHAPTER_PATHS.numbers)}>
-              <b>#</b> Számok
-            </a>
-          </li>
+          {listedChapters.map(chapter => (
+            <li>
+              <a href={withBase(chapter.path)}>
+                <b>{chapter.symbol}</b> {chapter.title}
+              </a>
+            </li>
+          ))}
         </ul>
       </li>
       <li class="contents-level contents-books">

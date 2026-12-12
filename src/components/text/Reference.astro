@@ -9,11 +9,13 @@ interface Props {
   class?: string;
   /** Hover title (default: the title of the target). */
   title?: string;
+  /** An element of the current page to jump to instead of the page of the target (the cards of the "Címkék" page). */
+  anchor?: string;
 }
 
-const { to, class: className = 'cross-reference', title = targetOf(to)?.title } = Astro.props;
+const { to, class: className = 'cross-reference', title = targetOf(to)?.title, anchor } = Astro.props;
 ---
 
-<a class={className} href={hrefFrom(to, Astro.url.pathname)} title={title}>
+<a class={className} href={anchor ? `#${anchor}` : hrefFrom(to, Astro.url.pathname)} title={title}>
   <slot />
 </a>

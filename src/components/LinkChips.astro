@@ -15,7 +15,12 @@ const { items, korean = false } = Astro.props;
 
 <div class="lesson-forms">
   {items.map(item => (
-    <Reference to={item.id} class={korean ? 'lesson-form korean' : 'lesson-form'} title={item.title}>
+    <Reference
+      to={item.id}
+      class={korean ? 'lesson-form korean' : 'lesson-form'}
+      title={item.title}
+      anchor={item.anchor}
+    >
       {item.label}
     </Reference>
   ))}
