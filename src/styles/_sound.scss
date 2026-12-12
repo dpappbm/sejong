@@ -1,8 +1,17 @@
 // Play buttons of the Korean texts and the voice menu.
 @use "mixins" as *;
 
-$size: 32px;
-$space: 29px;
+// The size of the button and of its icon; a larger text (the flash-card question) sets larger ones.
+:root {
+  --sound-button-size: 32px;
+  --sound-icon-size: 18px;
+}
+
+// How far the button reaches back over the end of the text.
+$overlap: 3px;
+$space: calc(var(--sound-button-size) - #{$overlap});
+// The margin box is a little taller than the icon, so the lines are not pushed apart.
+$vertical-margin: calc((var(--sound-icon-size) + 2px - var(--sound-button-size)) / 2);
 
 // room for the button at the end of the line
 .korean:has(> .sound-button),
@@ -13,13 +22,15 @@ table.plain td.korean:has(> .sound-button) {
 .sound-button {
   @include inline-center;
   @include button-base;
-  // A comfortable touch target that does not push the lines apart. It takes no width (see .korean below), so it always
+  // A comfortable touch target that does not push the lines apart. It takes no width (see .korean above), so it always
   // stays beside the last word.
-  width: $size;
-  height: $size;
-  margin: -6px (-$space) -6px ($space - $size);
+  width: var(--sound-button-size);
+  height: var(--sound-button-size);
+  margin: $vertical-margin calc(-1 * #{$space}) $vertical-margin (-$overlap);
   padding: 0;
-  vertical-align: middle;
+  // The box has no text, so its baseline is the bottom of the icon: this puts the middle of the icon at the middle of
+  // the Korean letters (0.42em above the baseline).
+  vertical-align: calc(0.42em - var(--sound-icon-size) / 2);
   border: none;
   border-radius: 50%;
   background: none;
@@ -28,8 +39,8 @@ table.plain td.korean:has(> .sound-button) {
 
   &::before {
     content: "";
-    width: 18px;
-    height: 18px;
+    width: var(--sound-icon-size);
+    height: var(--sound-icon-size);
     background: currentcolor;
     mask: url("../icons/sound.svg") center / contain no-repeat;
   }
@@ -42,12 +53,11 @@ table.plain td.korean:has(> .sound-button) {
     color: var(--accent);
     background: color-mix(in srgb, var(--accent) 16%, transparent);
 
-    // a square: pressing again stops it
+    // A square: pressing again stops it. It is cut from the icon's box, which keeps its size: the box gives the
+    // baseline of the button, so a smaller one would move the button and push the lines apart.
     &::before {
-      width: 12px;
-      height: 12px;
-      border-radius: 2px;
       mask: none;
+      clip-path: inset(calc(var(--sound-icon-size) / 6) round 2px);
     }
   }
 

@@ -19,6 +19,7 @@ describe('book practice', () => {
         expect(rows.examples).toEqual(data.points.flatMap(point => point.examples));
         expect(rows.textbookVocabulary).toEqual(data.vocabulary?.textbook ?? []);
         expect(rows.ownVocabulary).toEqual(data.vocabulary?.own ?? []);
+        expect(practice.sounds).toMatchObject(data.sounds);
       }
     }
   });

@@ -1,5 +1,8 @@
 // The play buttons of the Korean texts and the voice menu. One Audio object plays everything, and a file is loaded only
 // when its button is pressed. The menu persists through page changes, the buttons are swapped with the page.
+import type { Sound } from '../lib/sound';
+import { SOUND_BUTTON_TITLE, soundButtonAttributes } from '../lib/soundButton';
+
 const VOICE_KEY = 'kg-voice';
 
 const audio = new Audio();
@@ -28,7 +31,7 @@ function play(button: HTMLButtonElement): void {
   if (!voiceSelect) return;
   playing = button;
   button.classList.remove('failed');
-  button.title = 'Meghallgatás (gépi hang)';
+  button.title = SOUND_BUTTON_TITLE;
   button.classList.add('playing');
   button.setAttribute('aria-pressed', 'true');
   audio.src = `${document.body.dataset.base ?? ''}/audio/${voiceSelect.value}/${button.dataset.sound}.mp3`;
@@ -38,11 +41,23 @@ function play(button: HTMLButtonElement): void {
   });
 }
 
+/** Whether the chosen voice says the text of the button wrong. */
+const isExcluded = (button: HTMLElement) => !!button.dataset.without?.split(' ').includes(voiceSelect?.value ?? '');
+
 /** A text that the chosen voice says wrong has no button. */
 function hideExcluded(): void {
   document.querySelectorAll<HTMLElement>('.sound-button[data-without]').forEach(button => {
-    button.hidden = button.dataset.without!.split(' ').includes(voiceSelect?.value ?? '');
+    button.hidden = isExcluded(button);
   });
+}
+
+/** A play button made in the browser (the flash-card questions), like the buttons of the page. */
+export function createSoundButton(sound: Sound, text: string): HTMLButtonElement {
+  const button = document.createElement('button');
+  for (const [name, value] of Object.entries(soundButtonAttributes(sound, text)))
+    if (value !== undefined) button.setAttribute(name, value);
+  button.hidden = isExcluded(button);
+  return button;
 }
 
 audio.addEventListener('ended', stop);

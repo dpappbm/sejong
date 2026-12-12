@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
+import vocabulary from '../../src/data/vocabulary';
 import { LESSONS } from '../../src/lib/content';
 import { exportText } from '../../src/lib/exportFormat';
-import { buildLessonExport } from '../../src/lib/lessonExport';
-import { plainText } from '../../src/lib/richText';
+import { buildLessonExport, oneLine } from '../../src/lib/lessonExport';
+import { plainText, type Text } from '../../src/lib/richText';
+import { hasSound, soundOf } from '../../src/lib/sound';
 
 const lessonExport = (key: string) => buildLessonExport(LESSONS.find(lesson => lesson.key === key)!);
 const allRows = (key: string) => {
@@ -88,6 +90,30 @@ describe('lesson export', () => {
     expect(lessonExport('1A-1').vocabulary?.textbook).toContainEqual(['나라', 'ország']);
     for (const lesson of LESSONS)
       expect(buildLessonExport(lesson).vocabulary?.textbook.length, lesson.key).toBeGreaterThan(0);
+  });
+
+  it('gives the sound of every example and word that has one, never of a rule', () => {
+    for (const lesson of LESSONS) {
+      const words = vocabulary[lesson.key];
+      const koreanTexts: Text[] = [
+        ...lesson.points.flatMap(point => [
+          ...(point.examples ?? []).map(([korean]) => korean),
+          ...(point.correctIncorrect ?? []).flatMap(sample => ('correct' in sample ? [sample.correct] : [])),
+        ]),
+        ...[...(words?.textbook ?? []), ...(words?.own ?? [])].map(([korean]) => korean),
+      ];
+      const expected = Object.fromEntries(
+        koreanTexts.flatMap(korean => {
+          const sound = soundOf(korean, lesson.book);
+          return sound ? [[oneLine(korean), sound]] : [];
+        })
+      );
+      expect(buildLessonExport(lesson).sounds, lesson.key).toEqual(expected);
+    }
+  });
+
+  it.skipIf(!hasSound)('has the sounds of a book with sound files', () => {
+    expect(lessonExport('3A-9').sounds['요즘 날씨가 많이 추워졌어요.']).toBeDefined();
   });
 
   it('writes one tab-separated line per row, each closed by a line break', () => {
