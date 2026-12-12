@@ -10,7 +10,7 @@ const TAG_ORDER: TagId[] = TAG_GROUPS.flatMap(group => group.tags);
 
 /** The tags of a point in the order of the tag groups. */
 export const sortedTags = (point: PointInfo): TagId[] =>
-  [...(point.tags ?? [])].sort((a, b) => TAG_ORDER.indexOf(a) - TAG_ORDER.indexOf(b));
+  [...point.tags].sort((a, b) => TAG_ORDER.indexOf(a) - TAG_ORDER.indexOf(b));
 
 /** The groups whose tags a point card shows at once; the others show with its toggle button. */
 export const HEADER_TAG_GROUPS: TagGroup['id'][] = ['word-class', 'restriction'];
@@ -21,18 +21,12 @@ export const headerTags = (point: PointInfo): TagId[] =>
 
 /** The points with a tag, in textbook order. */
 export const pointsWithTag = (tag: TagId): PointInfo[] =>
-  LESSONS.flatMap(lesson => lesson.points).filter(point => point.tags?.includes(tag));
+  LESSONS.flatMap(lesson => lesson.points).filter(point => point.tags.includes(tag));
 
 /** The points with a tag by book, only the books that have such points. */
 export const pointsWithTagByBook = (tag: TagId): { book: BookCode; points: PointInfo[] }[] =>
   BOOKS.map(book => ({ book, points: pointsWithTag(tag).filter(point => point.book === book) })).filter(
     ({ points }) => points.length
-  );
-
-/** The tag groups with only the tags that some point has; the groups without such tags are left out. */
-export const usedTagGroups = (): TagGroup[] =>
-  TAG_GROUPS.map(group => ({ ...group, tags: group.tags.filter(tag => pointsWithTag(tag).length) })).filter(
-    group => group.tags.length
   );
 
 /** The link chip of a tag in the contents of the "Címkék" page (src/components/LinkChips.astro): it jumps to the card. */

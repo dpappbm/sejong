@@ -4,10 +4,11 @@ import { basicRules } from '../data/basics';
 import honorifics from '../data/honorifics';
 import { numbersCards } from '../data/numbers';
 import pronunciation from '../data/pronunciation';
+import { TAG_GROUPS } from '../data/tags';
 import type { ReferenceId } from '../data/types';
 import { CHAPTER_PATHS } from './content';
 import { honorificCategoryId } from './references';
-import { tagChip, usedTagGroups } from './tags';
+import { tagChip } from './tags';
 
 /** A link chip (src/components/LinkChips.astro). */
 export interface LinkChip {
@@ -80,7 +81,7 @@ export const chapters: ChapterOutline[] = [
     title: 'Címkék',
     description:
       'A nyelvtani pontok címkék szerint: mihez kapcsolódnak, mit jelentenek, és mit nem engednek meg (pl. múlt idő előttük, felszólítás utánuk).',
-    items: usedTagGroups().flatMap(group => group.tags.map(tagChip)),
+    items: TAG_GROUPS.flatMap(group => group.tags.map(tagChip)),
     listed: false,
   },
 ];

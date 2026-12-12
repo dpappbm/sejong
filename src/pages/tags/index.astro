@@ -6,7 +6,7 @@ import TagGroupCards from '../../components/TagGroupCards.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { chapterAt } from '../../lib/chapters';
 import { CHAPTER_PATHS, tagGroupPath, withBase } from '../../lib/content';
-import { usedTagGroups } from '../../lib/tags';
+import { TAG_GROUPS } from '../../data/tags';
 ---
 
 <BaseLayout title="Címkék – 한국어 문법" pageLabel="Címkék" description={chapterAt(CHAPTER_PATHS.tags).description}>
@@ -20,7 +20,7 @@ import { usedTagGroups } from '../../lib/tags';
       címke. Itt minden címke látszik, mindegyik a pontjaival, könyvenként; a pontok címkéire kattintva a címke saját
       oldalára jutsz.
     </p>
-    {usedTagGroups().map(group => (
+    {TAG_GROUPS.map(group => (
       <>
         <h3 class="tag-group-title">
           <a href={withBase(tagGroupPath(group))}>{group.title}</a>

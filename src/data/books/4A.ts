@@ -19,6 +19,7 @@ import {
   nounWithParticle,
   type Word,
 } from '../../lib/conjugation';
+import { TAG } from '../tags';
 import type { BookData, PointSource } from '../types';
 const vocabularyGrammarPageOf = (lesson: number, point: number) => 20 + 2 * (lesson - 1) + (point - 1),
   studentBookPageOf = (lesson: number, point: number) => 8 * lesson + 6 + 2 * (point - 1);
@@ -30,6 +31,7 @@ const points: PointSource[] = [
     point: 1,
     form: '-는다면/ㄴ다면/다면',
     name: '„ha (netán) …” (elképzelt, valószínűtlen feltétel)',
+    tags: [TAG.noun, TAG.verb, TAG.adjective, TAG.connective, TAG.condition],
     explanation: [
       paragraph`Feltételt vagy feltevést fejez ki, főleg ha az ${bold('kevéssé valószínű vagy nem valós')}: „ha (egyszer) lehetőségem lenne…”. Valószínű, reális feltételre inkább a ${korean('-(으)면')} kell.`,
       list(
@@ -71,6 +73,7 @@ const points: PointSource[] = [
     point: 2,
     form: '-았으면/었으면 하다',
     name: '„szeretném, ha …; bárcsak …” (óhaj)',
+    tags: [TAG.verb, TAG.adjective, TAG.wish, TAG.suggestion],
     explanation: [
       paragraph`Ige vagy melléknév után a beszélő ${bold('reményét, kívánságát')} fejezi ki. A múlt idő jele itt ${bold('nem múltat')} jelent, hanem a kívánság erősségét. A ${korean('하다')} el is hagyható: ${korean('-았으면/었으면.')}`,
     ],
@@ -99,6 +102,7 @@ const points: PointSource[] = [
     point: 1,
     form: '-(으)ㄹ 만하다',
     name: '„érdemes …; megéri …”',
+    tags: [TAG.verb],
     explanation: [
       paragraph`Ige után azt fejezi ki, hogy valamit ${bold('érdemes megtenni')}, megéri, vagy ${bold('elfogadható, elviselhető')}. Főnév előtt jelzőként: ${korean('-(으)ㄹ 만한 N')} (${korean('가 볼 만한 곳')} „hely, ahová érdemes elmenni”).`,
       paragraph`${bold('받침')} után: ${bold('-을 만하다')}, magánhangzó után: ${bold('-ㄹ 만하다')}, ㄹ-tőnél: ${korean('살 만하다')}.`,
@@ -126,6 +130,7 @@ const points: PointSource[] = [
     point: 2,
     form: '-던데',
     name: '„(azt tapasztaltam, hogy) …, (és / de) …”',
+    tags: [TAG.verb, TAG.adjective, TAG.connective, TAG.experience],
     explanation: [
       paragraph`Ige vagy melléknév után a ${bold('múltban közvetlenül tapasztalt')} tényt vagy élményt mondja el háttérként, és ehhez kapcsolódik a mondat folytatása (javaslat, kérdés, ellentét). A tő végétől függetlenül ${korean('-던데')}.`,
     ],
@@ -165,6 +170,7 @@ const points: PointSource[] = [
     point: 1,
     form: '-는대요/ㄴ대요/대요',
     name: 'rövidített függő beszéd: „azt mondják, hogy …”',
+    tags: [TAG.noun, TAG.verb, TAG.adjective, TAG.sentenceEnding, TAG.reportedSpeech, TAG.spoken],
     explanation: [
       paragraph`A ${korean('-는다고/ㄴ다고/다고 해요')} (${reference('3A-02-1')}) ${bold('rövidített')} alakja, beszélt nyelvben nagyon gyakori: hallott hírt adunk tovább.`,
       list(
@@ -199,6 +205,7 @@ const points: PointSource[] = [
     point: 2,
     form: '-냬요, -(으)래요, -재요',
     name: 'rövidített idézett kérdés, felszólítás, javaslat',
+    tags: [TAG.verb, TAG.sentenceEnding, TAG.reportedSpeech, TAG.question, TAG.suggestion],
     explanation: [
       paragraph`A függő beszéd többi fajtájának ${bold('rövid')} alakjai:`,
       simpleTable(
@@ -238,6 +245,7 @@ const points: PointSource[] = [
     point: 1,
     form: '(으)로 인해서',
     name: '„… miatt, … következtében” (hivatalos)',
+    tags: [TAG.noun, TAG.particle, TAG.reason, TAG.written],
     conjugable: false,
     explanation: [
       paragraph`Főnév után azt jelöli, hogy valami ${bold('oka, előidézője')} az utána következőnek. Főleg ${bold('hivatalos')} beszédben, hírekben, írásban. Rövidebben ${korean('(으)로 인해')}; főnév előtt ${korean('(으)로 인한 N')}.`,
@@ -276,6 +284,7 @@ const points: PointSource[] = [
     point: 2,
     form: '-(으)면서 (계기)',
     name: '„azzal, hogy …; ahogy …, úgy …” (ok, kiváltó esemény)',
+    tags: [TAG.verb, TAG.adjective, TAG.connective, TAG.reason],
     explanation: [
       paragraph`Ige vagy melléknév után azt fejezi ki, hogy az első rész a második ${bold('oka, kiváltója')}: „ahogy X történt, (úgy) Y”. Hírekben, leírásokban gyakori. Alakja megegyezik a ${reference('2A-06-1', '2A 6. leckében')} tanult egyidejűség-jelentésűvel: ${bold('받침')} után ${korean('-으면서')}, magánhangzó és ${bold('ㄹ')} után ${korean('-면서')}.`,
     ],
@@ -311,6 +320,7 @@ const points: PointSource[] = [
     point: 1,
     form: '-냐면',
     name: '„hogy …? (hát) …” (saját kérdés megismétlése magyarázat előtt)',
+    tags: [TAG.noun, TAG.verb, TAG.adjective, TAG.connective, TAG.question, TAG.spoken],
     explanation: [
       paragraph`A ${korean('-냐고 하면')} („ha azt kérdezed, hogy …”) ${bold('rövidítése')}. A beszélő megismétli a (feltett vagy várható) kérdést, majd megadja rá a választ: „Hogy miért? Hát azért, mert…”. Főleg beszédben, gyakran ${korean('-냐면요')} alakban. ㄹ-tőnél az ㄹ kiesik (${korean('사냐면')}); főnévvel ${korean('(이)냐면')}.`,
     ],
@@ -347,6 +357,7 @@ const points: PointSource[] = [
     point: 2,
     form: '-기가 쉽다, 어렵다, 힘들다, 편하다',
     name: '„könnyű / nehéz / fárasztó / kényelmes …-ni”',
+    tags: [TAG.verb],
     explanation: [
       paragraph`Ige után azt fejezi ki, hogy egy cselekvés elvégzése vagy egy dolog bekövetkezése ${bold('könnyű, nehéz, fárasztó vagy kényelmes')}. A tő végétől függetlenül ${korean('-기가')} + melléknév; a ${korean('가')} el is maradhat.`,
     ],
@@ -378,6 +389,7 @@ const points: PointSource[] = [
     point: 1,
     form: '-(으)ㄹ 뿐만 아니라',
     name: '„nemcsak …, hanem … is”',
+    tags: [TAG.noun, TAG.verb, TAG.adjective, TAG.connective, TAG.listing],
     explanation: [
       paragraph`Ige vagy melléknév után azt fejezi ki, hogy az első tény mellé a második is ${bold('hozzájön')}: „nemcsak X, hanem Y is”. A második részben gyakran ${korean('도')} áll. Főnévvel: ${korean('N뿐만 아니라')}.`,
       paragraph`${bold('받침')} után: ${bold('-을 뿐만 아니라')}, magánhangzó után: ${bold('-ㄹ 뿐만 아니라')}; múltra: ${korean('-았을/었을 뿐만 아니라')}.`,
@@ -411,6 +423,7 @@ const points: PointSource[] = [
     point: 2,
     form: '-게 하다',
     name: '„…-tat, -tet; ráveszi, hogy …” (műveltetés)',
+    tags: [TAG.verb, TAG.adjective, TAG.auxiliary],
     explanation: [
       paragraph`Ige vagy melléknév után azt fejezi ki, hogy valaki ${bold('ráveszi, utasítja')} a másikat valamire, vagy ${bold('előidéz')} egy állapotot: ${korean('아이를 웃게 해요')} „megnevetteti a gyereket”. A tő végétől függetlenül ${korean('-게 하다')}. Akit rávesznek, ${korean('을/를')} vagy ${korean('에게')} partikulát kap.`,
     ],
@@ -441,6 +454,7 @@ const points: PointSource[] = [
     point: 1,
     form: '-(으)ㄹ 뻔하다',
     name: '„majdnem …-tam”',
+    tags: [TAG.verb, TAG.tense],
     explanation: [
       paragraph`Ige után azt fejezi ki, hogy valami ${bold('majdnem megtörtént')}, de végül ${bold('nem')}. Mindig ${bold('múlt')} időben: ${korean('-(으)ㄹ 뻔했어요')}.`,
       paragraph`${bold('받침')} után: ${bold('-을 뻔했다')}, magánhangzó után: ${bold('-ㄹ 뻔했다')}, ㄹ-tőnél: ${korean('잃어버릴 뻔했다, 울 뻔했다')}.`,
@@ -469,6 +483,7 @@ const points: PointSource[] = [
     point: 2,
     form: '아무 N(이)나',
     name: '„bármelyik, akármilyen …”',
+    tags: [TAG.noun, TAG.particle, TAG.vocabulary],
     conjugable: false,
     explanation: [
       paragraph`Az ${korean('아무')} („bármely”) + főnév + ${korean('(이)나')} azt fejezi ki, hogy ${bold('mindegy, melyik')}: „bármi jó”. 받침 után ${korean('이나')}, magánhangzó után ${korean('나')}. Gyakori: ${korean('아무거나')} „bármi”, ${korean('아무나')} „bárki”, ${korean('아무 데나')} „bárhol”, ${korean('아무 때나')} „bármikor”.`,
@@ -500,6 +515,7 @@ const points: PointSource[] = [
     point: 1,
     form: '-는/(으)ㄴ/(으)ㄹ 듯이',
     name: '„mintha …; úgy, ahogy …”',
+    tags: [TAG.verb, TAG.adjective, TAG.connective, TAG.comparison, TAG.supposition, TAG.written],
     explanation: [
       paragraph`Hasonlatot fejez ki: a második rész ${bold('olyan módon')} történik, ${bold('mintha')} az első igaz lenne. Irodalmi, leíró szövegekben gyakori.`,
       list(
@@ -539,6 +555,7 @@ const points: PointSource[] = [
     point: 2,
     form: '피동 (-이-, -히-, -리-, -기-)',
     name: 'szenvedő (passzív) igék',
+    tags: [TAG.verb, TAG.vocabulary],
     conjugable: false,
     explanation: [
       paragraph`A szenvedő ige azt fejezi ki, hogy az alany ${bold('elszenvedi')} a cselekvést (nem ő végzi): ${korean('문을 열다')} „kinyitja az ajtót” → ${korean('문이 열리다')} „az ajtó kinyílik”. Bizonyos tárgyas igék tövéhez ${bold('-이-, -히-, -리-, -기-')} járul. Hogy melyik, azt szavanként kell megtanulni.`,
@@ -596,6 +613,7 @@ const points: PointSource[] = [
     point: 1,
     form: '-지 않아요?',
     name: '„nem …? hát nem …?” (egyetértést váró kérdés)',
+    tags: [TAG.noun, TAG.verb, TAG.adjective, TAG.sentenceEnding, TAG.question, TAG.negation],
     explanation: [
       paragraph`Ige vagy melléknév után a beszélő a véleményét ${bold('kérdés formájában')} mondja, és a hallgató ${bold('egyetértését várja')}: „Hát nem jó volt?”. A tő végétől függetlenül ${korean('-지 않아요?')}; múlt: ${korean('-지 않았어요?')}; főnévvel ${korean('-(이)지 않아요?')}.`,
     ],
@@ -621,6 +639,7 @@ const points: PointSource[] = [
     point: 2,
     form: '얼마나 -는다고요/ㄴ다고요/다고요',
     name: '„de mennyire …!” (nyomatékos állítás)',
+    tags: [TAG.verb, TAG.adjective, TAG.sentenceEnding],
     explanation: [
       paragraph`Az ${korean('얼마나')} („mennyire”) + idézett állító forma + ${korean('-고요')} a beszélő ${bold('nyomatékos, érzelmes állítása')}: „Nem is tudod, mennyire …!”.`,
       list(
@@ -654,6 +673,7 @@ const points: PointSource[] = [
     point: 1,
     form: '-더니',
     name: '„(láttam, hogy) …, aztán / de (most) …”',
+    tags: [TAG.verb, TAG.adjective, TAG.connective, TAG.change, TAG.experience],
     explanation: [
       paragraph`Ige vagy melléknév után a beszélő által ${bold('a múltban megfigyelt')} helyzetet idézi fel, és azt mondja el, mi ${bold('következett utána')}, vagy mi változott meg: „Tegnap még hideg volt, ma meg meleg van.” Általában ${bold('más személyről')} vagy dolgokról (nem a beszélőről). A tő végétől függetlenül ${korean('-더니')}.`,
     ],
@@ -686,6 +706,7 @@ const points: PointSource[] = [
     point: 2,
     form: '-는/(으)ㄴ 것이다',
     name: '„arról van szó, hogy …; szóval …” (magyarázat, kiemelés)',
+    tags: [TAG.verb, TAG.adjective, TAG.sentenceEnding, TAG.reason],
     explanation: [
       paragraph`A mondatot ${korean('것이다')} („az a dolog”) zárja: a beszélő ${bold('magyaráz, összefoglal, kiemel')}, vagy történetet mesél élénken. Beszédben: ${korean('-는 거예요 / -는 거야')}.`,
       list(
@@ -725,6 +746,7 @@ const points: PointSource[] = [
     point: 1,
     form: '(으)로서',
     name: '„-ként, … minőségében”',
+    tags: [TAG.noun, TAG.particle],
     conjugable: false,
     explanation: [
       paragraph`Főnév után azt jelöli, milyen ${bold('minőségben, státuszban, szerepben')} tesz valamit valaki: „szülőként”, „diákként”. ${bold('받침')} után ${korean('으로서')}, magánhangzó és ${bold('ㄹ')} után ${korean('로서')}.`,
@@ -756,6 +778,7 @@ const points: PointSource[] = [
     point: 2,
     form: '에 대해서',
     name: '„-ról/-ről, … témájában”',
+    tags: [TAG.noun, TAG.particle],
     conjugable: false,
     explanation: [
       paragraph`Főnév után a beszéd, gondolkodás ${bold('tárgyát, témáját')} jelöli: „Koreáról beszélek”. Rövidebben: ${korean('에 대해')}. Főnév előtt: ${korean('에 대한 N')} (${korean('한국에 대한 책')} „Koreáról szóló könyv”). Minden főnév után ugyanaz.`,
@@ -772,6 +795,7 @@ const points: PointSource[] = [
     point: 1,
     form: '-(으)며',
     name: '„és” (hivatalos, írott felsorolás)',
+    tags: [TAG.noun, TAG.verb, TAG.adjective, TAG.connective, TAG.listing, TAG.time, TAG.written],
     explanation: [
       paragraph`Ige vagy melléknév után két vagy több tényt, állapotot ${bold('sorol fel')}, mint a ${korean('-고')}, de ${bold('írottabb, hivatalosabb')} stílusban (előadás, jelentés, leírás). Három vagy több tag esetén szép váltogatni: ${korean('-고 … -(으)며 …')}.`,
       paragraph`${bold('받침')} után: ${bold('-으며')}, magánhangzó és ${bold('ㄹ')} után: ${bold('-며')}. Főnévvel: ${korean('-(이)며')}.`,
@@ -799,6 +823,7 @@ const points: PointSource[] = [
     point: 2,
     form: '-고자 하다',
     name: '„szándékozom …” (hivatalos szándék)',
+    tags: [TAG.verb, TAG.intention, TAG.written],
     explanation: [
       paragraph`Ige után a beszélő ${bold('szándékát, célját')} fejezi ki ${bold('hivatalos')} helyzetben (előadás, beszéd, jelentés). A ${korean('-(으)려고 하다')} írott, formális párja. A tő végétől függetlenül ${korean('-고자 하다')}; jellemzően ${korean('-고자 합니다')}.`,
     ],

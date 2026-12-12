@@ -4,13 +4,13 @@
 import BackButton from '../../../components/BackButton.astro';
 import ChapterHeading from '../../../components/ChapterHeading.astro';
 import TagCard from '../../../components/TagCard.astro';
-import { groupOf, TAGS, tagSlug, type TagId } from '../../../data/tags';
+import { groupOf, TAG_GROUPS, TAGS, tagSlug, type TagId } from '../../../data/tags';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { CHAPTER_PATHS, tagGroupPath, withBase } from '../../../lib/content';
-import { pointsWithTag, usedTagGroups } from '../../../lib/tags';
+import { pointsWithTag } from '../../../lib/tags';
 
 export function getStaticPaths() {
-  return usedTagGroups().flatMap(group =>
+  return TAG_GROUPS.flatMap(group =>
     group.tags.map(tag => ({ params: { group: group.id, tag: tagSlug(tag) }, props: { tag } }))
   );
 }
