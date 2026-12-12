@@ -1,7 +1,7 @@
 // What the cards show must be what the store knows: the links of the rendered cards against the reference graph.
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { describe, expect, it } from 'vitest';
-import ContentCard from '../../src/components/ContentCard.astro';
+import ContentCard from '../../src/components/shared/ContentCard.astro';
 import HonorificCategoryCard from '../../src/components/honorifics/HonorificCategoryCard.astro';
 import LessonPoint from '../../src/components/lessonpoint/LessonPoint.astro';
 import { basicRules } from '../../src/data/basics';

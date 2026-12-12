@@ -1,4 +1,4 @@
-// Logic of the flash-card game (src/components/LessonFlashcardDialog.astro, BookFlashcardDialog.astro), shared by the
+// Logic of the flash-card game (src/components/flashcards/LessonFlashcardDialog.astro, BookFlashcardDialog.astro), shared by the
 // browser script and the tests. Every row of a round is asked once, in the chosen language ("Vegyes": a random one); the
 // answer has to be picked from four buttons: the row's other side and three other rows' texts in the same language.
 // A lesson game asks every selected row; a book game asks the selection in batches, each "Újra" drawing rows not asked yet.

@@ -2,8 +2,8 @@
 // The lessons of a book on its home card, one line each: number and Korean title (linking to the lesson page), the
 // Hungarian title and the forms of the grammar points (linking to the points). The full lesson rows are on the book page.
 // The rows get the progress classes like the lesson rows (src/scripts/site.ts).
-import { lessonPath, lessonsOf, withBase, type BookCode } from '../lib/content';
-import LinkChips from './LinkChips.astro';
+import { lessonPath, lessonsOf, withBase, type BookCode } from '../../lib/content';
+import LinkChips from '../shared/LinkChips.astro';
 
 interface Props {
   book: BookCode;
