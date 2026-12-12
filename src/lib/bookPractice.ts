@@ -1,7 +1,7 @@
 // Practice data of a whole book: the rows of every lesson by kind, served as /<book>/practice.json
 // (src/pages/[book]/practice.json.ts) and fetched by the book practice dialog when it is opened.
 import type { KoreanHungarian } from '../data/types';
-import { LESSONS, type BookCode } from './content';
+import { lessonsOf, type BookCode } from './content';
 import { buildLessonExport } from './lessonExport';
 
 export const PRACTICE_ROW_KINDS = ['rules', 'examples', 'textbookVocabulary', 'ownVocabulary'] as const;
@@ -25,7 +25,7 @@ export interface BookPractice {
 export function buildBookPractice(book: BookCode): BookPractice {
   return {
     book,
-    lessons: LESSONS.filter(lesson => lesson.book === book).map(lesson => {
+    lessons: lessonsOf(book).map(lesson => {
       const data = buildLessonExport(lesson);
       return {
         key: lesson.key,

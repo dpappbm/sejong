@@ -1,0 +1,22 @@
+---
+// A row of link chips: the cards of a chapter (on its home card and at the top of the chapter page), the lessons of a
+// book (on its home card).
+import type { LinkChip } from '../lib/chapters';
+import Reference from './text/Reference.astro';
+
+interface Props {
+  items: LinkChip[];
+  /** The labels are Korean. */
+  korean?: boolean;
+}
+
+const { items, korean = false } = Astro.props;
+---
+
+<div class="lesson-forms">
+  {items.map(item => (
+    <Reference to={item.id} class={korean ? 'lesson-form korean' : 'lesson-form'} title={item.title}>
+      {item.label}
+    </Reference>
+  ))}
+</div>

@@ -1,7 +1,7 @@
 @use "mixins" as *;
 
 // lesson tools: the Export (hidden for now) and Gyakorlás buttons in the lesson header and their dialogs,
-// and the Gyakorlás button of the book headings on the home page
+// and the Gyakorlás button of a book (its home card and its book page)
 .lesson-tool-button {
   display: inline-flex;
   align-items: center;

@@ -1,7 +1,7 @@
 ---
 // The title of a chapter page and its contents: links to its cards.
 import { chapterAt } from '../lib/chapters';
-import ChapterLinks from './ChapterLinks.astro';
+import LinkChips from './LinkChips.astro';
 
 interface Props {
   path: string;
@@ -18,5 +18,5 @@ const chapter = chapterAt(Astro.props.path);
 </h2>
 <nav class="chapter-contents" aria-label="Tartalom">
   <span class="chapter-contents-label">Tartalom</span>
-  <ChapterLinks chapter={chapter} />
+  <LinkChips items={chapter.items} />
 </nav>

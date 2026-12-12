@@ -42,7 +42,7 @@
   @include badge;
 }
 
-// levels in the menu: group title without a badge
+// group titles of the menu ("Általános", "Könyvek"): without a badge
 .table-of-contents .contents-level > a.level-title {
   font-size: 0.74rem;
   font-weight: 700;
@@ -58,10 +58,14 @@
   }
 }
 
-// "Általános" group: the three chapters under one group title
-.contents-general {
+// The group titles in the accent colour; each book of the "Könyvek" group has its own colour class.
+.contents-general,
+.contents-books {
   --level-color: var(--accent);
+}
 
+// "Általános" group: the chapters under one group title
+.contents-general {
   a {
     font-weight: 600;
     font-size: 0.88rem;
@@ -84,6 +88,21 @@
 
   &:hover {
     background: var(--soft);
+  }
+}
+
+// The code and title of a book link to the book page; the rest of the row opens and closes the book.
+.table-of-contents a.contents-book-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 4px;
+  margin-left: -4px;
+  font-size: inherit;
+
+  &:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--level-color);
   }
 }
 
