@@ -41,10 +41,10 @@ const key = `${point.book}-${point.lesson}-${point.point}`;
     </div>
   </header>
   <div class="grammar-point-body">
-    <PointTagsBar point={point} />
     <div class="explanation">
       <Blocks content={point.explanation} />
     </div>
+    <PointTagsBar point={point} />
     {point.customContent && <Blocks content={point.customContent} />}
     {point.table &&
       (point.table.kind === 'noun' ? (
