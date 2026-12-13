@@ -294,6 +294,23 @@ const speechRows = [
   ],
 ];
 
+const nominalizerRows = [
+  ['자다', 'alszik', '잠', 'alvás'],
+  ['추다', 'táncol', '춤', 'tánc'],
+  ['꾸다', '(álmot) lát', '꿈', 'álom'],
+  ['그리다', 'rajzol, fest', '그림', 'kép, rajz'],
+  ['모이다', 'összegyűlik', '모임', 'összejövetel'],
+  ['얼다', 'megfagy', '얼음', 'jég'],
+  ['웃다', 'nevet', '웃음', 'nevetés'],
+  ['돕다', 'segít', '도움', 'segítség'],
+  ['느끼다', 'érez', '느낌', 'érzés'],
+  ['기쁘다', 'örül, boldog', '기쁨', 'öröm'],
+  ['살다', 'él', '삶', 'élet'],
+].map(([word, wordHungarian, noun, nounHungarian]) => [
+  koreanWithTranslation(word, wordHungarian),
+  koreanWithTranslation(noun, nounHungarian),
+]);
+
 const RULES: Omit<BasicRule, 'id'>[] = [
   {
     title: 'Szótő, 받침 és szófajok',
@@ -390,6 +407,16 @@ const RULES: Omit<BasicRule, 'id'>[] = [
   {
     title: 'Beszédszintek, amelyekkel a könyv dolgozik',
     content: [simpleTable(['Stílus', 'Kijelentés', 'Kérdés', 'Mikor', 'Tanultuk'], speechRows)],
+  },
+  {
+    title: 'Főnévképzés: -(으)ㅁ és -기',
+    content: [
+      paragraph`A ${bold('-(으)ㅁ')} igéből és melléknévből főnevet képez. ${bold('Magánhangzós tő után')} ㅁ (${korean('자다 → 잠')}), ${bold('mássalhangzós tő után')} 음 (${korean('웃다 → 웃음')}). Az ${bold('ㄹ-tő')} ㄹ-je megmarad, és az ㅁ mellé kerül a 받침-ba (${korean('살다 → 삶')}). Nem tiszteleti alak, a jelentése semleges.`,
+      simpleTable(['Szó', '-(으)ㅁ főnév'], nominalizerRows),
+      paragraph`Írott, tömör stílusban (hirdetmény, jegyzet, űrlap) mondatvégként is áll: ${korean('내일 수업 없음')} „holnap nincs óra”, ${korean('확인했음')} „ellenőrizve”.`,
+      paragraph`A nyelvtani szerkezetekben a ${bold('-기')} a főnévképző: ${korean('-기 전에')} (${reference('1B-10-1')}), ${korean('-기로 하다')} (${reference('2A-04-1')}), ${korean('-기가 좋다')} (${reference('2A-05-1')}), ${korean('-기 때문에')} (${reference('2B-09-1')}). A ${korean('-(으)ㅁ')} inkább kész szavakat és írott alakokat ad.`,
+      mutedParagraph`A tankönyv a ${korean('-(으)ㅁ')}-et külön nyelvtani pontként nem tanítja, a képzett szavak a szókincsben fordulnak elő (${korean('잠, 꿈, 그림, 모임, 춤, 얼음')}); ez a pont saját kiegészítés.`,
+    ],
   },
 ];
 
