@@ -101,6 +101,9 @@ export default {
           references: [],
         },
       ],
+      note: [
+        paragraph`A ${korean('말씀')} önálló szó, nem a ${korean('말하다')}-ból képzett alak, ezért szópárként kell megtanulni, mint a ${korean('성함')}-t vagy a ${korean('진지')}-t. Két irányban használjuk: ${bold('tiszteleti')}, ha a tisztelt személy szaváról van szó (${korean('선생님 말씀, 말씀하시다')}), és ${bold('szerény')}, ha a saját szavunkat mondjuk neki (${korean('말씀드리다')}, ${reference('honorific-category-4', 'Szerény alakok')}).`,
+      ],
     },
     {
       hungarian: 'Igék és melléknevek',
