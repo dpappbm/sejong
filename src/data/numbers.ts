@@ -134,6 +134,7 @@ const sinoCounterRows = (
     ['원', 'von (pénz)', '오천 원', 'ötezer von'],
     ['층', 'szint, emelet', '이 층', 'második szint (nálunk első emelet)'],
     ['번', 'sorszám', '삼 번', 'hármas szám'],
+    ['회', 'alkalom (hivatalosabb); rész, forduló', '이 회', 'kétszer; 2. rész'],
     ['호', 'szoba-, ajtószám', '백일 호', '101-es szoba'],
     ['쪽', 'oldal (könyvben)', '이십 쪽', 'huszadik oldal'],
     ['주년', 'évforduló', '일주년', 'első évforduló'],
@@ -562,9 +563,12 @@ const periodCount = (period: NumberElement, count: string): Text =>
     ? numberGlossedInRow(nativeNumber(`${period.content} ${count}`))
     : [numberGlossedInRow(period), ' ', numberGlossedInRow(nativeNumber(count))];
 
+/** "hetente kétszer" */
+const frequencyLabel = (hungarianPeriod: string, count: string) => `${hungarianPeriod} ${COUNTS[count]}`;
+
 /** One row per step: "hetente egyszer", "hetente kétszer" … */
 const frequencyRows = (hungarianPeriod: string, period: NumberElement, ...counts: string[]): Text[][] =>
-  counts.map(count => [`${hungarianPeriod} ${COUNTS[count]}`, periodCount(period, count)]);
+  counts.map(count => [frequencyLabel(hungarianPeriod, count), periodCount(period, count)]);
 
 const frequencyTableRows: Text[][] = [
   ...frequencyRows('naponta', nativeNumber('하루에'), '한 번', '두 번', '세 번'),
@@ -590,6 +594,20 @@ const everyFewDaysRows: Text[][] = (
   hungarian,
   [periodCount(nativeNumber(native), '한 번'), note],
   periodCount(sinoNumber(sino), '한 번'),
+]);
+
+/** The compact form with 회 beside the everyday one: "주 2회" ↔ "일주일에 두 번". */
+const compactFrequencyRows: Text[][] = (
+  [
+    ['hetente', '주 2회', sinoNumber('일주일에'), '두 번', ''],
+    ['havonta', '월 1회', nativeNumber('한 달에'), '한 번', ''],
+    ['évente', '연 2회', sinoNumber('1년에'), '두 번', ''],
+    ['naponta', '1일 3회', nativeNumber('하루에'), '세 번', ' (gyógyszeren)'],
+  ] as [string, string, NumberElement, string, string][]
+).map(([hungarianPeriod, compact, period, count, note]) => [
+  [frequencyLabel(hungarianPeriod, count), note],
+  numberGlossedInRow(sinoNumber(compact)),
+  periodCount(period, count),
 ]);
 
 // ---------- 12. quantity ----------
@@ -873,6 +891,9 @@ const cards: [id: NumbersCard['id'], title: string, content: Content][] = [
       simpleTable(['Magyarul', 'Koreaiul'], frequencyTableRows),
       paragraph`${bold('Néhány naponta')} két út van: minden napszámnak saját koreai szava van (${nativeNumber('이틀')}, ${nativeNumber('사흘')} …), de nagyjából 3 naptól a beszédben a kínai eredetű alak (${sinoNumber('3일')}, ${sinoNumber('4일')} …) a gyakoribb. Külön szó: ${korean('격일로')} „minden második nap”.`,
       simpleTable(['Magyarul', 'Koreai eredetű napszóval', 'Kínai eredetű számmal'], everyFewDaysRows),
+      paragraph`${bold('Tömör, hivatalosabb alak')}: időszak + kínai eredetű szám + ${korean('회')} („alkalom”), ${korean('에')} nélkül. Írásban (órarend, hirdetés, gyógyszer, űrlap) és formálisabb beszédben (interjú, hír, munkahely, orvos) egyaránt él. Hétköznapi beszédben gyakoribb a ${korean('번')}-os alak; a kettő keveredhet is: ${sinoNumber('일주일에 2회')}.`,
+      simpleTable(['Magyarul', 'Tömör alak', 'Hétköznapi alak'], compactFrequencyRows),
+      paragraph`A ${korean('회')} a ${korean('번')} kínai eredetű párja, ezért kínai eredetű számmal áll: ${sinoNumber('2회')}, nem ${korean('두 회')}. Napokat számolva ${korean('일')} jár: ${sinoNumber('주 5일 근무')} „heti ötnapos munka”. Ugyanez a ${korean('회')} van a sorozatok részeiben (${sinoNumber('드라마 1회')} „a sorozat 1. része”) és a ${sinoNumber('일회용')} „eldobható” szóban.`,
       list(
         text`${bold('마다')} (${reference('2A-03-1')}): ${sinoNumber('2주마다')} „két hetente”, ${nativeNumber('세 시간마다')} „háromóránként”, ${sinoNumber('10분마다')} „tízpercenként”.`,
         text`${bold('매')} + időszak: ${korean('매일')} „minden nap” (${reference('lesson-1A-7', '1A 7. lecke')}), ${korean('매주')} „minden héten”, ${korean('매달')} „minden hónapban”, ${korean('매년')} „minden évben”; ${korean('격주로')} „minden második héten”.`,
@@ -883,6 +904,11 @@ const cards: [id: NumbersCard['id'], title: string, content: Content][] = [
         [text`${sinoNumber('2주에')} ${nativeNumber('한 번')} 머리를 잘라요.`, 'Kéthetente vágatok hajat.'],
         [text`부모님께 ${nativeNumber('한 달에 두 번')}쯤 전화해요.`, 'A szüleimet havonta nagyjából kétszer hívom.'],
         [text`버스가 ${sinoNumber('10분마다')} 와요.`, 'A busz tízpercenként jön.'],
+        [text`저는 ${sinoNumber('주 2회')} 정도 운동합니다.`, 'Hetente nagyjából kétszer sportolok.'],
+        [
+          text`이 약은 ${sinoNumber('1일 3회')} 식후에 드세요.`,
+          'Ezt a gyógyszert naponta háromszor, étkezés után vegye be.',
+        ],
       ]),
     ],
   ],
