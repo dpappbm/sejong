@@ -155,7 +155,7 @@
     "십구": { "F1": { "speed": 1.05 } },
     "이십": { "M2": { "method": "period", "speed": 0.8 } },
     "팔십": { "M2": { "method": "period", "speed": 0.9 } },
-    "몇": { "F5": { "method": "carrier", "speed": 0.8 } },
+    "몇": { "F5": { "method": "period", "speed": 0.9 } },
     "식당": { "F1": { "speed": 1.05 }, "F5": { "speed": 0.9 } },
     "주스": { "F5": { "speed": 0.9 }, "M4": { "speed": 0.9 } }
   }
