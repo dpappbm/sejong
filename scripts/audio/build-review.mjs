@@ -1,8 +1,10 @@
 // Builds three local pages from the generated sound files in scripts/audio/work/: index.html with every text of the
 // book, review.html with the takes the measurements find suspicious, and pronunciation.html with the examples of the
 // pronunciation boxes, which have to be said exactly as the book expects. With --select also selection.html with the
-// chosen texts, after a fix. Not part of the site. Every page keeps its own ratings.
+// chosen texts, after a fix. Not part of the site. Every page keeps its own ratings, each for one take: a regenerated
+// file starts unrated, and a page forgets the ratings of the takes it no longer shows.
 // Usage: npm run audio:review -- --book 3A [--select "하나, 한" --select "읽다@F5,M2" …]
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 
@@ -58,8 +60,14 @@ const cells = new Map();
 for (const voice of Object.keys(voices)) {
   for (const text of texts) {
     const entry = manifest[voice]?.[text.id];
-    if (!entry || !existsSync(new URL(`${voice}/${text.id}.mp3`, audio))) missing.push(`${voice}: ${text.spoken}`);
-    else cells.set(`${voice}-${text.id}`, { ...entry, suspicions: suspicions(entry) });
+    const file = new URL(`${voice}/${text.id}.mp3`, audio);
+    if (!entry || !existsSync(file)) missing.push(`${voice}: ${text.spoken}`);
+    else
+      cells.set(`${voice}-${text.id}`, {
+        ...entry,
+        suspicions: suspicions(entry),
+        take: createHash('sha256').update(readFileSync(file)).digest('hex').slice(0, 8),
+      });
   }
 }
 
@@ -67,8 +75,8 @@ for (const voice of Object.keys(voices)) {
 const heard = (voice, entry) => (entry.method === 'dialogue' ? entry.items.map(item => item.voice).join(' + ') : voice);
 const play = (voice, text, entry) =>
   `<button class="play" data-src="../../../public/audio/${voice}/${text.id}.mp3" aria-label="${escape(text.spoken)} – ${voice}">▶ ${heard(voice, entry)}</button>`;
-const rate = (voice, text) => {
-  const key = `${voice}-${text.id}`;
+const rate = (voice, text, entry) => {
+  const key = `${voice}-${text.id}-${entry.take}`;
   return `<div class="rating">${RATINGS.map(
     ([value, label]) =>
       `<button class="rate" data-key="${key}" data-value="${value}" aria-pressed="false">${label}</button>`
@@ -79,7 +87,7 @@ const rate = (voice, text) => {
 const cell = (voice, text) => {
   const entry = cells.get(`${voice}-${text.id}`);
   if (!entry) return '<td class="none">nincs</td>';
-  return `<td>${play(voice, text, entry)}${entry.suspicions.length ? `<small>${entry.suspicions.join(', ')}</small>` : ''}${rate(voice, text)}</td>`;
+  return `<td>${play(voice, text, entry)}${entry.suspicions.length ? `<small>${entry.suspicions.join(', ')}</small>` : ''}${rate(voice, text, entry)}</td>`;
 };
 const heading = text => {
   const use = text.uses[0];
@@ -120,6 +128,8 @@ const audio = new Audio();
 let current;
 let saved = {};
 try { saved = JSON.parse(localStorage.getItem(storageKey) ?? '{}'); } catch {}
+const shown = new Set([...document.querySelectorAll('.note')].map(input => input.dataset.key));
+saved = Object.fromEntries(Object.entries(saved).filter(([key]) => shown.has(key)));
 const status = document.getElementById('status');
 const rated = () => Object.entries(saved).filter(([, entry]) => entry.rating || entry.note);
 const stop = () => { audio.pause(); current?.classList.remove('playing'); current = null; };
