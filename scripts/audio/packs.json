@@ -35,33 +35,33 @@
     {
       "book": "1B",
       "voice": "F1",
-      "file": "1B-F1-478c1edf97ea.tar",
-      "sha256": "478c1edf97ea1fa676f6035a5461db4d3c07b3dbeec6ef2f1ef7d9a0392c07b7",
-      "bytes": 3957248,
+      "file": "1B-F1-99d533eabdca.tar",
+      "sha256": "99d533eabdca441f7184abeb8b07bcbf72a87097f35240edb73387ad0953470a",
+      "bytes": 3948544,
       "sounds": 411
     },
     {
       "book": "1B",
       "voice": "F5",
-      "file": "1B-F5-674c089daf77.tar",
-      "sha256": "674c089daf77a0a86e32375227ddd584d98ea9966feae212c272aa4471856fd7",
-      "bytes": 4161536,
+      "file": "1B-F5-143e28afc4b5.tar",
+      "sha256": "143e28afc4b520f9033e37c1824abd9490ae5e68e1790274086210df91450497",
+      "bytes": 4181504,
       "sounds": 411
     },
     {
       "book": "1B",
       "voice": "M2",
-      "file": "1B-M2-28ce7aa859e4.tar",
-      "sha256": "28ce7aa859e4cb40ac05093ae16676bd69ce637fe919226d69532c6e1ba50c3f",
-      "bytes": 3750400,
+      "file": "1B-M2-123659044a4b.tar",
+      "sha256": "123659044a4b125beaee0bac952bff4833d2475f2f958bdc1e1835d0af6e447b",
+      "bytes": 3725824,
       "sounds": 411
     },
     {
       "book": "1B",
       "voice": "M4",
-      "file": "1B-M4-d4fe29f6e83b.tar",
-      "sha256": "d4fe29f6e83b4b16b331488231351b33c40dff4fc3ececb14ac25b8fc54ef527",
-      "bytes": 3977216,
+      "file": "1B-M4-f0a82e630151.tar",
+      "sha256": "f0a82e630151e97704a4c29c71b2a384f97cbbdef67d614d51e22c64795f74a5",
+      "bytes": 3972608,
       "sounds": 411
     },
     {
@@ -171,9 +171,9 @@
     {
       "book": "3B",
       "voice": "F5",
-      "file": "3B-F5-a5397ea70dc2.tar",
-      "sha256": "a5397ea70dc23d4caa90584ad60eaed86fe54793bfc28e436f2764e1b264eea8",
-      "bytes": 5122048,
+      "file": "3B-F5-46ef56904576.tar",
+      "sha256": "46ef569045768f37ccaf85256ebb62f8424237e1bed9899f12b86ff73a362705",
+      "bytes": 5123072,
       "sounds": 400
     },
     {
@@ -187,9 +187,9 @@
     {
       "book": "3B",
       "voice": "M4",
-      "file": "3B-M4-495339600b77.tar",
-      "sha256": "495339600b77ca7b61bc5acd544e01847d53c5aa6dae6e911b5edc2b87de2283",
-      "bytes": 4922880,
+      "file": "3B-M4-328027946b92.tar",
+      "sha256": "328027946b928a753b36bc48aa59cdd9cf55c862d986527200a2524a139cdf9d",
+      "bytes": 4924416,
       "sounds": 400
     }
   ]
