@@ -208,6 +208,18 @@
     "넓다": { "F1": { "speed": 1.05 }, "F5": { "speed": 0.8 }, "M4": { "speed": 0.9 } },
     "높다": { "F1": { "speed": 1.05 } },
     "점원": { "F5": { "speed": 0.9 } },
-    "손님": { "F1": { "method": "plain", "speed": 1.05, "seed": 1 }, "F5": { "speed": 0.9 } }
+    "손님": { "F1": { "method": "plain", "speed": 1.05, "seed": 1 }, "F5": { "speed": 0.9 } },
+    "이쪽으로 오세요.": { "M4": { "speed": 0.8 } },
+    "저는 그 사람을 좋은 친구로 생각해요.": { "M2": { "speed": 0.85 } },
+    "제 어머니는 고등학교에서 선생님으로 일해요.": { "F1": { "speed": 0.85 }, "M2": { "speed": 0.85 } },
+    "방향": { "F5": { "speed": 0.9 } },
+    "건물": { "F5": { "speed": 0.9 } },
+    "쯤": { "F1": { "method": "period", "speed": 0.9 } },
+    "시청": {
+      "F1": { "method": "carrier", "speed": 0.9 },
+      "F5": { "method": "plain", "speed": 0.9, "seed": 1 },
+      "M4": { "speed": 0.8 },
+      "M2": { "method": "carrier", "speed": 0.9 }
+    }
   }
 }
