@@ -140,8 +140,8 @@
       "M2": { "method": "plain", "speed": 0.7, "seed": 3 }
     },
     "읽다": { "F5": { "method": "plain", "speed": 0.8, "seed": 5 } },
-    "십삼": { "F5": { "method": "plain", "speed": 0.9, "seed": 1 } },
-    "저는 회사원이에요.": { "F1": { "method": "plain", "speed": 0.8, "seed": 3 } },
+    "십삼": { "F5": { "method": "plain", "speed": 0.9, "seed": 1 }, "M4": { "speed": 0.9 } },
+    "저는 회사원이에요.": { "F1": { "speed": 0.75 } },
     "제 이름은 안나예요.": { "F5": { "method": "plain", "speed": 0.7, "seed": 5 } },
     "셋": { "M4": { "method": "carrier", "speed": 0.9, "seed": 5 } },
     "세": { "M4": { "method": "plain", "speed": 0.9, "seed": 3 } },
@@ -149,6 +149,14 @@
     "학생": { "F5": { "speed": 0.9 } },
     "나": { "F1": { "speed": 1.05 } },
     "씨": { "F1": { "speed": 0.9 } },
-    "저는 학생이에요. 아버지께서는 회사원이세요.": { "M2": { "speed": 0.8 } }
+    "저는 학생이에요. 아버지께서는 회사원이세요.": { "M2": { "speed": 0.8 } },
+    "십칠": { "F1": { "speed": 1.05 }, "F5": { "speed": 0.9 }, "M4": { "speed": 0.9 }, "M2": { "speed": 0.9 } },
+    "십팔": { "F1": { "speed": 1.05 } },
+    "십구": { "F1": { "speed": 1.05 } },
+    "이십": { "M2": { "method": "period", "speed": 0.8 } },
+    "팔십": { "M2": { "method": "period", "speed": 0.9 } },
+    "몇": { "F5": { "method": "carrier", "speed": 0.8 } },
+    "식당": { "F1": { "speed": 1.05 }, "F5": { "speed": 0.9 } },
+    "주스": { "F5": { "speed": 0.9 }, "M4": { "speed": 0.9 } }
   }
 }
