@@ -79,7 +79,11 @@
       "F5": { "method": "plain", "speed": 0.7, "seed": 3 },
       "M2": { "method": "plain", "speed": 0.7, "seed": 3 }
     },
-    "감기에 걸렸어요. 집에서 푹 쉬어야 돼요.": { "F1": { "speed": 0.8 } },
+    "감기에 걸렸어요. 집에서 푹 쉬어야 돼요.": {
+      "F1": { "speed": 0.8 },
+      "M4": { "speed": 0.85 },
+      "M2": { "speed": 0.85 }
+    },
     "선생님께 도와 달라고 말씀드렸어요.": { "F1": { "method": "plain", "speed": 0.75, "seed": 3 } },
     "한국어능력시험": { "M2": { "method": "plain", "speed": 0.7, "seed": 2 } },
     "한국 영화 괴물을 좋아해요.": { "F1": { "method": "plain", "speed": 0.75, "seed": 3 } },
@@ -241,6 +245,12 @@
     "유명하다": { "M4": { "speed": 0.8 }, "M2": { "speed": 0.8 } },
     "작년": { "F5": { "speed": 0.9 } },
     "참": { "F1": { "method": "carrier", "speed": 0.9 } },
-    "가게가 정말 많았어요.": { "M4": { "method": "plain", "speed": 0.75, "seed": 4 } }
+    "가게가 정말 많았어요.": { "M4": { "method": "plain", "speed": 0.75, "seed": 4 } },
+    "신체": { "F1": { "speed": 1.05 }, "F5": { "method": "carrier", "speed": 0.9 } },
+    "증상": { "F1": { "method": "carrier", "speed": 0.9 }, "F5": { "method": "carrier", "speed": 0.9 } },
+    "손": { "F1": { "speed": 1.05 } },
+    "감기": { "F5": { "speed": 0.9 } },
+    "콧물": { "F5": { "speed": 0.9 } },
+    "약을 먹어야 돼요?": { "M2": { "method": "plain", "speed": 0.7, "seed": 2 } }
   }
 }
