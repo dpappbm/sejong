@@ -1,5 +1,6 @@
-// The checks shared by the chapters of cards ("Számok", "Végződések").
+// The checks shared by the chapters of cards ("Számok", "Végződések"), and the tags of all content cards.
 import { describe, expect, it } from 'vitest';
+import { basicRules } from '../../src/data/basics';
 import { endingsCards, endingsIntro } from '../../src/data/endings';
 import { numbersCards, numbersIntro } from '../../src/data/numbers';
 import type { ContentCard } from '../../src/data/types';
@@ -41,5 +42,14 @@ describe.each(CARD_CHAPTERS)('%s chapter', (_name, cards, intro) => {
       block.kind === 'list' ? block.items : 'content' in block ? block.content : []
     );
     expect(unlinkedMentions('introduction', texts)).toEqual([]);
+  });
+});
+
+describe('tags of the content cards', () => {
+  it('are not repeated on a card', () => {
+    const repeated = [...basicRules, ...numbersCards, ...endingsCards].filter(
+      ({ tags = [] }) => new Set(tags).size !== tags.length
+    );
+    expect(repeated.map(card => card.id)).toEqual([]);
   });
 });

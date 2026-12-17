@@ -12,7 +12,8 @@ import pronunciation from '../../src/data/pronunciation';
 import type { ReferenceId } from '../../src/data/types';
 import { hrefOf, lessonId, LESSONS } from '../../src/lib/content';
 import { allTargets, honorificCategoryId, referencesFrom, relatedTo } from '../../src/lib/references';
-import { TAG_IDS, tagReferenceId } from '../../src/lib/tags';
+import { tagReferenceId } from '../../src/data/tags';
+import { TAG_IDS } from '../../src/lib/tags';
 
 const container = await AstroContainer.create();
 const cards: { id: ReferenceId; html: string }[] = [];

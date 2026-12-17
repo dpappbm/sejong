@@ -1,9 +1,6 @@
 // Lookups of the tags of the grammar points (src/data/tags.ts): their order and points.
-import { groupOf, TAG_GROUPS, TAGS, tagSlug, type TagGroup, type TagId } from '../data/tags';
+import { groupOf, TAG_GROUPS, TAGS, tagReferenceId, tagSlug, type TagGroup, type TagId } from '../data/tags';
 import { BOOKS, LESSONS, type BookCode, type PointInfo } from './content';
-
-/** The global id of a tag, e.g. "tag-verb"; it leads to the page of the tag (/tags/word-class/verb/). */
-export const tagReferenceId = (tag: TagId) => `tag-${tag}` as const;
 
 export const TAG_IDS = Object.keys(TAGS) as TagId[];
 const TAG_ORDER: TagId[] = TAG_GROUPS.flatMap(group => group.tags);

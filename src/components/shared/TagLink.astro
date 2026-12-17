@@ -1,0 +1,22 @@
+---
+// A tag as a small coloured badge linking to the page of the tag: in the header of a point, under the title of a chapter
+// card and in a text.
+import { groupOf, tagReferenceId, TAGS, type TagId } from '../../data/tags';
+import Reference from '../text/Reference.astro';
+
+interface Props {
+  tag: TagId;
+  /** A tag of a point that shows only with the point's toggle button. */
+  extra?: boolean;
+}
+
+const { tag, extra = false } = Astro.props;
+---
+
+<Reference
+  to={tagReferenceId(tag)}
+  class:list={['tag-link', 'tag', groupOf(tag).id, { 'extra-tag': extra }]}
+  title={TAGS[tag].description}
+>
+  {TAGS[tag].label}
+</Reference>

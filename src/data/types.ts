@@ -154,6 +154,8 @@ export interface ContentCard {
   content: Content;
   /** Related points that the content does not link to. */
   references?: ReferenceId[];
+  /** The tags of the card's subject, shown under its title. */
+  tags?: TagId[];
 }
 export interface BasicRule extends ContentCard {
   id: RuleId;

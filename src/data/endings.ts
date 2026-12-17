@@ -13,6 +13,7 @@ import {
   paragraph,
   reference,
   simpleTable,
+  tagReference,
   text,
   translation,
   warning,
@@ -21,6 +22,7 @@ import {
   type Text,
 } from '../lib/richText';
 import type { BookCode } from '../lib/content';
+import { TAG, type TagId } from './tags';
 import type { EndingsCard, PointId } from './types';
 
 // ---------- helpers ----------
@@ -69,7 +71,7 @@ const formCell = (form: string, hungarian: string, lessons: Text = NOT_TAUGHT): 
 // ---------- introduction ----------
 export const endingsIntro: Content = [
   paragraph`A koreai mondat végén álló végződés (${korean('종결 어미')}) egyszerre két dolgot mond meg: a ${bold('beszédszintet')} (kinek beszélek, mennyire udvariasan) és a ${bold('mondatfajtát')} (kijelentés, kérdés, felszólítás, javaslat). Sok végződés ezen felül ${bold('árnyalatot')} is ad: rácsodálkozást, magyarázatot, szándékot vagy felidézett élményt.`,
-  paragraph`Itt a könyvek (1A–4B) mondatzáró végződései vannak, csoportosítva és összehasonlítva. A táblázatok „Lecke” oszlopa a végződést tanító nyelvtani pontra visz. Ahol „${NOT_TAUGHT}” áll, azt a végződést a tankönyv nem tanítja külön pontként, csak előfordul egy magyarázatban, példában vagy szövegben.`,
+  paragraph`Itt a könyvek (1A–4B) mondatzáró végződései vannak, csoportosítva és összehasonlítva. A táblázatok „Lecke” oszlopa a végződést tanító nyelvtani pontra visz. Ahol „${NOT_TAUGHT}” áll, azt a végződést a tankönyv nem tanítja külön pontként, csak előfordul egy magyarázatban, példában vagy szövegben. Az oldal az ilyen végződést tanító pontokat a ${tagReference(TAG.sentenceEnding)} címkével jelöli.`,
   mutedParagraph`A kötő végződések (${korean('-고, -아서, -는데, -(으)면')} …) a leckéknél és a „Rokon szerkezetek” dobozokban vannak. A beszédszintek rövid táblázata: ${reference('rule-8')}`,
 ];
 
@@ -171,7 +173,7 @@ const statement: Content = [
   ),
   list(
     text`A ${korean('-습니다')} és a ${korean('-아요/어요')} jelentése ugyanaz, csak a helyzet más. Bemutatkozás, prezentáció, ügyfél: ${korean('합쇼체')}; ugyanaz az ember a kávészünetben már ${korean('해요체')}-t használ. Egy beszéden belül is keveredhet: formális nyitás, udvarias folytatás.`,
-    text`${warning('A -는다 a beszédben tegező')} és kicsit kategorikus („megyek, és kész”), udvarias helyzetben nem használjuk. Írásban (napló, esszé, beszámoló) viszont ez a semleges stílus.`
+    text`${warning('A -는다 a beszédben tegező')} és kicsit kategorikus („megyek, és kész”), udvarias helyzetben nem használjuk. Írásban (napló, esszé, beszámoló) viszont ez a semleges stílus (${tagReference(TAG.written)}).`
   ),
 ];
 
@@ -368,7 +370,7 @@ const intention: Content = [
     formRow('갈까 해요', 'Lehet, hogy elmegyek.', 'még bizonytalan'),
   ]),
   list(
-    text`${warning('A -(으)ㄹ게요 csak a saját cselekvésemről szól')}, és kérdés sem lehet: ${korean('친구가 갈게요')} és ${korean('갈게요?')} helytelen. Kérdésben: ${korean('갈래요?')} „Van kedved menni?”, ${korean('갈 거예요?')} „Mész?”.`,
+    text`${warning('A -(으)ㄹ게요 csak a saját cselekvésemről szól')} (${tagReference(TAG.firstPerson)}), és kérdés sem lehet: ${korean('친구가 갈게요')} és ${korean('갈게요?')} helytelen. Kérdésben: ${korean('갈래요?')} „Van kedved menni?”, ${korean('갈 거예요?')} „Mész?”.`,
     text`Udvariasabb kérdés a másik szándékára: ${korean('-(으)시겠어요?')} (${korean('커피 드시겠어요?')} „Parancsol kávét?”), lásd: ${reference('2B-01-1')}.`
   ),
 ];
@@ -529,7 +531,7 @@ const questionFunctions: Content = [
     ),
   ]),
   list(
-    text`${warning('A -(으)ㄹ까요? két jelentése')}: ha a beszélő (vagy mi) cselekszünk, javaslat vagy felajánlás; ha más vagy az időjárás, találgatás. A válasz is más: javaslatra ${korean('-아요/어요')} („menjünk”), találgatásra ${korean('-(으)ㄹ 거예요')} vagy ${korean('-(으)ㄹ 것 같아요')}.`,
+    text`${warning('A -(으)ㄹ까요? két jelentése')}: ha a beszélő (vagy mi) cselekszünk, javaslat vagy felajánlás (${tagReference(TAG.suggestion)}); ha más vagy az időjárás, találgatás (${tagReference(TAG.supposition)}). A válasz is más: javaslatra ${korean('-아요/어요')} („menjünk”), találgatásra ${korean('-(으)ㄹ 거예요')} vagy ${korean('-(으)ㄹ 것 같아요')}.`,
     text`${bold('Felajánlás vagy kérés')}: ${korean('도와 줄까요?')} „Segítsek?” (én teszem), ${korean('도와 줄래요?')} „Segítenél?” (te teszed).`,
     text`A ${korean('-지요?')} biztos tényre kérdez rá, amit a másik is tud; a ${korean('-지 않아요?')} a saját véleményemhez kér egyetértést.`,
     text`A ${korean('-냐면')} (${reference('4A-05-1')}) a saját kérdésemet ismétli meg, mielőtt válaszolok: ${korean('왜 늦었냐면 길이 막혔거든요.')} „Hogy miért késtem? Mert dugó volt.”`
@@ -537,7 +539,7 @@ const questionFunctions: Content = [
 ];
 
 const command: Content = [
-  paragraph`Felszólítás csak igével lehet. Melléknévvel a ${korean('-(으)세요')} tiszteleti kijelentés: ${korean('예쁘세요')} „szép (Ön)”, nem „legyen szép!”. A táblázat a legudvariasabbtól halad a legközvetlenebbig.`,
+  paragraph`Felszólítás csak igével lehet (${tagReference(TAG.verb)}). Melléknévvel a ${korean('-(으)세요')} tiszteleti kijelentés: ${korean('예쁘세요')} „szép (Ön)”, nem „legyen szép!”. A táblázat a legudvariasabbtól halad a legközvetlenebbig.`,
   endingTable([
     endingRow(
       '-(으)십시오',
@@ -646,7 +648,7 @@ const ra: Content = [
   list(
     text`${korean('-자')}: közvetlenül a szótőhöz járul, a tő ${bold('sosem változik')}.`,
     text`${korean('-아/어라')}: úgy képződik, mint a ${korean('-아/어요')} (a ${korean('요')} helyére ${korean('라')} kerül), ezért a rendhagyó igék töve változik (${reference('rule-5')}).`,
-    text`${korean('-(으)라')} (idézett és írott felszólítás): mássalhangzó után ${korean('-으라')}, magánhangzó és ㄹ után ${korean('-라')}.`
+    text`${korean('-(으)라')} (idézett és írott felszólítás, ${tagReference(TAG.reportedSpeech)} ${tagReference(TAG.written)}): mássalhangzó után ${korean('-으라')}, magánhangzó és ㄹ után ${korean('-라')}.`
   ),
   simpleTable(
     ['Szótári alak', '-자 „-junk”', '-아/어라 „-d!”', '-(으)라고 „hogy -jak”'],
@@ -921,23 +923,29 @@ const confusables: Content = [
   ),
 ];
 
-const cards: [id: EndingsCard['id'], title: string, content: Content][] = [
-  ['endings-overview', 'Áttekintés: beszédszint és mondatfajta', overview],
-  ['endings-statement', 'Kijelentés: az alapalakok', statement],
-  ['endings-surprise', 'Rácsodálkozás és felidézett tapasztalat', surprise],
-  ['endings-explanation', 'Magyarázat, ok és közös tudás', explanation],
-  ['endings-intention', 'Szándék, ígéret, elhatározás, megbánás', intention],
-  ['endings-question', 'Kérdések: alapalakok és a lágy kérdés', questions],
-  ['endings-question-functions', 'Kérdések, amelyek mást is tesznek', questionFunctions],
-  ['endings-command', 'Felszólítás és tiltás', command],
-  ['endings-suggestion', 'Javaslat: „csináljuk!”', suggestion],
-  ['endings-ra', 'A 라 végződés: 해라, 하자, 아니라', ra],
-  ['endings-quoted', 'Idézett rövid végződések: -대요, -래요, -재요, -냬요', quoted],
+const cards: [id: EndingsCard['id'], title: string, content: Content, tags?: TagId[]][] = [
+  ['endings-overview', 'Áttekintés: beszédszint és mondatfajta', overview, [TAG.speechLevel]],
+  ['endings-statement', 'Kijelentés: az alapalakok', statement, [TAG.speechLevel, TAG.tense, TAG.written, TAG.spoken]],
+  ['endings-surprise', 'Rácsodálkozás és felidézett tapasztalat', surprise, [TAG.discovery, TAG.experience]],
+  ['endings-explanation', 'Magyarázat, ok és közös tudás', explanation, [TAG.reason]],
+  ['endings-intention', 'Szándék, ígéret, elhatározás, megbánás', intention, [TAG.intention, TAG.firstPerson]],
+  ['endings-question', 'Kérdések: alapalakok és a lágy kérdés', questions, [TAG.question]],
+  [
+    'endings-question-functions',
+    'Kérdések, amelyek mást is tesznek',
+    questionFunctions,
+    [TAG.question, TAG.suggestion, TAG.supposition],
+  ],
+  ['endings-command', 'Felszólítás és tiltás', command, [TAG.suggestion, TAG.permission]],
+  ['endings-suggestion', 'Javaslat: „csináljuk!”', suggestion, [TAG.suggestion]],
+  ['endings-ra', 'A 라 végződés: 해라, 하자, 아니라', ra, [TAG.suggestion, TAG.reportedSpeech, TAG.negation]],
+  ['endings-quoted', 'Idézett rövid végződések: -대요, -래요, -재요, -냬요', quoted, [TAG.reportedSpeech]],
   ['endings-confusables', 'Ne keverd össze: hasonló végződések', confusables],
 ];
 
-export const endingsCards: EndingsCard[] = cards.map(([id, title, content], index) => ({
+export const endingsCards: EndingsCard[] = cards.map(([id, title, content, tags], index) => ({
   id,
   title: `${index + 1}. ${title}`,
   content,
+  ...(tags && { tags }),
 }));

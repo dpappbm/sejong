@@ -1,6 +1,7 @@
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { describe, expect, it } from 'vitest';
 import Blocks from '../../src/components/text/Blocks.astro';
+import { TAG, tagReferenceId } from '../../src/data/tags';
 import { hrefOf, lessonPath, withBase } from '../../src/lib/content';
 import {
   bold,
@@ -21,6 +22,7 @@ import {
   referencesOf,
   simpleTable,
   sinoNumber,
+  tagReference,
   text,
   textsOf,
   warning,
@@ -41,6 +43,7 @@ describe('plainText', () => {
     expect(plainText(text`Lásd ${reference('3A-09-1')}, ${bold(korean('가다'))}`)).toBe('Lásd 3A 9. lecke, 가다');
     expect(plainText(text`가${lineBreak}나`)).toBe('가 나');
     expect(plainText(text`ad; ${warning('csak ha mi adunk')}`)).toBe('ad; ⚠ csak ha mi adunk');
+    expect(plainText(text`címke: ${tagReference(TAG.question)}`)).toBe('címke: kérdés');
   });
 });
 
@@ -135,6 +138,14 @@ describe('Blocks', () => {
     const blocks = [paragraph`${reference('1A-01-2')}`];
     expect(await render(blocks)).toContain('href="#point-2"');
     expect(await render(blocks, lessonPath('3A', 1))).toContain(`href="${hrefOf('1A-01-2')}"`);
+  });
+
+  it('shows a tag as a badge linking to the page of the tag, not as a reference', async () => {
+    const blocks = [paragraph`${tagReference(TAG.firstPerson)}`];
+    expect(await render(blocks)).toContain(
+      `class="tag-link tag restriction" href="${hrefOf(tagReferenceId(TAG.firstPerson))}"`
+    );
+    expect(referencesOf(blocks[0].kind === 'paragraph' ? blocks[0].content : '')).toEqual([]);
   });
 
   it('puts the Hungarian line under the Korean form', async () => {

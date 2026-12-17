@@ -61,6 +61,12 @@
   }
 }
 
+// the tags of a chapter card, under its title
+.card-tags {
+  margin: 0 0 10px;
+  line-height: 1.9;
+}
+
 // the button showing every tag of a grammar point ("…") and hiding them again ("×")
 .tag.tags-toggle {
   font-family: inherit;
