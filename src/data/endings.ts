@@ -112,7 +112,7 @@ const overview: Content = [
   list(
     text`Ismeretlen felnőttel a ${bold('해요체')} a biztos választás. A ${bold('합쇼체')} a hivatalos helyzeté: bemondás, prezentáció, hírek, ügyfélszolgálat, katonaság. A ${bold('반말')} és a ${bold('해라체')} csak közeli barátnak, fiatalabbnak szól.`,
     text`A ${korean('해요체')} és a ${korean('반말')} mind a négy mondatfajtában ugyanazt az alakot használja (${korean('가요, 가')}): a hanglejtés és a helyzet dönti el, kijelentés, kérdés, felszólítás vagy javaslat-e.`,
-    text`A ${korean('해라체')} kérdése a beszédben ${korean('-니?')} (kedvesebb, gyereknek, fiatalabbnak) vagy ${korean('-냐?')} (nyersebb, barátok közt); a ${korean('-냐')} alakot a könyv az idézésnél tanítja.`,
+    text`A ${korean('해라체')} kérdése a beszédben ${korean('-니?')} (${reference('3A-01-1')}; kedvesebb, gyereknek, fiatalabbnak) vagy ${korean('-냐?')} (nyersebb, barátok közt); a ${korean('-냐')} alakot a könyv az idézésnél tanítja: ${korean('-냐고 하다, -냬요')} (${reference('4A-03-2')}).`,
     text`A tiszteleti ${korean('-(으)시-')} (${reference('2B-03-1')}) bármelyik szinthez hozzájöhet: ${korean('가세요')} = ${korean('가 + 시 + 어요')}, ${korean('가십니까?')}, ${korean('가셔?')}`
   ),
 ];
