@@ -1,0 +1,7 @@
+---
+import CardChapterPage from '../components/layout/CardChapterPage.astro';
+import { endingsCards, endingsIntro } from '../data/endings';
+import { CHAPTER_PATHS } from '../lib/content';
+---
+
+<CardChapterPage path={CHAPTER_PATHS.endings} intro={endingsIntro} cards={endingsCards} />

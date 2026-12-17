@@ -32,8 +32,12 @@
   table.plain .korean {
     white-space: nowrap;
   }
+}
 
-  // sentence pairs of two contrasted patterns, one pattern per column; on mobile the pair is stacked
+// sentence pairs of two contrasted patterns, one pattern per column; on mobile the pair is stacked (in the own notes of
+// the points and in the cards of the numbers and endings chapters)
+.grammar-point-body > aside.own,
+.card-chapter {
   table.plain.comparison-table {
     table-layout: fixed;
 

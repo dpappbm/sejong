@@ -1,0 +1,34 @@
+---
+// The page of a chapter of cards ("Számok", "Végződések"): the heading with the contents, an introduction and the cards.
+import type { ContentCard as Card } from '../../data/types';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { chapterAt } from '../../lib/chapters';
+import type { Content } from '../../lib/richText';
+import ContentCard from '../shared/ContentCard.astro';
+import Blocks from '../text/Blocks.astro';
+import BackButton from './BackButton.astro';
+import ChapterHeading from './ChapterHeading.astro';
+import PageNavigation from './PageNavigation.astro';
+
+interface Props {
+  path: string;
+  intro: Content;
+  cards: Card[];
+}
+
+const { path, intro, cards } = Astro.props;
+const { title, description } = chapterAt(path);
+---
+
+<BaseLayout title={`${title} – 한국어 문법`} pageLabel={title} description={description}>
+  <BackButton />
+  <PageNavigation path={path} />
+  <section class="chapter-section card-chapter">
+    <ChapterHeading path={path} />
+    <Blocks content={intro} />
+    {cards.map(card => (
+      <ContentCard card={card} />
+    ))}
+  </section>
+  <PageNavigation path={path} />
+</BaseLayout>

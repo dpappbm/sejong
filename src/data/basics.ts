@@ -406,7 +406,10 @@ const RULES: Omit<BasicRule, 'id'>[] = [
   },
   {
     title: 'Beszédszintek, amelyekkel a könyv dolgozik',
-    content: [simpleTable(['Stílus', 'Kijelentés', 'Kérdés', 'Mikor', 'Tanultuk'], speechRows)],
+    content: [
+      simpleTable(['Stílus', 'Kijelentés', 'Kérdés', 'Mikor', 'Tanultuk'], speechRows),
+      paragraph`A felszólítás és a javaslat alakjai minden szinten, és a mondatzáró végződések árnyalatai: ${reference('endings-overview', 'Végződések')}.`,
+    ],
   },
   {
     title: 'Főnévképzés: -(으)ㅁ és -기',

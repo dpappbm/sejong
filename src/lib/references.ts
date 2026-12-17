@@ -1,11 +1,12 @@
-// The store of the links between points and the cards of the basic rules, honorific words and numbers. It is built once from the fields of the
+// The store of the links between points and the cards of the basic rules, honorific words, numbers and endings. It is built once from the fields of the
 // content files: every reference() in a text, every "uses" of an example and every "references" list connects the two
 // cards in both directions ("Kapcsolódó pontok" bar).
 import { basicRules } from '../data/basics';
 import honorifics from '../data/honorifics';
+import { endingsCards } from '../data/endings';
 import { numbersCards } from '../data/numbers';
 import type { ContentCard, CorrectIncorrect, HonorificCategory, ReferenceId } from '../data/types';
-import { POINTS_BY_ID, type PointInfo } from './content';
+import { CARD_CHAPTERS, POINTS_BY_ID, type PointInfo } from './content';
 import { exampleParts, exampleTexts, examplesOf, referencesOf, textsOf, type Content, type Text } from './richText';
 
 export interface ReferenceTarget {
@@ -18,6 +19,12 @@ export interface ReferenceTarget {
   /** true: the form is plain Hungarian text (not Korean). */
   plain?: boolean;
 }
+
+/** The cards of the chapters of cards, with the name of their chapter. */
+const CARD_CHAPTER_CARDS: [cards: ContentCard[], chapter: string][] = [
+  [numbersCards, 'Számok'],
+  [endingsCards, 'Végződések'],
+];
 
 // ---------- targets ----------
 export const honorificCategoryId = (index: number) => `honorific-category-${index + 1}` as const;
@@ -45,7 +52,7 @@ const targets = new Map<string, ReferenceTarget>(
     ...honorifics.categories.map((category, index) =>
       chapterTarget(honorificCategoryId(index), 'Tiszteleti szavak', honorificCategoryTitle(category, index))
     ),
-    ...numbersCards.map(card => chapterTarget(card.id, 'Számok', card.title)),
+    ...CARD_CHAPTER_CARDS.flatMap(([cards, chapter]) => cards.map(card => chapterTarget(card.id, chapter, card.title))),
   ].map(target => [target.id, target])
 );
 
@@ -111,7 +118,7 @@ export const referenceSources = (): ReferenceSource[] => [
   ...[...POINTS_BY_ID.values()].map(pointSource),
   ...basicRules.map(cardSource),
   ...honorifics.categories.map(honorificSource),
-  ...numbersCards.map(cardSource),
+  ...CARD_CHAPTER_CARDS.flatMap(([cards]) => cards.map(cardSource)),
 ];
 
 // ---------- graph ----------
@@ -125,7 +132,7 @@ const references = buildReferences(referenceSources());
 export const referencesFrom = (id: ReferenceId): ReferenceId[] => [...(references.get(id) ?? [])];
 
 // The chapters first, in the order of the menu, then the points.
-const CHAPTER_PREFIXES = ['rule-', 'honorific-category-', 'numbers-'];
+const CHAPTER_PREFIXES = ['rule-', 'honorific-category-', ...CARD_CHAPTERS.map(chapter => `${chapter}-`)];
 const orderOf = ({ id }: ReferenceTarget) => {
   const chapter = CHAPTER_PREFIXES.findIndex(prefix => id.startsWith(prefix));
   return (chapter < 0 ? CHAPTER_PREFIXES.length : chapter) + id;

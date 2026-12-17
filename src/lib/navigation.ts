@@ -1,4 +1,4 @@
-// The previous / next chain of the pages: home ← basic rules ↔ pronunciation ↔ honorific words ↔ numbers ↔ tags ↔ 1A book ↔
+// The previous / next chain of the pages: home ← basic rules ↔ pronunciation ↔ honorific words ↔ numbers ↔ endings ↔ tags ↔ 1A book ↔
 // 1A 1 … 1A last ↔ 1B book ↔ 1B 1 … 4B last → home. Each book page comes right before its first lesson.
 import { chapters } from './chapters';
 import { BOOKS, bookLabel, bookPath, bookTitle, lessonPath, lessonsOf } from './content';
