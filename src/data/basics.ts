@@ -24,6 +24,7 @@ import {
   type Text,
 } from '../lib/richText';
 import { fillHungarianPattern, lexiconEntry } from '../lib/translations';
+import { TAG } from './tags';
 import type { BasicRule } from './types';
 
 /** A Korean form with its Hungarian line, built from a {placeholder} pattern and the lexicon entry of dictionaryForm. */
@@ -314,6 +315,7 @@ const nominalizerRows = [
 const RULES: Omit<BasicRule, 'id'>[] = [
   {
     title: 'Szótő, 받침 és szófajok',
+    tags: [TAG.noun, TAG.verb, TAG.adjective],
     content: [
       paragraph`A szótári alak mindig ${bold('-다')} végű (${korean('가다, 먹다, 작다')}). A ragozáshoz a ${bold('-다')} elhagyásával kapott ${bold('szótő')} kell: ${korean('가다 → 가-')}, ${korean('먹다 → 먹-')}.`,
       paragraph`A legtöbb szabály azon múlik, hogy a tő utolsó szótagjának van-e ${bold('받침')}-ja (zárómássalhangzója): ${korean('가-')} magánhangzóra végződik, ${korean('먹-')} mássalhangzóra (ㄱ). Külön csoport az ${bold('ㄹ-tő')} (${korean('만들-, 살-')}), mert a ㄹ bizonyos végződések előtt kiesik.`,
@@ -356,6 +358,7 @@ const RULES: Omit<BasicRule, 'id'>[] = [
   },
   {
     title: 'A rendhagyó (불규칙) osztályok',
+    tags: [TAG.irregular],
     content: [
       paragraph`A rendhagyóság mindig csak ${bold('magánhangzóval kezdődő végződés előtt')} (${korean('-아/어, -(으)…')}) jelentkezik. Mássalhangzós végződés előtt (${korean('-고, -지만, -습니다')}) minden szó szabályos. A „Szabályos párja” oszlopban olyan szavak vannak, amelyek ugyanúgy végződnek, mégis szabályosak.`,
       list(
@@ -388,6 +391,7 @@ const RULES: Omit<BasicRule, 'id'>[] = [
   },
   {
     title: 'Partikulák: mássalhangzó vagy magánhangzó után',
+    tags: [TAG.particle],
     content: [
       simpleTable(
         ['Szerep', 'Mássalhangzó / magánhangzó után', 'pl. 책 (받침)', 'pl. 친구 (nincs 받침)', 'Tanultuk'],
@@ -399,6 +403,7 @@ const RULES: Omit<BasicRule, 'id'>[] = [
   },
   {
     title: 'Jelzői alakok (관형형) egy táblázatban',
+    tags: [TAG.modifier],
     content: [
       paragraph`Ige: ${bold('múlt -(으)ㄴ')}, ${bold('jelen -는')}, ${bold('jövő -(으)ㄹ')}. Melléknév: ${bold('jelen -(으)ㄴ')}. A ${korean('있다/없다')} (és ${korean('맛있다')} stb.) jelen időben ${bold('-는')}. Főnév: ${korean('-인')}. Rendhagyó szavaknál a rendhagyóság itt is érvényes (${korean('들은, 더운')}).`,
       simpleTable(['Szó', 'Szófaj', 'Múlt (ige)', 'Jelen', 'Jövő / feltételezés'], modifierRows),
@@ -406,7 +411,11 @@ const RULES: Omit<BasicRule, 'id'>[] = [
   },
   {
     title: 'Beszédszintek, amelyekkel a könyv dolgozik',
-    content: [simpleTable(['Stílus', 'Kijelentés', 'Kérdés', 'Mikor', 'Tanultuk'], speechRows)],
+    tags: [TAG.speechLevel],
+    content: [
+      simpleTable(['Stílus', 'Kijelentés', 'Kérdés', 'Mikor', 'Tanultuk'], speechRows),
+      paragraph`A felszólítás és a javaslat alakjai minden szinten, és a mondatzáró végződések árnyalatai: ${reference('endings-overview', 'Végződések')}.`,
+    ],
   },
   {
     title: 'Főnévképzés: -(으)ㅁ és -기',

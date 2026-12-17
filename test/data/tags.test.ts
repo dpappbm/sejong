@@ -1,9 +1,9 @@
 // The tags of the grammar points: the tag set, and the tags of each point against its texts and table.
 import { describe, expect, it } from 'vitest';
-import { groupOf, TAG, TAG_GROUPS, TAGS, type TagId } from '../../src/data/tags';
+import { groupOf, TAG, TAG_GROUPS, TAGS, tagReferenceId, type TagId } from '../../src/data/tags';
 import { wordRows } from '../../src/lib/conjugationTable';
 import { LESSONS, locate, POINTS_BY_ID, tagGroupPath, type PointInfo } from '../../src/lib/content';
-import { headerTags, pointsWithTag, sortedTags, TAG_IDS, tagReferenceId } from '../../src/lib/tags';
+import { headerTags, pointsWithTag, sortedTags, TAG_IDS } from '../../src/lib/tags';
 
 const points = LESSONS.flatMap(lesson => lesson.points);
 const WORD_CLASS_TAGS = TAG_GROUPS.find(group => group.id === 'word-class')!.tags;

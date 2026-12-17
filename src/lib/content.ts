@@ -114,8 +114,13 @@ export const CHAPTER_PATHS = {
   pronunciation: '/pronunciation/',
   honorifics: '/honorifics/',
   numbers: '/numbers/',
+  endings: '/endings/',
   tags: '/tags/',
 } as const;
+/** The chapters of cards whose card ids start with the chapter's name: "numbers-large" is #large on /numbers/. */
+export const CARD_CHAPTERS = ['numbers', 'endings'] as const;
+export type CardChapter = (typeof CARD_CHAPTERS)[number];
+const CARD_ID_PATTERN = new RegExp(`^(${CARD_CHAPTERS.join('|')})-(.+)$`);
 /** The page of a tag group, e.g. "/tags/restriction/"; /tags/ itself shows all the tags. */
 export const tagGroupPath = (group: TagGroup) => `${CHAPTER_PATHS.tags}${group.id}/`;
 /** The page of a tag, e.g. "/tags/restriction/no-past-before/". */
@@ -127,7 +132,7 @@ export interface Location {
   anchor: string;
 }
 
-/** The page and element of a global id (point, lesson, basic rule, pronunciation category, honorific category, tag). */
+/** The page and element of a global id (point, lesson, basic rule, pronunciation category, honorific category, card, tag). */
 export function locate(id: ReferenceId): Location | null {
   let match = POINT_ID_PATTERN.exec(id);
   if (match) return { path: lessonPath(match[1], Number(match[2])), anchor: `point-${match[3]}` };
@@ -136,7 +141,7 @@ export function locate(id: ReferenceId): Location | null {
   if ((match = /^pronunciation-(.+)$/.exec(id))) return { path: CHAPTER_PATHS.pronunciation, anchor: match[1] };
   if ((match = /^honorific-category-(\d+)$/.exec(id)))
     return { path: CHAPTER_PATHS.honorifics, anchor: `category-${match[1]}` };
-  if ((match = /^numbers-(.+)$/.exec(id))) return { path: CHAPTER_PATHS.numbers, anchor: match[1] };
+  if ((match = CARD_ID_PATTERN.exec(id))) return { path: CHAPTER_PATHS[match[1] as CardChapter], anchor: match[2] };
   if ((match = /^tag-(.+)$/.exec(id))) return { path: tagPath(match[1] as TagId), anchor: '' };
   return null;
 }

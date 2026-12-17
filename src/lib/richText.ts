@@ -1,5 +1,6 @@
 // The text of the content files, as data: a text is a string, an element (bold, Korean, link …) or a list of these,
 // and a longer content is a list of blocks (paragraph, list, table …). No HTML: components/text/ renders them.
+import { TAGS, type TagId } from '../data/tags';
 import type { Example, PointId, ReferenceId, RuleId } from '../data/types';
 import type { BookCode } from './content';
 import { readNumbers, type NumberSystem } from './koreanNumbers';
@@ -9,6 +10,7 @@ export type TextElement =
   | { kind: 'korean'; content: Text; glossedInRow?: boolean }
   | { kind: 'translation'; content: Text }
   | { kind: 'reference'; to: ReferenceId; label: string }
+  | { kind: 'tag'; tag: TagId }
   | { kind: 'warning'; content: Text }
   | { kind: 'lineBreak' }
   | NumberElement;
@@ -117,6 +119,9 @@ export function reference(to: ReferenceId, label?: string): TextElement {
   return { kind: 'reference', to, label: label ?? referenceLabel(to as PointId | RuleId) };
 }
 
+/** A tag as a badge in the text, linking to the page of the tag. It is not a reference: tags have no "Kapcsolódó pontok". */
+export const tagReference = (tag: TagId): TextElement => ({ kind: 'tag', tag });
+
 // ---------- blocks ----------
 export const paragraph = (strings: TemplateStringsArray, ...values: Text[]): Block => ({
   kind: 'paragraph',
@@ -157,6 +162,8 @@ export function flatText(value: Text, numberText: (element: NumberElement) => st
         return ' ';
       case 'reference':
         return part.label;
+      case 'tag':
+        return TAGS[part.tag].label;
       case 'number':
         return numberText(part);
       case 'warning':

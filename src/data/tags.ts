@@ -147,5 +147,7 @@ export const TAG_GROUPS: TagGroup[] = [
 
 const GROUP_OF = new Map(TAG_GROUPS.flatMap(group => group.tags.map(tag => [tag, group] as const)));
 export const groupOf = (tag: TagId): TagGroup => GROUP_OF.get(tag)!;
+/** The global id of a tag, e.g. "tag-verb"; it leads to the page of the tag (/tags/word-class/verb/). */
+export const tagReferenceId = (tag: TagId) => `tag-${tag}` as const;
 /** The address part of a tag, e.g. "no-past-before". */
 export const tagSlug = (tag: TagId) => tag.replace(/[A-Z]/g, letter => `-${letter.toLowerCase()}`);

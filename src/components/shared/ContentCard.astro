@@ -1,9 +1,10 @@
 ---
-// A collapsible card of the "Alapszabályok" and "Számok" chapters.
+// A collapsible card of the "Alapszabályok", "Számok" and "Végződések" chapters.
 import type { ContentCard } from '../../data/types';
 import { locate } from '../../lib/content';
 import DisclosureArrow from './DisclosureArrow.astro';
 import RelatedBar from './RelatedBar.astro';
+import TagLink from './TagLink.astro';
 import Blocks from '../text/Blocks.astro';
 
 interface Props {
@@ -18,6 +19,13 @@ const { card } = Astro.props;
     <DisclosureArrow />
     <h3 id={locate(card.id)!.anchor}>{card.title}</h3>
   </summary>
+  {card.tags && (
+    <p class="card-tags">
+      {card.tags.map(tag => (
+        <TagLink tag={tag} />
+      ))}
+    </p>
+  )}
   <Blocks content={card.content} />
   <RelatedBar id={card.id} />
 </details>

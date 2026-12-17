@@ -1,4 +1,4 @@
-// Chapter pages: basic rules, pronunciation, honorific words, numbers, tags.
+// Chapter pages: basic rules, pronunciation, honorific words, numbers, endings, tags.
 @use "mixins" as *;
 
 .chapter-badge {
@@ -166,4 +166,34 @@ h2.breadcrumb {
 .breadcrumb-separator {
   color: var(--muted);
   font-weight: 400;
+}
+
+// The chapters of cards (numbers, endings): lists and Korean forms in the cards.
+.card-chapter {
+  > ul,
+  details.card > ul {
+    margin: 6px 0;
+  }
+
+  .korean {
+    word-break: keep-all;
+  }
+
+  // The tables have to fit on a phone: their last column is as important as the first one.
+  @include mobile {
+    table.plain {
+      th {
+        white-space: normal;
+      }
+
+      th,
+      td {
+        padding: 6px;
+      }
+
+      .translation {
+        min-width: 0;
+      }
+    }
+  }
 }

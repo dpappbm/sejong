@@ -1,6 +1,7 @@
 ---
 import { hasDigit } from '../../lib/koreanNumbers';
 import { NUMBER_SYSTEM_LABELS, numberReading, type Text } from '../../lib/richText';
+import TagLink from '../shared/TagLink.astro';
 import Reference from './Reference.astro';
 
 interface Props {
@@ -15,6 +16,7 @@ const { content } = Astro.props;
 {typeof content === 'object' && 'kind' in content && (
   <>
     {content.kind === 'reference' && <Reference to={content.to}>{content.label}</Reference>}
+    {content.kind === 'tag' && <TagLink tag={content.tag} />}
     {content.kind === 'lineBreak' && <br />}
     {content.kind === 'bold' && (
       <b>

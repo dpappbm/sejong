@@ -1,7 +1,7 @@
 // Shapes of the content files in src/data. Content (explanations, translations) is Hungarian and Korean;
 // formatting and links are elements of the texts (lib/richText.ts), never HTML.
 import type { SampleSetName, Word, WordClass } from '../lib/conjugation';
-import type { BookCode } from '../lib/content';
+import type { BookCode, CardChapter } from '../lib/content';
 import type { Content, Text } from '../lib/richText';
 import type { TagId } from './tags';
 
@@ -11,13 +11,13 @@ type LessonNumber = '01' | '02' | '03' | '04' | '05' | '06' | '07' | '08' | '09'
 export type PointId = `${BookCode}-${LessonNumber}-${1 | 2}`;
 /** Global id of a basic rule, e.g. "rule-5". */
 export type RuleId = `rule-${number}`;
-/** Global id of a card of the "Számok" chapter, e.g. "numbers-large". */
-export type NumbersId = `numbers-${string}`;
+/** Global id of a card of a chapter of cards ("Számok", "Végződések"), e.g. "numbers-large", "endings-ra". */
+export type CardChapterId<Chapter extends CardChapter = CardChapter> = `${Chapter}-${string}`;
 /** Whatever a text can link to. */
 export type ReferenceId =
   | PointId
   | RuleId
-  | NumbersId
+  | CardChapterId
   | `lesson-${BookCode}-${number}`
   | `pronunciation-${string}`
   | `honorific-category-${number}`
@@ -146,20 +146,25 @@ export interface BookData {
   points: Point[];
 }
 
-// ---------- chapters of cards (basic rules, numbers) ----------
+// ---------- chapters of cards (basic rules, numbers, endings) ----------
 export interface ContentCard {
-  id: RuleId | NumbersId;
+  id: RuleId | CardChapterId;
   /** Numbered title, e.g. "5. A rendhagyó (불규칙) osztályok". */
   title: string;
   content: Content;
   /** Related points that the content does not link to. */
   references?: ReferenceId[];
+  /** The tags of the card's subject, shown under its title. */
+  tags?: TagId[];
 }
 export interface BasicRule extends ContentCard {
   id: RuleId;
 }
 export interface NumbersCard extends ContentCard {
-  id: NumbersId;
+  id: CardChapterId<'numbers'>;
+}
+export interface EndingsCard extends ContentCard {
+  id: CardChapterId<'endings'>;
 }
 
 // ---------- pronunciation ----------

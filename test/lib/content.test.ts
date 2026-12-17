@@ -6,12 +6,14 @@ import HonorificCategoryCard from '../../src/components/honorifics/HonorificCate
 import LessonPoint from '../../src/components/lessonpoint/LessonPoint.astro';
 import { basicRules } from '../../src/data/basics';
 import honorifics from '../../src/data/honorifics';
+import { endingsCards } from '../../src/data/endings';
 import { numbersCards } from '../../src/data/numbers';
 import pronunciation from '../../src/data/pronunciation';
 import type { ReferenceId } from '../../src/data/types';
 import { hrefOf, lessonId, LESSONS } from '../../src/lib/content';
 import { allTargets, honorificCategoryId, referencesFrom, relatedTo } from '../../src/lib/references';
-import { TAG_IDS, tagReferenceId } from '../../src/lib/tags';
+import { tagReferenceId } from '../../src/data/tags';
+import { TAG_IDS } from '../../src/lib/tags';
 
 const container = await AstroContainer.create();
 const cards: { id: ReferenceId; html: string }[] = [];
@@ -20,7 +22,7 @@ const render = async (id: ReferenceId, component: Parameters<typeof container.re
   cards.push({ id, html: await container.renderToString(component, { props: { ...props }, request }) });
 };
 for (const point of LESSONS.flatMap(lesson => lesson.points)) await render(point.id, LessonPoint, { point });
-for (const card of [...basicRules, ...numbersCards]) await render(card.id, ContentCard, { card });
+for (const card of [...basicRules, ...numbersCards, ...endingsCards]) await render(card.id, ContentCard, { card });
 for (const [index, category] of honorifics.categories.entries())
   await render(honorificCategoryId(index), HonorificCategoryCard, { category, index });
 
